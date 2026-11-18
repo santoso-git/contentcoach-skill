@@ -25,8 +25,10 @@ many minutes, so expect to run the poll block several times.
 | Seed | none | none — reports the one it used |
 | Docs | https://kie.ai/model/bytedance/seedance-2-5.md | https://fal.ai/models/bytedance/seedance-2.5/us/text-to-video |
 
-Sound does not change the price on either route. Both list 1080p too, unpriced
-here; quote it only after reading the provider's price page.
+Sound does not change the price on either route. **1080p is listed, not run**
+(read 18 Nov 2026): Kie 0.79 USD per second, 0.475 with a video as input; fal
+about 1.164 per second. Five seconds at 1080p is 3.95 USD on Kie and 5.82 on
+fal — say it is unrun when you quote it.
 
 **Confirmed on both** for text-to-video, 5 s at 480p: **0.70 USD actual on
 each** (18 Aug 2026). On fal that is 0.14 USD/s, well below the 0.2205 its page
@@ -41,6 +43,7 @@ unrun on both.
 | 5 s | 0.70 USD | 1.58 USD | 0.70 USD | 2.37 USD (listed) |
 | 10 s | 1.40 USD | 3.15 USD | 1.40 USD | 4.73 USD (listed) |
 | 30 s | 4.20 USD | 9.45 USD | 4.20 USD | **14.19 USD** (listed) |
+| 5 s at 1080p, listed | 3.95 USD | | 5.82 USD | |
 
 Duration and resolution are the only levers. Draft at 480p. The rows past 5 s
 are the measured per-second rate multiplied out.

@@ -14,6 +14,10 @@ USD and come from real runs unless marked as listed. To get the latest, run
   `Heavy` at 2048 left stray background on 5 of 8, and `Matting` dropped
   treble hooks on 4. A product in its packaging comes back with the
   packaging. Kie has no BiRefNet. The recipe came from the ContentCoach app.
+- **Seedance 2.5 at 1080p, listed:** Kie 0.79 USD per second (0.475 with a
+  video as input), fal about 1.164; 5 s is 3.95 and 5.82 USD. Not run.
+- **All other prices checked** against Kie's catalogue and fal's price list
+  on 18 Nov; they match the recipes.
 - **fal's download step also reads `image.url`**, the single-image field that
   BiRefNet returns, next to `images[0].url` and `video.url`.
 

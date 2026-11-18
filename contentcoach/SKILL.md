@@ -491,7 +491,7 @@ is which. Check the provider's pricing page before relying on them.
 | MiniMax H3, 5 s | **0.20 at 768P** · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |
 | Grok Video 1.5, 5 s at 480p | 0.06 · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | 0.10 at 480p · **0.21 at 720p** | — |
-| Seedance 2.5, 5 s | 0.70 at 480p · 1.58 at 720p | 0.70 at 480p · 2.37 at 720p (listed) |
+| Seedance 2.5, 5 s | 0.70 at 480p · 1.58 at 720p · 3.95 at 1080p (listed) | 0.70 at 480p · 2.37 at 720p · 5.82 at 1080p (listed) |
 
 ## Balance
 
