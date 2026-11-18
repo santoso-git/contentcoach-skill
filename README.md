@@ -7,8 +7,9 @@ from your AI agent. It is plain text â€” one `SKILL.md` and a recipe per model â
 run with `curl` and `jq`. No server, no package to install, no account
 anywhere but the provider's.
 
-It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images, and
-Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5 for video,
+It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images,
+BiRefNet v2 for removing a background, and Kling 3.0, MiniMax H3, Grok Video,
+Seedance 2.0 Mini and Seedance 2.5 for video,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Kie AI** and **fal.ai** directly with your own API keys. You pay
 them directly; nothing goes through anyone else.

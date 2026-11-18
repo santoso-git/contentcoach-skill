@@ -4,6 +4,19 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 18 Nov 2026
+
+- **New: BiRefNet v2 removes the background** of a picture you already have,
+  on fal (`fal-ai/birefnet/v2`), returning a transparent PNG for about 0.001
+  USD (0.000575 per compute second). Confirmed on 24 runs, three modes on
+  eight photographed products with hooks and treble hooks: the default,
+  `General Use (Light)` at 1024, kept every hook and left no background;
+  `Heavy` at 2048 left stray background on 5 of 8, and `Matting` dropped
+  treble hooks on 4. A product in its packaging comes back with the
+  packaging. Kie has no BiRefNet. The recipe came from the ContentCoach app.
+- **fal's download step also reads `image.url`**, the single-image field that
+  BiRefNet returns, next to `images[0].url` and `video.url`.
+
 ## 11 Nov 2026
 
 - **Kling 3.0 on Kie costs more.** Kie raised it by about 8–12 % by 10 Nov
