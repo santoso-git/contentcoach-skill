@@ -491,6 +491,7 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
       <div><h3>GPT Image 2.5</h3><p>When words inside the image must be readable, and for careful edits. No. 7 is 2.5, Nos. 9 and 10 its slower Sunburst variant; Nos. 3 and 4 were made with 2, its predecessor.</p></div>
       <div><h3>MiniMax H3 Image</h3><p>The cheapest picture: 0.009 USD at 1K or 2K on Kie. Photographic scenes and a person from a photo; it redraws logos in its own style. No. 13.</p></div>
       <div><h3>Grok Imagine 2.0</h3><p>Cheap, with a looser, stylised hand.</p></div>
+      <div><h3>Recraft Crisp Upscale</h3><p>Makes a picture you have twice as wide and twice as tall, and sharpens the detail already in it, for 0.0025 USD on Kie. It invents nothing: a blurred picture stays blurred.</p></div>
       <div><h3>BiRefNet v2</h3><p>Removes the background from a picture you already have, for about 0.001 USD on fal. Nothing is generated, so a product or a logo keeps every detail; a transparent PNG comes back.</p></div>
     </div>
     <div class="legend legend-video">
@@ -589,6 +590,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     <ol class="log">
       <li><time datetime="2026-11-19">19 Nov<small>2026</small></time><ul>
         <li><b>New: MiniMax H3 Image,</b> the cheapest picture in the skill at 0.009 USD on Kie up to 2K. <b>New example, No. 13:</b> a man from one portrait walking into a brick house under an "MCP" sign, 0.0115 USD.</li>
+        <li><b>New: Recraft Crisp Upscale</b> makes a picture you have 2× larger and sharper, 0.0025 USD on Kie, measured.</li>
         <li><b>Seedance 2.5 at 1080p</b> is in the price list: 3.95 USD for five seconds on Kie, 5.82 on fal, both listed.</li>
         <li><b>New: background removal with BiRefNet v2</b> on fal, about 0.001 USD a picture. Tested on 24 cut-outs of products with fine hooks: the default mode kept every hook and left no background.</li>
       </ul></li>
@@ -699,6 +701,8 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <tr style="--i:13"><td>4K</td><td>0.0275</td><td class="none">—</td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">BiRefNet v2<small>removes the background, fal only</small></th></tr>
         <tr style="--i:14"><td>a picture</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.001<small>0.000575 per compute second</small></td></tr>
+        <tr class="grp"><th colspan="3" scope="rowgroup">Recraft Crisp Upscale<small>2× larger and sharper</small></th></tr>
+        <tr style="--i:15"><td>a picture</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0025</td><td>0.004<small>PNG in only</small></td></tr>
         </tbody>
       </table>
 
@@ -707,30 +711,30 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <thead><tr><th scope="col">Size</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
         <tr class="grp"><th colspan="3" scope="rowgroup">Kling 3.0<small>Kie raised it on 10 Nov</small></th></tr>
-        <tr style="--i:15"><td>720p, no sound</td><td>0.38<small>0.0755/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:16"><td>720p, sound</td><td>0.57<small>0.1135/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:17"><td>1080p, no sound</td><td>0.505<small>0.101/s</small></td><td>0.56<small>0.112/s</small></td></tr>
-        <tr style="--i:18"><td>1080p, sound</td><td>0.755<small>0.151/s</small></td><td>0.84<small>0.168/s</small></td></tr>
+        <tr style="--i:16"><td>720p, no sound</td><td>0.38<small>0.0755/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:17"><td>720p, sound</td><td>0.57<small>0.1135/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:18"><td>1080p, no sound</td><td>0.505<small>0.101/s</small></td><td>0.56<small>0.112/s</small></td></tr>
+        <tr style="--i:19"><td>1080p, sound</td><td>0.755<small>0.151/s</small></td><td>0.84<small>0.168/s</small></td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">MiniMax H3<small>always with sound; a seed on fal only</small></th></tr>
-        <tr style="--i:19"><td>480P</td><td class="none">—</td><td>0.25<small>0.05/s</small></td></tr>
-        <tr style="--i:20"><td>768P</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.20<small>0.04/s</small></td><td>0.30<small>0.06/s</small></td></tr>
-        <tr style="--i:21"><td>2K</td><td>0.33<small>0.065/s</small></td><td>0.65<small>0.13/s</small></td></tr>
-        <tr style="--i:22"><td>4K</td><td class="none">—</td><td>0.80<small>0.16/s</small></td></tr>
+        <tr style="--i:20"><td>480P</td><td class="none">—</td><td>0.25<small>0.05/s</small></td></tr>
+        <tr style="--i:21"><td>768P</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.20<small>0.04/s</small></td><td>0.30<small>0.06/s</small></td></tr>
+        <tr style="--i:22"><td>2K</td><td>0.33<small>0.065/s</small></td><td>0.65<small>0.13/s</small></td></tr>
+        <tr style="--i:23"><td>4K</td><td class="none">—</td><td>0.80<small>0.16/s</small></td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">Grok Video 1.5<small>sound can be switched off on Kie</small></th></tr>
-        <tr style="--i:23"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
-        <tr style="--i:24"><td>720p</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
-        <tr style="--i:25"><td>1080p</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
+        <tr style="--i:24"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
+        <tr style="--i:25"><td>720p</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
+        <tr style="--i:26"><td>1080p</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">Seedance 2.0 Mini<small>with sound, Kie only</small></th></tr>
-        <tr style="--i:26"><td>480p</td><td>0.10<small>0.019/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:27"><td>720p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.21<small>0.041/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:27"><td>480p</td><td>0.10<small>0.019/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:28"><td>720p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.21<small>0.041/s</small></td><td class="none">—</td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">Seedance 2.5<small>up to 30 seconds</small></th></tr>
-        <tr style="--i:28"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td></tr>
-        <tr style="--i:29"><td>720p</td><td>1.58<small>0.315/s</small></td><td>2.37<small>0.473/s, listed</small></td></tr>
-        <tr style="--i:30"><td>1080p</td><td>3.95<small>0.79/s, listed</small></td><td>5.82<small>1.164/s, listed</small></td></tr>
+        <tr style="--i:29"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td></tr>
+        <tr style="--i:30"><td>720p</td><td>1.58<small>0.315/s</small></td><td>2.37<small>0.473/s, listed</small></td></tr>
+        <tr style="--i:31"><td>1080p</td><td>3.95<small>0.79/s, listed</small></td><td>5.82<small>1.164/s, listed</small></td></tr>
         </tbody>
       </table>
 
-      <div class="tally" style="--i:31">
+      <div class="tally" style="--i:32">
         <div><b>0.0136 USD</b><span>The cheapest image: GPT Image 2.5 on fal, at 1K.</span></div>
         <div><b>0.06 USD</b><span>The cheapest clip: five seconds of Grok Video on Kie.</span></div>
       </div>

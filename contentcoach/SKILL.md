@@ -1,6 +1,6 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, and remove the background of a picture with BiRefNet v2, calling Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product or remove a background, to animate a picture or make a video clip, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, or mentions ContentCoach.
 license: MIT
 ---
 
@@ -79,6 +79,7 @@ installed copy, fetch them from
 | Image — cheapest, photographic, a person from a photo (not for an exact logo) | MiniMax H3 Image | `minimax-h3-image.md` |
 | Image — a different look | Grok Imagine 2.0 | `grok-imagine-2.md` |
 | Image — remove the background of a picture you have (fal only) | BiRefNet v2 | `birefnet-v2.md` |
+| Image — make a picture you have 2× larger and sharper | Recraft Crisp Upscale | `recraft-crisp-upscale.md` |
 | Video — default | Kling 3.0 | `kling-3.md` |
 | Video — cheap with sound, keeps the subject from a start frame | Seedance 2.0 Mini | `seedance-2-mini.md` |
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
@@ -489,6 +490,7 @@ is which. Check the provider's pricing page before relying on them.
 | GPT Image 2.5, 1K · 2K · 4K | 0.03 · 0.05 · 0.08 | **0.0136** at 1K · with a reference **0.021 · 0.028 · 0.039**, `medium` |
 | Grok Imagine 2.0, 1k | 0.02 | 0.04 `low` · 0.06 `medium` |
 | MiniMax H3 Image, 1K or 2K · 4K | **0.009** · 0.0275, plus 0.0025 a reference | — (token-priced, not run) |
+| Upscale 2×, Recraft Crisp | **0.0025** | 0.004 (PNG in only) |
 | Background removal, BiRefNet v2 | — | about 0.001 a picture (0.000575 per compute second) |
 | Kling 3.0, 5 s, no sound | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |
 | MiniMax H3, 5 s | **0.20 at 768P** · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |

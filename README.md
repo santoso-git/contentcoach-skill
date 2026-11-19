@@ -8,7 +8,8 @@ run with `curl` and `jq`. No server, no package to install, no account
 anywhere but the provider's.
 
 It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images,
-BiRefNet v2 for removing a background, and Kling 3.0, MiniMax H3, Grok Video,
+BiRefNet v2 for removing a background, Recraft Crisp Upscale for making a
+picture 2× larger, and Kling 3.0, MiniMax H3, Grok Video,
 Seedance 2.0 Mini and Seedance 2.5 for video,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Kie AI** and **fal.ai** directly with your own API keys. You pay
@@ -192,6 +193,7 @@ it spends anything.
 | MiniMax H3 Image | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens, not run |
 | Grok Imagine 2.0 | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
 | BiRefNet v2, remove a background | — | about 0.001 (M, 18 Nov) |
+| Recraft Crisp Upscale, 2× | 0.0025 (M, 19 Nov) | 0.004 (L, PNG in only) |
 
 **Video**, five seconds:
 

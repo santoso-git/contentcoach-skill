@@ -15,6 +15,12 @@ USD and come from real runs unless marked as listed. To get the latest, run
   redraws logos and cartoon characters in its own style. fal prices it in
   tokens and is not run. Chosen after a side-by-side with Kling Image 4.0 and
   Nano Banana 2.1 in the ContentCoach app.
+- **New: Recraft Crisp Upscale** doubles a picture's width and height and
+  sharpens the detail already in it, with no prompt and no settings. Kie
+  `recraft/crisp-upscale` (field `image`, a public URL, JPEG, PNG or WebP up
+  to 10 MB) at 0.0025 USD, confirmed on two photos on 19 Nov, 7–13 s; fal
+  `fal-ai/recraft/upscale/crisp` at 0.004, PNG input only, not run. It does
+  not invent detail. The cheapest upscaler in either catalogue.
 - **New homepage example, No. 13:** a man from one portrait walking into a
   brick house under an "MCP" sign, MiniMax H3 Image at 2K, 0.0115 USD.
 - **README has a price list** per model and provider, each price marked as
