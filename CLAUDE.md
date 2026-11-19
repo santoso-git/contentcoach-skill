@@ -71,9 +71,11 @@ recipe in `contentcoach/models/` from a real run.
   Seedance 2.0 Mini clip) through the app on 7 Oct, with a prompt written for
   it — never publish a prompt copied from another product's examples; No. 12
   (octopus barista, six arms) with this skill on 9 Oct, its prompt written by
-  a Claude Haiku agent from a one-line brief (the sidecar keeps both). Update
-  the pocket total ("10 frames and two clips · 1.28 USD") and the intro count
-  when adding one.
+  a Claude Haiku agent from a one-line brief (the sidecar keeps both); No. 13
+  (Santoso himself at an "MCP" door, MiniMax H3 Image from his portrait)
+  through the app on 19 Nov — the portrait is not published, the sidecar's
+  `refs` says `portrait.jpg`. Update the pocket total ("11 frames and two
+  clips · 1.29 USD") and the intro count when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name
   skill.contentcoach.se and the user's own Kie/fal key.

@@ -1,0 +1,77 @@
+# MiniMax H3 Image (via Kie AI)
+
+MiniMax's image model, the image sibling of MiniMax H3 video. Text to image,
+or a new picture from up to 16 reference images. **The cheapest image model
+in this skill: 0.009 USD at 1K or 2K on Kie**, plus 0.0025 per reference.
+Photographic scenes and people from a photo are its strength.
+
+Send the body with the patterns in SKILL.md, *Running a job*. A single image
+at 1K or 2K needs no quote, since both cost the same (SKILL.md, rule 2). 4K is
+quoted first.
+
+| Field | Kie AI |
+|---|---|
+| Model id | `minimax-h3/text-to-image` · `minimax-h3/image-edit` (with references) |
+| References | `image_urls`, 1–16 public URLs, each ≤ 20 MB; cite them in the prompt as `<Picture 1>`, `<Picture 2>` in the order sent |
+| Size | `resolution`: `1K` (~1 MP) · `2K` (~4 MP, default) · `4K` (~16 MP); `aspect_ratio` `auto` `1:1` `5:4` `4:3` `3:2` `16:9` `21:9` `4:5` `3:4` `2:3` `9:16` |
+| Cost | **0.009 USD up to 2K · 0.0275 at 4K**, plus **0.0025 per reference image**, the first included |
+| Time | about 45 s from submit to result |
+| Docs | Kie catalogue (`models/providers.md`, *Checking a price or a field live*) |
+
+**Confirmed on Kie, 19 Nov 2026:** three edits at 2K, 4:3, billed exactly as
+listed (1.8 credits per image plus 0.5 per reference):
+
+| Job | References | Cost | Result |
+|---|---|---|---|
+| A man from a portrait walking into a brick house under a sign reading "MCP" | 1 photo | 0.0115 USD | Photographic, likeness close, sign spelled right — it hung beside the door, not above it |
+| Cartoon characters behind a shop window with a sign in Swedish | 4 drawings | 0.019 USD | The Swedish sign right letter for letter; the characters **redrawn in the model's own cartoon style** |
+| A logo inlaid in gold in black granite | 1 logo | 0.0115 USD | Letters right, but heavy letterforms lost — the logo **redrawn** |
+
+**Use it for** photographic scenes, a person from a photo and short quoted
+text, where the price makes drafts nearly free. **Not for** a logo or a drawn
+character that must stay exactly as drawn: use Nano Banana 2 or 2.1 there.
+
+**fal also has it** (`minimax/h3-image/text-to-image` · `…/edit`, and a
+faster `…/highspeed/…`), priced in tokens — 2.30 USD per million input text
+tokens and 3.80 per million output image tokens (read 18 Nov 2026) — so no
+price can be quoted before a run. It is not run here; use Kie.
+
+## The prompt is rewritten into English first
+
+`expand_prompt` is on by default: the model turns the prompt into "a detailed
+English description" before it draws, and MiniMax recommends leaving it on.
+
+- Quoted words survive: a Swedish sign in quotes came back letter for letter
+  (19 Nov 2026). Other exact wording may not.
+- With expansion on, the rewrite differs on every call, so a `seed` only
+  repeats a picture with `expand_prompt: false`.
+- With expansion off, `aspect_ratio: "auto"` means 1:1. Send a ratio.
+
+## Body
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"minimax-h3/text-to-image",input:{
+  prompt:$p, aspect_ratio:"4:3", resolution:"2K", output_format:"png"}}' > "/tmp/cc-$NAME.req.json"
+
+# with references: model "minimax-h3/image-edit", add image_urls:["https://…"]
+# (upload local files first, SKILL.md) and cite them as <Picture 1> in the prompt
+```
+
+Draft at 2K: it costs the same as 1K. `output_format` is `png` or `jpeg`; a 4K
+PNG is very large. `width` and `height` set a custom size instead of
+`resolution` and `aspect_ratio` (655,360 to 20,000,000 pixels, ratio 1:3 to
+3:1). Transparency in a reference is filled with white. Record the returned
+`seed` in the sidecar.
+
+## How to prompt it
+
+- **Say what the reference is for:** "the man from `<Picture 1>`", "the
+  product in `<Picture 2>` on the table". Repeat the features that must stay —
+  "same face, bald head and short beard as in `<Picture 1>`".
+- **Put exact words in quotes**, and say where they go. Placement is a
+  suggestion: the "MCP" sign asked for above the door went beside it.
+- Photographic language works: light, lens, time of day ("warm low sun from
+  the left, long shadows, 35 mm lens").
+- With no words from the user, end with "No text, signs, labels or logos
+  anywhere in the image." (SKILL.md, *Writing the prompt*).

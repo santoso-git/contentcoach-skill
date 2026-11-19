@@ -1,0 +1,18 @@
+{
+  "model": "minimax-h3/image-edit",
+  "provider": "kie",
+  "prompt": "Photorealistic photo: the man from <Picture 1> walks up the stone steps and through the open front door of an old brick building on a quiet street in the late afternoon, seen from behind and slightly to the side so his face is visible in profile as he glances back over his shoulder. Same face, bald head and short beard as in <Picture 1>, wearing his black t-shirt. Above the door hangs a matte black metal sign with brass letters that reads exactly \"MCP\". Warm low sun from the left, long shadows, 35 mm lens, natural colours.",
+  "refs": [
+    "portrait.jpg"
+  ],
+  "params": {
+    "aspect_ratio": "4:3",
+    "resolution": "2K",
+    "expand_prompt": true
+  },
+  "cost_usd": 0.0115,
+  "credits": 2.3,
+  "created": "2026-11-19T00:17:20Z",
+  "used_on": "skill homepage No. 13",
+  "prompt_note": "made through the ContentCoach app on 19 Nov 2026, with a portrait of the person shown as the reference image (not published); one run, about 45 s from submit to result"
+}

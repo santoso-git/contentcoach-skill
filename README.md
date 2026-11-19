@@ -160,8 +160,8 @@ What changed, and when, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## 💰 What it costs
 
-You pay Kie and fal at their own prices. A draft image is 0.01–0.08 USD; a
-five-second video clip is 0.06–2.37 USD depending on model and provider. **Video
+You pay Kie and fal at their own prices. A draft image is 0.009–0.08 USD; a
+five-second video clip is 0.06–5.82 USD depending on model, resolution and provider. **Video
 costs roughly ten times an image, so the skill quotes every clip and waits for
 your yes before it runs**, and it does the same before anything at 2K or 4K. The full
 table is in [`SKILL.md`](contentcoach/SKILL.md). Most prices are measured from
@@ -171,6 +171,38 @@ schema, free, so a misspelt field cannot bill a run that ignored it. When a
 price looks stale, the skill can look up the provider's current
 list price and fields in Kie's and fal's free catalogues before it spends
 anything.
+
+### Prices per model
+
+What one image or one five-second clip costs, in USD, at each provider. **M**
+is measured in a real run, with its date where the recipe records one; **L**
+is the provider's list price. Every price below was checked against Kie's
+catalogue and fal's price list on 18–19 Nov 2026. Kie and fal change prices
+from time to time: the recipe in [`contentcoach/models/`](contentcoach/models/)
+is the source, and the skill can read the current list price for free before
+it spends anything.
+
+**Images**, one picture:
+
+| Model | Kie AI | fal.ai |
+|---|---|---|
+| Nano Banana 2 | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
+| Nano Banana 2.1 | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
+| GPT Image 2.5 | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
+| MiniMax H3 Image | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens, not run |
+| Grok Imagine 2.0 | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
+| BiRefNet v2, remove a background | — | about 0.001 (M, 18 Nov) |
+
+**Video**, five seconds:
+
+| Model | Kie AI | fal.ai |
+|---|---|---|
+| Kling 3.0, no sound | 720p 0.38 · 1080p 0.505 (L, raised 10 Nov) | 1080p 0.56 (L) |
+| Kling 3.0, sound | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
+| MiniMax H3, always sound | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
+| Grok Video 1.5 | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
+| Seedance 2.0 Mini, sound | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
+| Seedance 2.5 | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
 
 ## 💡 Tips
 

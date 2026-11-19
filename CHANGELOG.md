@@ -4,6 +4,22 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 19 Nov 2026
+
+- **New model: MiniMax H3 Image** on Kie (`minimax-h3/text-to-image`,
+  `minimax-h3/image-edit`), the cheapest image in the skill: 0.009 USD at 1K
+  or 2K (the same price, so 2K needs no quote), 0.0275 at 4K, plus 0.0025 per
+  reference image. Confirmed on three edits on 19 Nov, billed exactly as
+  listed, about 45 s each. Good for photographic scenes and a person from a
+  photo; it rewrites the prompt into English first (quoted words survive) and
+  redraws logos and cartoon characters in its own style. fal prices it in
+  tokens and is not run. Chosen after a side-by-side with Kling Image 4.0 and
+  Nano Banana 2.1 in the ContentCoach app.
+- **New homepage example, No. 13:** a man from one portrait walking into a
+  brick house under an "MCP" sign, MiniMax H3 Image at 2K, 0.0115 USD.
+- **README has a price list** per model and provider, each price marked as
+  measured (with its date) or listed.
+
 ## 18 Nov 2026
 
 - **New: BiRefNet v2 removes the background** of a picture you already have,
