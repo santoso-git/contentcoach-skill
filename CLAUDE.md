@@ -57,6 +57,9 @@ recipe in `contentcoach/models/` from a real run.
   (and `CHANGELOG.md`), not only the homepage or a session's memory. Mark
   what is unverified as "unrun" or "listed". README's *For agents* section
   tells readers to trust the docs this way.
+- **Hand over every result.** After a test run or generation, send the output
+  files to Santoso in the conversation (SendUserFile in Claude Code) with what
+  was run, before summarising prices and timings. A path alone is not enough.
 - **Testing the docs:** give a cheap subagent (Claude Code `haiku`) only
   `SKILL.md` and the recipes, a scratch project with `generations/` and the
   `.env` keys, and a few briefs; then read what it guessed. Paid runs need
