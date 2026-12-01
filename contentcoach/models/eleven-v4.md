@@ -3,19 +3,37 @@
 ElevenLabs' voice models, run by Kie and fal on the user's own keys and billed
 in dollars there — no ElevenLabs account needed. Speech from a script, with
 audio tags for delivery, and short sound effects from a description.
-**Not run yet** on either provider: fields and prices read 2 Dec 2026 from
-Kie's schema and price endpoints and fal's OpenAPI and pricing endpoints.
+Fields and prices read 2 Dec 2026 from Kie's schema and price endpoints and
+fal's OpenAPI and pricing endpoints.
+
+**Confirmed 2 Dec 2026:** 16 runs of "Hello there!" (12 characters) — v4 and
+v4 Turbo, voices Liam, Sarah, George and Jessica by name, on Kie and fal. All
+16 succeeded with no `language_code`, each an MP3 of 0.8–1.1 s, a different
+file for every voice. Nobody has listened to check each voice is the one named.
+
+| Route | Billed per line | Time, submit to file |
+|---|---|---|
+| Kie v4 | 0.11 credits = 0.00055 USD | 7–8 s |
+| Kie v4 Turbo | 0.06 credits = 0.0003 USD | 4–11 s |
+| fal v4 | `x-fal-billable-units` 0.012 → 0.00096 USD | 5–6 s |
+| fal v4 Turbo | `x-fal-billable-units` 0.012 → 0.00048 USD | 5–6 s |
+
+On fal one billable unit here is **1,000 characters**, not one dollar: the
+header read 0.012 for both models, so multiply by the price per 1,000. Kie
+billed 0.11 credits where the list price gives 0.134 for 12 characters; how it
+counts characters is not documented. Either way a short line costs well under
+a tenth of a cent.
 
 Send the body with the patterns in SKILL.md, *Running a job*. The fal queue
 works as for images; the download block reads `audio.url`.
 
-| Route | Model id | Price (listed, 2 Dec 2026) |
+| Route | Model id | Price (2 Dec 2026) |
 |---|---|---|
-| Kie, speech | `elevenlabs/text-to-speech-v4` | **0.056 USD per 1,000 characters** (11.2 credits) |
-| Kie, speech, faster | `elevenlabs/text-to-speech-v4-turbo` | **0.028 USD per 1,000 characters** (5.6 credits) |
-| fal, speech | `elevenlabs/tts/eleven-v4` | 0.08 USD per 1,000 characters |
-| fal, speech, faster | `elevenlabs/tts/eleven-v4-turbo` | 0.04 USD per 1,000 characters |
-| fal, sound effect | `elevenlabs/sound-effects/v3` | **0.002 USD per second** of output |
+| Kie, speech | `elevenlabs/text-to-speech-v4` | **0.056 USD per 1,000 characters** (11.2 credits), measured |
+| Kie, speech, faster | `elevenlabs/text-to-speech-v4-turbo` | **0.028 USD per 1,000 characters** (5.6 credits), measured |
+| fal, speech | `elevenlabs/tts/eleven-v4` | 0.08 USD per 1,000 characters, measured |
+| fal, speech, faster | `elevenlabs/tts/eleven-v4-turbo` | 0.04 USD per 1,000 characters, measured |
+| fal, sound effect | `elevenlabs/sound-effects/v3` | **0.002 USD per second** of output, listed, unrun |
 
 Kie is the cheaper speech route and bills the actual character count, audio
 tags included. Kie has no sound-effect model (catalogue 2 Dec 2026), so sound
@@ -56,8 +74,10 @@ jq -n --arg t "TEXT" '{text:$t, voice:"Liam", language_code:"sv"}' > "/tmp/cc-$N
 ```
 
 - `text` up to 5,000 characters, the same audio tags.
-- `voice` is a free string, default `Rachel`. Names work; whether fal also
-  takes voice ids is not documented.
+- `voice` is a free string, default `Rachel`. The names Liam, Sarah, George
+  and Jessica worked (2 Dec 2026); whether fal also takes voice ids is not
+  documented.
+- The result is `audio.url`, an `.mp3`.
 - Also `stability`, `similarity_boost`, `seed`, `apply_text_normalization`,
   `output_format` (default `mp3_44100_128`) and `timestamps`.
 
@@ -77,7 +97,8 @@ jq -n --arg t "DESCRIPTION" '{text:$t, duration_seconds:3, prompt_influence:0.3,
 
 In the sidecar, put the voice, language and character count (speech) or the
 duration (sound effect) in `params`. Kie's cost comes from `creditsConsumed`
-as for any Kie job; on fal, compute it from the character count or duration.
+as for any Kie job; on fal, multiply `x-fal-billable-units` (thousands of characters for speech)
+by the price.
 
 ## How to write the text
 

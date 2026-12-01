@@ -85,7 +85,7 @@ installed copy, fetch them from
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
 | Video — hero shot, or longer than 15 s | Seedance 2.5 | `seedance-2.5.md` |
-| Speech, voice-over, dialogue (Kie or fal); sound effect (fal) — unrun | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
+| Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
 and win over anything you remember. "Listed" is the provider's own price, not a
@@ -500,7 +500,7 @@ is which. Check the provider's pricing page before relying on them.
 | Grok Video 1.5, 5 s at 480p | 0.06 · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | 0.10 at 480p · **0.21 at 720p** | — |
 | Seedance 2.5, 5 s | 0.70 at 480p · 1.58 at 720p · 3.95 at 1080p (listed) | 0.70 at 480p · 2.37 at 720p · 5.82 at 1080p (listed) |
-| Speech, Eleven v4 · v4 Turbo, per 1,000 characters | 0.056 · **0.028** (listed) | 0.08 · 0.04 (listed) |
+| Speech, Eleven v4 · v4 Turbo, per 1,000 characters | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | 0.002 (listed) |
 
 ## Balance

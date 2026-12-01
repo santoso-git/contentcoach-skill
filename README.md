@@ -1,9 +1,9 @@
-# ContentCoach 🎬 — an image and video skill for your AI agent
+# ContentCoach 🎬 — an image, video and sound skill for your AI agent
 
 [Homepage with examples](https://skill.contentcoach.se/) · [Give it to your agent](#-give-this-to-your-agent) · [Install](#-3-or-install-it-as-a-skill) · [Prices](#-what-it-costs) · [Changelog](CHANGELOG.md) · [Issues](https://github.com/santoso-git/contentcoach-skill/issues)
 
-A lightweight skill specialised in one thing: making images and short videos
-from your AI agent. It is plain text — one `SKILL.md` and a recipe per model —
+A lightweight skill specialised in one thing: making images, short videos
+and sound from your AI agent. It is plain text — one `SKILL.md` and a recipe per model —
 run with `curl` and `jq`. No server, no package to install, no account
 anywhere but the provider's.
 
@@ -207,12 +207,12 @@ it spends anything.
 | Seedance 2.0 Mini, sound | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
 | Seedance 2.5 | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
 
-**Sound**, not run yet (read 2 Dec 2026):
+**Sound**, per 1,000 characters of speech or per second of sound effect:
 
 | Model | Kie AI | fal.ai |
 |---|---|---|
-| Eleven v4 speech, per 1,000 characters | 0.056 (L) | 0.08 (L) |
-| Eleven v4 Turbo speech, per 1,000 characters | 0.028 (L) | 0.04 (L) |
+| Eleven v4 speech, per 1,000 characters | 0.056 (M, 2 Dec) | 0.08 (M, 2 Dec) |
+| Eleven v4 Turbo speech, per 1,000 characters | 0.028 (M, 2 Dec) | 0.04 (M, 2 Dec) |
 | SFX v3 sound effect, per second | — | 0.002 (L) |
 
 ## 💡 Tips

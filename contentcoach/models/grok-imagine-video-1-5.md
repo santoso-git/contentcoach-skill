@@ -15,7 +15,7 @@ SKILL.md, *Running a job*.
 | Duration | number 1–15, default **8** | integer 1–15; default **6** on text- and image-to-video, **8** on reference-to-video |
 | Resolution | `480p` `720p` `1080p`, default `480p` | `480p` `720p` `1080p`; default `720p`; reference-to-video stops at `720p`, default **`480p`** |
 | Aspect | `auto` `1:1` `16:9` `9:16` `3:2` `2:3` | on text- and reference-to-video, never image-to-video |
-| Images | `image_urls[]`, up to 7; or `first_frame_url`, `last_frame_url`, `loop_url`, `keyframes` | `image_url` (first frame), plus on image-to-video `end_image_url` and `keyframes` (up to 4); or `reference_image_urls[]` (likeness, up to 7) |
+| Images | `image_urls[]`, **one** since 2 Dec 2026 (was up to 7); or `first_frame_url`, `last_frame_url`, `loop_url`, `keyframes` | `image_url` (first frame), plus on image-to-video `end_image_url` and `keyframes` (up to 4); or `reference_image_urls[]` (likeness, up to 7) |
 | Sound | `enable_audio`, default `true` | on; `generate_audio: false` on image-to-video only |
 | Docs | https://kie.ai/model/grok-imagine-video-1-5-preview.md | https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video |
 
@@ -46,8 +46,10 @@ fal 0.25 USD per second, 1.25 for 5 s.
 
 ## What an image means
 
-- **Kie `image_urls`:** up to seven pictures of who the video is about.
-  With exactly one, `aspect_ratio` is ignored and the picture's own ratio wins
+- **Kie `image_urls`:** pictures of who the video is about, cited in the
+  prompt as `@image1` (1-based). **Kie's schema allows only one since 2 Dec
+  2026** (`maxItems: 1`; "only one is supported when the resolution is
+  1080p"); whether more still work is unrun. With exactly one, `aspect_ratio` is ignored and the picture's own ratio wins
   (measured: a 4:3 picture asking for 9:16 returned 624×480); with two or more
   the ratio applies. **It does not hold a person reliably:** on 31 Oct 2026 a
   dark 9:16 selfie frame in `image_urls` (10 s, 720p) came back as a different
@@ -76,7 +78,9 @@ fal 0.25 USD per second, 1.25 for 5 s.
   one here; whether Kie takes `last_frame_url` alone is neither documented nor
   run.
 - **fal `reference-to-video`:** the picture is *who the video is about*, not
-  where it starts. Address them in the prompt as `@Image1`, `@Image2`. This is
+  where it starts. Cite them in the prompt as **`<IMAGE_0>`, `<IMAGE_1>`** —
+  0-based, unlike Kie's `@image1` (fal's schema, 2 Dec 2026; `@Image1` is not
+  in it). Up to seven. This is
   the route that behaves like grok.com.
 
 A prompt that describes a person the reference does not show makes the model
@@ -98,7 +102,7 @@ jq -n --arg p "PROMPT" --arg f "$F" --arg l "$L" '{model:"grok-imagine-video-1-5
   prompt:$p, first_frame_url:$f, last_frame_url:$l, duration:6, resolution:"720p"}}' > "/tmp/cc-$NAME.req.json"
 
 # fal — likeness; submit to xai/grok-imagine-video/v1.5/reference-to-video
-jq -n --arg p "@Image1 walks through rain" --arg r "https://…" '{prompt:$p,
+jq -n --arg p "The person from <IMAGE_0> walks through rain" --arg r "https://…" '{prompt:$p,
   reference_image_urls:[$r], duration:5, resolution:"480p", aspect_ratio:"9:16"}' > "/tmp/cc-$NAME.req.json"
 ```
 

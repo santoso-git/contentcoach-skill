@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ContentCoach — an image and video skill for your coding agent</title>
-<meta name="description" content="A skill for Cursor, Codex and Claude Code that makes images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3 and Seedance. Calls Kie AI and fal.ai directly with your own key, instead of a subscription to a generation app.">
-<meta property="og:title" content="ContentCoach — an image and video skill for your coding agent">
-<meta property="og:description" content="Install one skill. Ask your agent for a picture or a clip; it comes back as a file in your project.">
+<title>ContentCoach — an image, video and sound skill for your coding agent</title>
+<meta name="description" content="A skill for Cursor, Codex and Claude Code that makes images, short videos, speech and sound effects with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Seedance and Eleven v4. Calls Kie AI and fal.ai directly with your own key, instead of a subscription to a generation app.">
+<meta property="og:title" content="ContentCoach — an image, video and sound skill for your coding agent">
+<meta property="og:description" content="Install one skill. Ask your agent for a picture, a clip or a voice-over; it comes back as a file in your project.">
 <link rel="canonical" href="https://skill.contentcoach.se/">
 <meta property="og:url" content="https://skill.contentcoach.se/">
 <meta property="og:image" content="https://skill.contentcoach.se/examples/contentcoach-skill_bakery-sign_1790429269.webp">
@@ -589,7 +589,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     </div>
     <ol class="log">
       <li><time datetime="2026-12-02">2 Dec<small>2026</small></time><ul>
-        <li><b>New: speech and sound effects.</b> ElevenLabs' Eleven v4 reads a script aloud on Kie or fal, from 0.028 USD per 1,000 characters, and SFX v3 on fal makes a sound effect for 0.002 USD a second. Both listed, not yet run.</li>
+        <li><b>New: speech and sound effects.</b> ElevenLabs' Eleven v4 reads a script aloud on Kie or fal, from 0.028 USD per 1,000 characters, and SFX v3 on fal makes a sound effect for 0.002 USD a second. Speech is measured on both, in 16 short test lines; sound effects are not yet run.</li>
         <li><b>Grok Video on fal</b> can now end on a chosen picture and pin up to four keyframes, at 0.01 USD a picture (listed, unrun).</li>
       </ul></li>
       <li><time datetime="2026-11-19">19 Nov<small>2026</small></time><ul>
@@ -739,11 +739,11 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
       </table>
 
       <table class="rate">
-        <caption>Sound <small>listed, not yet run</small></caption>
+        <caption>Sound <small>speech per 1,000 characters, effects per second</small></caption>
         <thead><tr><th scope="col">Unit</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
         <tr class="grp"><th colspan="3" scope="rowgroup">Eleven v4<small>speech; Turbo is faster</small></th></tr>
-        <tr style="--i:32"><td>1,000 characters</td><td>0.056<small>Turbo 0.028</small></td><td>0.08<small>Turbo 0.04</small></td></tr>
+        <tr style="--i:32"><td>1,000 characters</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>
         <tr class="grp"><th colspan="3" scope="rowgroup">SFX v3<small>sound effects, fal only</small></th></tr>
         <tr style="--i:33"><td>a second</td><td class="none">—</td><td>0.002</td></tr>
         </tbody>
