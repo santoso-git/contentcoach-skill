@@ -122,8 +122,8 @@ from it.
 | Seedance 2.0 Mini · Kie | `first_frame_url`, optional | **yes** | `reference_image_urls[]` |
 | Seedance 2.5 · fal | `image_url`, required | no | no |
 | Seedance 2.5 · Kie | `first_frame_url`, optional | **yes** | `reference_image_urls[]` |
-| Grok Video 1.5 · Kie | — | no | `image_urls[]`, up to 7 |
-| Grok Video 1.5 · fal | `image-to-video` | no | `reference-to-video` |
+| Grok Video 1.5 · Kie | `first_frame_url`, optional | not documented, unrun | `image_urls[]`, up to 7 (did not keep a person) |
+| Grok Video 1.5 · fal | `image_url` on `image-to-video`, required | no — `end_image_url` needs `image_url` | `reference-to-video` |
 
 **A first frame is not a reference.** It is rendered as literal frame one. Pass a
 subject photo as a frame and the clip opens on that exact photograph. When the

@@ -4,6 +4,17 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 2 Dec 2026
+
+- **Grok Video on fal can end on a picture:** `xai/grok-imagine-video/v1.5/image-to-video`
+  gained `end_image_url` (needs the required `image_url` start frame),
+  `keyframes` (up to 4, each `{image_url, timestamp}`, unlike Kie's
+  `{url, timestamp_s}`) and `generate_audio` (unset means sound on). The end
+  image and each keyframe are billed as an extra input image, 0.01 USD on fal.
+  Read from fal's schema on 2 Dec, unrun. A silent clip from text alone still
+  means Kie. The first/last-frame table in `models/providers.md` now lists
+  Kie's `first_frame_url` for Grok too.
+
 ## 19 Nov 2026
 
 - **New model: MiniMax H3 Image** on Kie (`minimax-h3/text-to-image`,

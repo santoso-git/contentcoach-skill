@@ -2,8 +2,9 @@
 
 Short video with Grok's look, on two routes with very different prices — on Kie
 the cheapest video in this skill. **Sound:** on Kie a switch since 10 Nov 2026
-(`enable_audio`, default `true`); on fal always on, with no field for it. A
-silent clip or an end frame therefore means Kie.
+(`enable_audio`, default `true`); on fal on by default, and since 1 Dec 2026
+`generate_audio` on fal's image-to-video only. A silent clip from text
+therefore means Kie.
 
 **Quote before running** (SKILL.md, rule 1). Send the body with the patterns in
 SKILL.md, *Running a job*.
@@ -14,8 +15,8 @@ SKILL.md, *Running a job*.
 | Duration | number 1–15, default **8** | integer 1–15; default **6** on text- and image-to-video, **8** on reference-to-video |
 | Resolution | `480p` `720p` `1080p`, default `480p` | `480p` `720p` `1080p`; default `720p`; reference-to-video stops at `720p`, default **`480p`** |
 | Aspect | `auto` `1:1` `16:9` `9:16` `3:2` `2:3` | on text- and reference-to-video, never image-to-video |
-| Images | `image_urls[]`, up to 7; or `first_frame_url`, `last_frame_url`, `loop_url`, `keyframes` | `image_url` (first frame) or `reference_image_urls[]` (likeness, up to 7); no end frame |
-| Sound | `enable_audio`, default `true` | always on |
+| Images | `image_urls[]`, up to 7; or `first_frame_url`, `last_frame_url`, `loop_url`, `keyframes` | `image_url` (first frame), plus on image-to-video `end_image_url` and `keyframes` (up to 4); or `reference_image_urls[]` (likeness, up to 7) |
+| Sound | `enable_audio`, default `true` | on; `generate_audio: false` on image-to-video only |
 | Docs | https://kie.ai/model/grok-imagine-video-1-5-preview.md | https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video |
 
 The defaults disagree, so **always send duration and resolution**. 1080p is
@@ -65,7 +66,15 @@ fal 0.25 USD per second, 1.25 for 5 s.
   (measured 11 Nov 2026: after a failed upload the clip came back 1280×720
   with neither picture). Check that every URL is non-empty before submitting,
   and leave a field out rather than sending it blank.
-- **fal `image-to-video`:** one `image_url`, always the first frame.
+- **fal `image-to-video`:** `image_url` is required and always the first
+  frame. Since 1 Dec 2026 (schema read 2 Dec) it also takes `end_image_url`,
+  the exact last frame, and `keyframes`, up to four pictures pinned at times
+  strictly inside the clip. Each is "billed as an additional input image", 0.01
+  USD on fal's page, so first + last frame adds 0.02. **A fal keyframe is
+  `{image_url, timestamp}`**, not Kie's `{url, timestamp_s}`; `timestamp` must
+  lie strictly between 0 and the duration. **Unrun.** A last frame needs a first
+  one here; whether Kie takes `last_frame_url` alone is neither documented nor
+  run.
 - **fal `reference-to-video`:** the picture is *who the video is about*, not
   where it starts. Address them in the prompt as `@Image1`, `@Image2`. This is
   the route that behaves like grok.com.
@@ -109,7 +118,8 @@ From xAI's own guide, which is unusually specific:
   clip barely moves.
 - **Camera:** it follows explicit moves well — "camera slowly pushes in". To
   hold still, write exactly "camera not moving"; "steady shot" drifts.
-- **Sound** is on unless Kie gets `enable_audio: false`: physical impacts and
+- **Sound** is on unless Kie gets `enable_audio: false` or fal's
+  image-to-video gets `generate_audio: false` (unrun): physical impacts and
   ambience come through best. Put it last. Spoken lines are unreliable; add
   one only if the user asked.
 - Don't ask for 4K or 8K (it stops at 1080p), and don't re-describe the
