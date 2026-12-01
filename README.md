@@ -9,8 +9,9 @@ anywhere but the provider's.
 
 It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images,
 BiRefNet v2 for removing a background, Recraft Crisp Upscale for making a
-picture 2× larger, and Kling 3.0, MiniMax H3, Grok Video,
-Seedance 2.0 Mini and Seedance 2.5 for video,
+picture 2× larger, Kling 3.0, MiniMax H3, Grok Video,
+Seedance 2.0 Mini and Seedance 2.5 for video, and ElevenLabs' Eleven v4 for
+speech and SFX v3 for sound effects,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Kie AI** and **fal.ai** directly with your own API keys. You pay
 them directly; nothing goes through anyone else.
@@ -205,6 +206,14 @@ it spends anything.
 | Grok Video 1.5 | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
 | Seedance 2.0 Mini, sound | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
 | Seedance 2.5 | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
+
+**Sound**, not run yet (read 2 Dec 2026):
+
+| Model | Kie AI | fal.ai |
+|---|---|---|
+| Eleven v4 speech, per 1,000 characters | 0.056 (L) | 0.08 (L) |
+| Eleven v4 Turbo speech, per 1,000 characters | 0.028 (L) | 0.04 (L) |
+| SFX v3 sound effect, per second | — | 0.002 (L) |
 
 ## 💡 Tips
 

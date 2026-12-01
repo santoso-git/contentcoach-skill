@@ -6,6 +6,16 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 2 Dec 2026
 
+- **New: speech and sound effects** with ElevenLabs' models on the user's own
+  Kie or fal key (`models/eleven-v4.md`). Eleven v4 and v4 Turbo speech on Kie
+  (`elevenlabs/text-to-speech-v4[-turbo]`, 0.056 and 0.028 USD per 1,000
+  characters, 20 built-in voices, multi-speaker `dialogue`) and on fal
+  (`elevenlabs/tts/eleven-v4[-turbo]`, 0.08 and 0.04); SFX v3 sound effects on
+  fal (`elevenlabs/sound-effects/v3`, 0.002 USD per second, at most 450
+  characters). Schemas and prices read 2 Dec, unrun. Speech over 1,000
+  characters and a sound effect without `duration_seconds` are quoted first.
+- **fal's download block reads `audio.url`** and saves an audio result as
+  `.mp3` when the URL has no extension.
 - **Grok Video on fal can end on a picture:** `xai/grok-imagine-video/v1.5/image-to-video`
   gained `end_image_url` (needs the required `image_url` start frame),
   `keyframes` (up to 4, each `{image_url, timestamp}`, unlike Kie's

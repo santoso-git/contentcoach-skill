@@ -1,12 +1,12 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
 license: MIT
 ---
 
 # ContentCoach — images and video with your own keys
 
-Makes images and short videos by calling two providers, **Kie AI** and **fal.ai**,
+Makes images and short videos, and speech and sound effects, by calling two providers, **Kie AI** and **fal.ai**,
 over HTTP with `curl`. The user brings their own keys and pays the providers
 directly; nothing goes through any other server. Every output lands in one flat
 folder with a JSON sidecar recording how it was made.
@@ -85,6 +85,7 @@ installed copy, fetch them from
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
 | Video — hero shot, or longer than 15 s | Seedance 2.5 | `seedance-2.5.md` |
+| Speech, voice-over, dialogue (Kie or fal); sound effect (fal) — unrun | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
 and win over anything you remember. "Listed" is the provider's own price, not a
@@ -264,7 +265,8 @@ you wrote — is the one shown in the quote for a clip.
 2. **Quote before anything above a plain draft.** Several images at once,
    anything at 2K or 4K (except MiniMax H3 Image at 2K, which costs the same
    as 1K), or GPT Image 2.5 on fal above `quality: "medium"`:
-   say the price first and wait for a yes. Any other single image at 1K needs
+   say the price first and wait for a yes. So does speech over 1,000
+   characters, and a sound effect with no set duration. Any other single image at 1K needs
    no quote — that includes GPT Image 2.5 on fal at `medium`, measured at
    0.0136–0.0207 USD — and say what it cost in the reply afterwards. fal's
    GPT Image defaults to `high`, roughly four times the price, so send
@@ -426,9 +428,10 @@ done
 if [ "$ST" = COMPLETED ]; then
   RESP="/tmp/cc-$NAME.resp.json"
   curl -sS -H "Authorization: Key $FAL_KEY" "$RESPONSE_URL" -o "$RESP" -D "/tmp/cc-$NAME.headers.txt"
-  URL=$(jq -r '.images[0].url // .image.url // .video.url // empty' "$RESP")
+  URL=$(jq -r '.images[0].url // .image.url // .video.url // .audio.url // empty' "$RESP")
   if [ -n "$URL" ]; then
     EXT=$(printf '%s' "${URL%%\?*}" | sed -n 's/.*\.\([A-Za-z0-9]*\)$/\1/p' | tr 'A-Z' 'a-z')
+    [ -z "$EXT" ] && jq -e .audio.url "$RESP" >/dev/null && EXT=mp3
     mkdir -p generations; OUT="generations/$NAME.${EXT:-png}"
     curl -sS -o "$OUT" "$URL" && echo "saved: $OUT"
   else echo "FAILED:"; jq -c .detail "$RESP"; fi
@@ -497,6 +500,8 @@ is which. Check the provider's pricing page before relying on them.
 | Grok Video 1.5, 5 s at 480p | 0.06 · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | 0.10 at 480p · **0.21 at 720p** | — |
 | Seedance 2.5, 5 s | 0.70 at 480p · 1.58 at 720p · 3.95 at 1080p (listed) | 0.70 at 480p · 2.37 at 720p · 5.82 at 1080p (listed) |
+| Speech, Eleven v4 · v4 Turbo, per 1,000 characters | 0.056 · **0.028** (listed) | 0.08 · 0.04 (listed) |
+| Sound effect, SFX v3, per second | — | 0.002 (listed) |
 
 ## Balance
 
@@ -517,5 +522,5 @@ usually an empty balance, not a bad key. Check the balance before blaming auth.
 | 402, 403 `TOP_UP`, or "insufficient credits" | Empty balance. Tell the user to top up at the provider. |
 | 422 "model … not supported" / `model not found` | Renamed id. See rule 6. |
 | Schema check prints `STOP` | The body has a field the model does not take, or a value it does not allow. Kie would bill the run and silently drop it. Fix the body before submitting. |
-| fal `COMPLETED` but the body has `detail` instead of `images` or `video` | The job failed on the caller's side, usually a reference fal could not download. Report the `detail` text. |
+| fal `COMPLETED` but the body has `detail` instead of `images`, `video` or `audio` | The job failed on the caller's side, usually a reference fal could not download. Report the `detail` text. |
 | Kie `state: fail` | Read `failMsg` and tell the user. Try once more at most. |
