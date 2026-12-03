@@ -191,7 +191,7 @@ it spends anything.
 | Nano Banana 2 | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
 | Nano Banana 2.1 | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
 | GPT Image 2.5 | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
-| MiniMax H3 Image | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens, not run |
+| MiniMax H3 Image | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
 | Grok Imagine 2.0 | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
 | BiRefNet v2, remove a background | — | about 0.001 (M, 18 Nov) |
 | Recraft Crisp Upscale, 2× | 0.0025 (M, 19 Nov) | 0.004 (L, PNG in only) |

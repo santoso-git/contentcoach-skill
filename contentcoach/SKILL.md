@@ -492,7 +492,7 @@ is which. Check the provider's pricing page before relying on them.
 | Nano Banana 2.1, 1K · 2K · 4K | **0.02** · 0.03 · 0.045 | 0.08 at 1K |
 | GPT Image 2.5, 1K · 2K · 4K | 0.03 · 0.05 · 0.08 | **0.0136** at 1K · with a reference **0.021 · 0.028 · 0.039**, `medium` |
 | Grok Imagine 2.0, 1k | 0.02 | 0.04 `low` · 0.06 `medium` |
-| MiniMax H3 Image, 1K or 2K · 4K | **0.009** · 0.0275, plus 0.0025 a reference | — (token-priced, not run) |
+| MiniMax H3 Image, 1K or 2K · 4K | **0.009** · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |
 | Upscale 2×, Recraft Crisp | **0.0025** | 0.004 (PNG in only) |
 | Background removal, BiRefNet v2 | — | about 0.001 a picture (0.000575 per compute second) |
 | Kling 3.0, 5 s, no sound | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |

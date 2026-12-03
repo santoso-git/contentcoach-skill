@@ -45,7 +45,9 @@ unrun on both.
 | 30 s | 4.20 USD | 9.45 USD | 4.20 USD | **14.19 USD** (listed) |
 | 5 s at 1080p, listed | 3.95 USD | | 5.82 USD | |
 
-Duration and resolution are the only levers. Draft at 480p. The rows past 5 s
+Duration and resolution are the only levers. Draft at 480p. fal's schema
+also has `draft: true`: a 480p preview that returns a `draft_id`, completed at
+1080p or 4K within **14 days** (read 3 Dec 2026, unrun). The rows past 5 s
 are the measured per-second rate multiplied out.
 
 ## Kie AI

@@ -32,9 +32,26 @@ text, where the price makes drafts nearly free. **Not for** a logo or a drawn
 character that must stay exactly as drawn: use Nano Banana 2 or 2.1 there.
 
 **fal also has it** (`minimax/h3-image/text-to-image` · `…/edit`, and a
-faster `…/highspeed/…`), priced in tokens — 2.30 USD per million input text
-tokens and 3.80 per million output image tokens (read 18 Nov 2026) — so no
-price can be quoted before a run. It is not run here; use Kie.
+faster `…/highspeed/…`), priced in tokens: 2.30 USD per million input text
+tokens, 1.50 per million input image tokens and 3.80 per million output image
+tokens. So no price can be quoted before a run. **Measured on fal, 3 Dec 2026**
+(by the ContentCoach app): an edit at 1360×768, 16:9, one reference — 4,083 text and
+3,074 image tokens in, 4,080 out — cost **0.0295 USD**, 2.6 times Kie's 0.0115
+for the same job. 2K and 4K are unmeasured. Use Kie; fal is the fallback.
+
+| fal | Value |
+|---|---|
+| Size | no resolution word: `image_size` as `{width, height}`, 655,360–20,000,000 pixels, ratio 1:3 to 3:1. Left out it is 2048×2048. `edit` also takes `"auto"`, the first image's ratio |
+| References | `edit` only: `image_urls`, required, 1–16, each side 128–8192 px. Cite them as **`Image 1`, `Image 2`** — not Kie's `<Picture 1>` |
+| Prompt rewrite | `enable_prompt_expansion` on `text-to-image`, default on; `edit` has no such field |
+| Cost | `x-fal-billable-units` × **0.001 USD** on this model (29.5059 units for the job above); the result's `usage` lists the tokens |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "The man from Image 1 …" --arg r "https://…" '{prompt:$p, image_urls:[$r],
+  image_size:{width:1360,height:768}, output_format:"png"}' > "/tmp/cc-$NAME.req.json"
+# submit to minimax/h3-image/edit (or text-to-image, without image_urls)
+```
 
 ## The prompt is rewritten into English first
 

@@ -4,6 +4,17 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 3 Dec 2026
+
+- **MiniMax H3 Image on fal is measured** (by the ContentCoach app): an edit
+  at 1K, 16:9, with one reference cost 0.0295 USD — 2.6 times Kie's 0.0115.
+  fal has no resolution word (`image_size` as width and height, default
+  2048×2048), cites references as `Image 1`, has `enable_prompt_expansion` on
+  text-to-image only, and bills `x-fal-billable-units` × 0.001 USD on this
+  model. The recipe now has a fal body. Kie stays first.
+- **Seedance 2.5 drafts:** fal's `draft: true` renders 480p and can be
+  completed at 1080p or 4K within 14 days (schema, 3 Dec, unrun).
+
 ## 2 Dec 2026
 
 - **New: speech and sound effects** with ElevenLabs' models on the user's own
