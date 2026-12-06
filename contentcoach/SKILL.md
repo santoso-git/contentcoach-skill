@@ -1,12 +1,12 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
 license: MIT
 ---
 
-# ContentCoach — images and video with your own keys
+# ContentCoach — images, video and sound with your own keys
 
-Makes images and short videos, and speech and sound effects, by calling two providers, **Kie AI** and **fal.ai**,
+Makes images and short videos, and speech and sound effects, by calling up to three providers, **Crun**, **Kie AI** and **fal.ai**,
 over HTTP with `curl`. The user brings their own keys and pays the providers
 directly; nothing goes through any other server. Every output lands in one flat
 folder with a JSON sidecar recording how it was made.
@@ -24,7 +24,7 @@ Claude Code or on its own anywhere. Anything else is an ordinary request.
 | `auto on` · `auto off` | Turn auto mode on or off: save `auto_prompt` as `true` or `false` (*Writing the prompt*) and confirm in one line. |
 | `models` | List the models in the table under *Models*, one line each on what it is for, and which ones the set keys can run. |
 | `prices` | Show *Cost at a glance*. No network call. |
-| `balance` | Show the Kie balance (*Balance*). Say that fal has no balance lookup. |
+| `balance` | Show the Crun and Kie balances for the keys that are set (*Balance*). Say that fal has no balance lookup. |
 | `help` | List these commands, one line each. |
 
 `prompt` costs nothing but a reply. Use it whenever the user wants to see or
@@ -34,30 +34,33 @@ matching command.
 
 ## Keys
 
-Two environment variables. **One is enough; both give a fallback.**
+Three environment variables. **One is enough; more give a fallback.**
 
 | Variable | Get it at | Used for |
 |---|---|---|
-| `KIE_API_KEY` | https://kie.ai/api-key — top up credits first | Cheapest route for almost every model |
+| `CRUN_API_KEY` | https://crun.ai — top up credits first | Cheapest route for most image and video models |
+| `KIE_API_KEY` | https://kie.ai/api-key — top up credits first | Every model; first where Crun is missing or cannot do the job |
 | `FAL_KEY` | https://fal.ai/dashboard/keys — add a payment method first | Fallback, base64 references, and a few things only fal does |
 
-If neither is set, stop and tell the user to create a key at one of the links
+If none is set, stop and tell the user to create a key at one of the links
 above and put it in their shell profile (`~/.zshrc` on a Mac, `~/.bashrc` on
 Linux), then restart the agent:
 
 ```bash
+export CRUN_API_KEY="…"
 export KIE_API_KEY="…"
 export FAL_KEY="…"
 ```
 
 Never ask the user to paste a key into the chat. Never write a key into a file,
-a commit, a log or your reply. Send `KIE_API_KEY` only to `api.kie.ai` and
-`kieai.redpandaai.co`, and `FAL_KEY` only to `fal.run` and `queue.fal.run`.
+a commit, a log or your reply. Send `CRUN_API_KEY` only to `api.crun.ai`,
+`KIE_API_KEY` only to `api.kie.ai` and `kieai.redpandaai.co`, and `FAL_KEY` only
+to `fal.run`, `queue.fal.run` and `api.fal.ai`.
 
 Check what is set without printing the values:
 
 ```bash
-for v in KIE_API_KEY FAL_KEY; do printenv "$v" >/dev/null && echo "$v set" || echo "$v missing"; done
+for v in CRUN_API_KEY KIE_API_KEY FAL_KEY; do printenv "$v" >/dev/null && echo "$v set" || echo "$v missing"; done
 ```
 
 Tools you need: `curl` and `jq`. If `jq` is missing, tell the user to install it
@@ -95,18 +98,27 @@ the user. `CHANGELOG.md` at the repository root says what changed and why.
 
 Before any reference image, and before handing a still to a video model, read
 `models/providers.md`. A still means three different things to a video model, and the
-two providers disagree on nearly every convention.
+providers disagree on nearly every convention.
 
 ## Routing
 
 Cheapest route first, and **say which route ran and why** in the reply.
 
-- **Kie first** when `KIE_API_KEY` is set. It is cheaper for nearly everything.
+- **Crun first** when `CRUN_API_KEY` is set and the recipe has a *Crun*
+  section: it undercuts Kie on Nano Banana 2 and 2.1, GPT Image 2.5 at 1K, H3
+  Image, Kling 3.0, MiniMax H3 and both Seedance models, and matches Kie on
+  Grok Imagine 2.0 while taking your own pictures. Skip it when the job needs
+  something Crun lacks (`models/providers.md`, *Crun*): a transparent
+  background, a seed, an end frame without a start frame, and the rest listed
+  there. A 402 or 429 from Crun moves the job to Kie.
+- **Kie next**, or first without a Crun key. It is cheaper than fal for nearly
+  everything, and the only route for Grok Video's first-to-last frame.
 - **fal** when only `FAL_KEY` is set, when Kie fails, or when the job needs
   something only fal does: a seed on Nano Banana, Grok Imagine edits with
   your own pictures, or MiniMax H3 at 480P, 4K or with a seed. One exception
-  starts on fal because it is cheaper there: **GPT Image 2.5** (0.0136–0.039
-  USD measured at every size, against 0.03–0.08 on Kie).
+  starts on fal because it is cheaper there: **GPT Image 2.5** at 2K and 4K
+  (0.0275–0.039 USD measured, against 0.035–0.045 on Crun and 0.05–0.08 on
+  Kie); at 1K Crun's 0.01 wins.
 - If the only key set cannot run the job, say so and name the key that would.
 
 Never hide a swap between providers or models.
@@ -130,6 +142,9 @@ jq -n --arg p "PROMPT" --rawfile b64 <(base64 < ref.png | tr -d '\n') \
   '{prompt:$p, image_urls:["data:image/png;base64,"+$b64]}' > "/tmp/cc-$NAME.req.json"
 ```
 
+- **Crun** takes only public HTTPS URLs and has no upload of its own. Upload
+  with Kie as below when `KIE_API_KEY` is set; otherwise ask the user for a
+  public URL, or run the job on fal with base64.
 - **Kie** takes only public HTTPS URLs. Upload the local file first with the
   user's own Kie key and use the URL right away; Kie keeps uploads for one to
   three days. The host is `kieai.redpandaai.co` — the same path on `api.kie.ai`
@@ -308,14 +323,22 @@ never read each other's body or result.
 **Check the body against the schema — free, before every paid submit.** Kie
 accepts a field it does not know, drops it and bills the run anyway: fal's
 `image_url` sent where Kie wants `first_frame_url` returns a paid clip without
-the picture. Both providers publish each model's input schema, and reading it
-costs nothing. Check the body you are about to send, not the recipe's example:
+the picture. All three providers publish each model's input schema, and
+reading it costs nothing. Check the body you are about to send, not the
+recipe's example:
 
 ```bash
-NAME="NAME"; P="kie"   # kie, or fal with EP set to the exact endpoint you will submit to
-EP=""
+NAME="NAME"; P="kie"   # kie; fal with EP set to the exact endpoint; crun with DOC set to the recipe's schema page
+EP=""; DOC=""
 B="/tmp/cc-$NAME.req.json"; SC="/tmp/cc-$NAME.schema.json"
-if [ "$P" = kie ]; then
+if [ "$P" = crun ]; then
+  curl -sS "https://docs.crun.ai/models/$DOC.json" -o "$SC"
+  jq --slurpfile b "$B" '. as $r
+    | def res($x): if ($x | type) == "object" and $x["$ref"] then $r | getpath($x["$ref"] | ltrimstr("#/") | split("/")) else $x end;
+    (try res($r.paths["/api/v1/client/job/CreateTask"].post.requestBody.content["application/json"].schema) catch null) as $body
+    | {r: $r, b: $b[0].input,
+       s: (if $body != null and ((res($body.properties.model).enum // []) | index([$b[0].model])) then res($body.properties.input) else null end)}' "$SC" > "$SC.n"
+elif [ "$P" = kie ]; then
   curl -sS -H "Authorization: Bearer $KIE_API_KEY" "https://api.kie.ai/api/v1/models/$(jq -r .model "$B")/schema" -o "$SC"
   jq --slurpfile b "$B" '.data.openapi as $r | {r: $r, b: $b[0].input,
     s: (try $r.paths["/api/v1/jobs/createTask"].post.requestBody.content["application/json"].schema.properties.input catch null)}' "$SC" > "$SC.n"
@@ -346,7 +369,8 @@ jq -r '.r as $r
   Video 1.5 lists `image_urls` although it also does text-to-video, and Kling
   lists `multi_shots`. Send what the recipe says and go on.
 - **`NO SCHEMA`** — the id or endpoint is wrong, or the provider has not
-  synced it. Check the id against the recipe; fal's catalogue can also come
+  synced it. On Crun it also means the schema page does not describe this
+  model id: check `DOC` against the recipe. Check the id against the recipe; fal's catalogue can also come
   back empty in a quick series, so wait a few seconds and run it once more.
   Kie answers `429` to more than one lookup per second.
 
@@ -402,6 +426,50 @@ rejected job can arrive with HTTP 200. Keep Kie replies in files as above and
 never pipe them through `echo`; `recordInfo` carries JSON inside JSON, and the
 shell mangles its backslashes. Kie keeps results for 14 days, but download at
 once anyway.
+
+**Crun — submit:**
+
+```bash
+NAME="NAME"
+curl -sS -X POST https://api.crun.ai/api/v1/client/job/CreateTask \
+  -H "x-api-key: $CRUN_API_KEY" -H "Content-Type: application/json" \
+  --data @"/tmp/cc-$NAME.req.json" -o "/tmp/cc-$NAME.submit.json"
+TID=$(jq -r '.data.task_id // empty' "/tmp/cc-$NAME.submit.json")
+if [ -n "$TID" ]; then echo "task id: $TID"; else echo "SUBMIT FAILED — nothing to poll:"; jq -c '{code, message, errors}' "/tmp/cc-$NAME.submit.json"; fi
+```
+
+A 402 (empty balance) or 429 (more than 20 jobs in 10 s) means the job was not
+created: run it on Kie instead, and say so.
+
+**Crun — poll and download** (fill in `NAME` and the task id):
+
+```bash
+NAME="NAME"; TID="TASK_ID"
+REC="/tmp/cc-$NAME.rec.json"; ST=""
+case "$TID" in ""|TASK_ID) echo "no task id — submit first"; ST=none;; esac
+[ "$ST" = none ] || for i in $(seq 1 6); do
+  curl -sS -H "x-api-key: $CRUN_API_KEY" \
+    "https://api.crun.ai/api/v1/client/job/TaskInfo?task_id=$TID" -o "$REC"
+  ST=$(jq -r '.data.status // empty' "$REC")
+  case "$ST" in success|failed) break;; esac
+  sleep 15
+done
+case "$ST" in
+  success)
+    URL=$(jq -r '.data.result.media_urls[0] // empty' "$REC")
+    EXT=$(printf '%s' "${URL%%\?*}" | sed -n 's/.*\.\([A-Za-z0-9]*\)$/\1/p' | tr 'A-Z' 'a-z')
+    mkdir -p generations; OUT="generations/$NAME.${EXT:-png}"
+    if [ -n "$URL" ]; then curl -sS -o "$OUT" "$URL" && echo "saved: $OUT"; else echo "no result URL:"; jq -c .data.result "$REC"; fi
+    jq -r '"cost: \(.data.credits) credits = \((.data.credits * 0.005 * 10000 | round) / 10000) USD"' "$REC" ;;
+  failed) jq -r '"FAILED: \(.data.result.message)"' "$REC" ;;
+  none) ;;
+  *) echo "still running (status: ${ST:-unknown}) — run this block again" ;;
+esac
+```
+
+`credits` is only the reservation while the job runs; read the cost after
+`success`. Two image models (Nano Banana 2.1, GPT Image 2.5) have no
+`output_format`, so the file type comes from the URL, as above.
 
 **fal.ai — submit to the queue:**
 
@@ -469,13 +537,13 @@ rm -f /tmp/cc-"$NAME".*   # the job's temporary files; a request with base64 ref
 
 - `model`: the provider's model id exactly as sent, e.g.
   `grok-imagine-image-2-0/text-to-image` or `bytedance/seedance-2-mini`.
-- `provider`: `kie` or `fal`.
+- `provider`: `crun`, `kie` or `fal`.
 - `refs`: the local file names of any reference images or frames, `[]` when
   there are none.
 - `params`: the fields you sent besides the prompt and the images; add
   `"audio": true` for a clip with sound.
-- `cost_usd`: the real cost where the provider reports it (`creditsConsumed` ×
-  0.005 on Kie, rounded; `x-fal-billable-units` on fal — its unit differs per
+- `cost_usd`: the real cost where the provider reports it (`credits` × 0.005
+  on Crun and `creditsConsumed` × 0.005 on Kie, rounded; `x-fal-billable-units` on fal — its unit differs per
   model, see the recipe), otherwise the quoted one.
 - `created`: the time the job finished, in UTC.
 
@@ -486,24 +554,32 @@ Show the user the saved path, and the image if you can display it.
 Prices in USD, from the providers' pages and real runs; the recipes say which
 is which. Check the provider's pricing page before relying on them.
 
-| Job | Kie | fal |
-|---|---|---|
-| Nano Banana 2, 1K · 2K · 4K | 0.04 · 0.06 · 0.09 | 0.08 · 0.12 · 0.16 |
-| Nano Banana 2.1, 1K · 2K · 4K | **0.02** · 0.03 · 0.045 | 0.08 at 1K |
-| GPT Image 2.5, 1K · 2K · 4K | 0.03 · 0.05 · 0.08 | **0.0136** at 1K · with a reference **0.021 · 0.028 · 0.039**, `medium` |
-| Grok Imagine 2.0, 1k | 0.02 | 0.04 `low` · 0.06 `medium` |
-| MiniMax H3 Image, 1K or 2K · 4K | **0.009** · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |
-| Upscale 2×, Recraft Crisp | **0.0025** | 0.004 (PNG in only) |
-| Background removal, BiRefNet v2 | — | about 0.001 a picture (0.000575 per compute second) |
-| Kling 3.0, 5 s, no sound | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |
-| MiniMax H3, 5 s | **0.20 at 768P** · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |
-| Grok Video 1.5, 5 s at 480p | 0.06 · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
-| Seedance 2.0 Mini, 5 s, with sound | 0.10 at 480p · **0.21 at 720p** | — |
-| Seedance 2.5, 5 s | 0.70 at 480p · 1.58 at 720p · 3.95 at 1080p (listed) | 0.70 at 480p · 2.37 at 720p · 5.82 at 1080p (listed) |
-| Speech, Eleven v4 · v4 Turbo, per 1,000 characters | 0.056 · **0.028** | 0.08 · 0.04 |
-| Sound effect, SFX v3, per second | — | 0.002 (listed) |
+| Job | Crun | Kie | fal |
+|---|---|---|---|
+| Nano Banana 2, 1K · 2K · 4K | **0.025** · 0.03 · 0.04 | 0.04 · 0.06 · 0.09 | 0.08 · 0.12 · 0.16 |
+| Nano Banana 2.1, 1K · 2K · 4K | **0.015** · 0.025 · 0.035 | 0.02 · 0.03 · 0.045 | 0.08 at 1K |
+| GPT Image 2.5, 1K · 2K · 4K | **0.01** · 0.035 · 0.045 (no transparency) | 0.03 · 0.05 · 0.08 | 0.0136 at 1K · with a reference 0.021 · **0.028 · 0.039**, `medium` |
+| Grok Imagine 2.0, 1k | 0.02, references free | 0.02 | 0.04 `low` · 0.06 `medium` |
+| MiniMax H3 Image, 1K or 2K · 4K | **0.005** · 0.01, references free (3 at most) | 0.009 · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |
+| Upscale 2×, Recraft Crisp | — | **0.0025** | 0.004 (PNG in only) |
+| Background removal, BiRefNet v2 | — | — | about 0.001 a picture (0.000575 per compute second) |
+| Kling 3.0, 5 s, no sound | **0.35 at 720p** · 0.45 at 1080p | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |
+| Kling 3.0, 5 s, with sound | **0.50 at 720p** · 0.675 at 1080p | 0.57 · 0.755 | 0.84 at 1080p |
+| MiniMax H3, 5 s | **0.0625 at 480P · 0.10 at 768P** · 0.1625 at 2K | 0.20 at 768P · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |
+| Grok Video 1.5, 5 s at 480p | — (Kie's price) | **0.06** · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
+| Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | 0.10 at 480p · 0.21 at 720p | — |
+| Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | 0.70 · 1.58 · 3.95 (1080p listed) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
+| Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
+| Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
+
+Crun's prices are its free `estimate-credits` (6 Dec 2026); the recipes say
+which have been run.
 
 ## Balance
+
+```bash
+curl -sS -H "x-api-key: $CRUN_API_KEY" https://api.crun.ai/api/v1/client/account/balance   # credits × 0.005 = USD
+```
 
 ```bash
 curl -sS -H "Authorization: Bearer $KIE_API_KEY" -H "Content-Type: application/json" \
@@ -524,3 +600,5 @@ usually an empty balance, not a bad key. Check the balance before blaming auth.
 | Schema check prints `STOP` | The body has a field the model does not take, or a value it does not allow. Kie would bill the run and silently drop it. Fix the body before submitting. |
 | fal `COMPLETED` but the body has `detail` instead of `images`, `video` or `audio` | The job failed on the caller's side, usually a reference fal could not download. Report the `detail` text. |
 | Kie `state: fail` | Read `failMsg` and tell the user. Try once more at most. |
+| Crun 402 or 429 on submit | Empty balance, or more than 20 jobs in 10 s. No job was created: run it on Kie and say so. |
+| Crun `status: failed` | Read `result.message` and tell the user. Try once more at most. |

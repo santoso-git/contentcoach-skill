@@ -1,4 +1,4 @@
-# Seedance 2.5 (ByteDance, via Kie AI and fal.ai)
+# Seedance 2.5 (ByteDance, via Crun, Kie AI and fal.ai)
 
 High-end video with native sound, and the only model here that goes past 15
 seconds — up to 30. Use it when asked for, or when the clip must be long.
@@ -83,6 +83,31 @@ Image-to-video takes `image_url` (one image, max 30 MB) and optional
 `end_image_url`, and only `aspect_ratio: "auto"`. Record the returned `seed` in
 the sidecar. fal prices Seedance on a token formula, so a billable unit may not
 be a second — check before trusting it.
+
+## Crun
+
+**About 30 % under Kie:** per 5 s with sound, 0.50 USD at 480p, 1.075 at 720p,
+2.65 at 1080p and 4.25 at 4K (Crun's free estimate, 6 Dec 2026, marked
+"estimated": settled on tokens afterwards). **Measured 6 Dec 2026** (by the
+ContentCoach app): 10 s at 480p with sound and a portrait as likeness
+reference, 0.9668 USD against a quote of 1.00.
+
+| Field | Crun |
+|---|---|
+| Model ids | `bytedance/seedance2-5-t2v` · `-i2v` · `-r2v` — schema pages `seedance/2-5/text-to-video`, `…/image-to-video`, `…/reference-to-video` |
+| Sound | `audio` — always send it |
+| Frames | i2v: `img_urls` `[first]` or `[first, last]`; `aspect_ratio` only `auto` |
+| Likeness | r2v: `reference_images`, up to 30, with **`task_type: "reference"`** |
+| Other | `resolution` `480p` `720p` `1080p` `4k`; `duration`, an integer |
+
+**Frames and likeness pictures cannot share a job on Crun** — Kie takes both
+in one. Such a job goes to Kie.
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"bytedance/seedance2-5-t2v",input:{prompt:$p,
+  duration:5, resolution:"480p", aspect_ratio:"16:9", audio:true}}' > "/tmp/cc-$NAME.req.json"
+```
 
 ## How to prompt it
 

@@ -1,0 +1,20 @@
+{
+  "model": "Grok Imagine 2.0 via crun.ai",
+  "model_id": "grok-imagine-image-2.0",
+  "provider": "crun",
+  "prompt": "Using the person in the reference image, keep the face, hair and facial features exactly as in the reference. The person stands still in the open rear doorway of a cargo plane high above a sea of clouds at sunrise, both feet planted on the loading ramp and both hands resting on the door frame, wearing an olive flight suit and a parachute harness. Full-length figure, head to feet, nothing cropped. Far below, snow-covered mountain peaks break through the clouds in pink and gold light. Shot from inside the dark fuselage looking out, warm rim light on the shoulders and the face clearly lit by the sunrise, 35mm lens, photorealistic, cinematic. No text, signs, labels or logos anywhere in the image.",
+  "refs": [
+    "portrait.jpg"
+  ],
+  "params": {
+    "aspect_ratio": "1:1",
+    "n": 1
+  },
+  "cost_usd": 0.02,
+  "credits": 4,
+  "cost_source": "actual",
+  "provider_task_id": "31623754-cf30-48f6-a7c2-50ed05b22531",
+  "created": "2026-12-06T21:24:25Z",
+  "used_on": "skill homepage No. 15",
+  "prompt_note": "made through the ContentCoach app on 6 Dec 2026 via Crun, with a portrait of the person as the reference image (not published). The prompt was written for this example by the app's Claude session on 6 Dec 2026; second run. The first (0.02 USD, not published) asked for a figure holding the door with the wind in the suit and came back with a glowing disc across the body and twisted legs; this prompt asks for a still, full-length figure"
+}

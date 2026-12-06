@@ -1,4 +1,4 @@
-# Kling 3.0 (via Kie AI and fal.ai)
+# Kling 3.0 (via Crun, Kie AI and fal.ai)
 
 General-purpose short video with optional native sound, and the default video
 route. Best results come from animating a still the user already likes: make it
@@ -81,6 +81,36 @@ jq -n --arg p "PROMPT" --arg img "https://…" '{prompt:$p,
 ```
 
 One billable unit is one second.
+
+## Crun
+
+**The cheapest route for Kling 3.0** when `CRUN_API_KEY` is set, by about a
+tenth. Per 5 s, Crun's free estimate on 6 Dec 2026:
+
+| Mode | No sound | With sound |
+|---|---|---|
+| `std` (720p) | **0.35 USD** (0.07/s) | **0.50** (0.10/s) |
+| `pro` (1080p) | 0.45 (0.09/s) | 0.675 (0.135/s) |
+| `4K` | 1.75 (0.35/s) | not estimated |
+
+**Measured 6 Dec 2026** (by the ContentCoach app): 5 s, `std`, sound on, a
+portrait as start frame, 0.50 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `kling/v3` — schema page `kling/v3-0` |
+| Sound | `audio`, default **false** (Kie calls it `sound`) |
+| Duration | `duration`, an **integer** (Kie wants a string) |
+| Frames | `img_urls`: `[first]` or `[first, last]` — an end frame needs a start frame. With a frame, leave `aspect_ratio` out; the picture sets it |
+| Aspect | `1:1` `16:9` `9:16` only |
+| Required | `multi_shots` — send `false` for one shot |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"kling/v3",input:{prompt:$p,
+  mode:"std", duration:5, audio:false, multi_shots:false, aspect_ratio:"16:9"}}' > "/tmp/cc-$NAME.req.json"
+# from a start frame: drop aspect_ratio, add img_urls:["https://…first.png"]
+```
 
 ## How to prompt it
 

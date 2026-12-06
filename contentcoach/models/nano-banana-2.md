@@ -1,4 +1,4 @@
-# Nano Banana 2 (Google Gemini 3.1 Flash Image, via Kie AI and fal.ai)
+# Nano Banana 2 (Google Gemini 3.1 Flash Image, via Crun, Kie AI and fal.ai)
 
 Everyday images. Fast, strong prompt adherence, and good at holding a reference
 image's identity — the default for anything carrying a logo or a product. Weak
@@ -72,6 +72,27 @@ jq -n --arg p "PROMPT" --rawfile b64 <(base64 < ref.png | tr -d '\n') \
 Keep inlined references under a few MB; downscale first. `width` and `height` in
 the response come back `null` — read dimensions from the downloaded file. One
 billable unit is one 1K image, 0.08 USD.
+
+## Crun
+
+**The cheapest route when `CRUN_API_KEY` is set:** 0.025 · 0.03 · 0.04 USD at
+1K · 2K · 4K (5 · 6 · 8 credits, Crun's free estimate 6 Dec 2026), references
+included. **Measured 6 Dec 2026** (by the ContentCoach app): 1K, 4:5, one
+reference, 0.025 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `google/nano-banana-2` — schema page `google/nano-banana-2` |
+| References | `img_urls`, up to 14 public URLs (Kie calls it `image_input`) |
+| Size | `resolution` `1K` `2K` `4K`, default 1K; `aspect_ratio` as Kie, plus `1:4` `4:1` `1:8` `8:1` |
+| Other | `output_format` `png` `jpg`; `google_search`. **No seed** — a seed means fal |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"google/nano-banana-2",input:{prompt:$p,
+  aspect_ratio:"16:9", resolution:"1K", output_format:"png"}}' > "/tmp/cc-$NAME.req.json"
+# references: add img_urls:["https://…"]
+```
 
 ## How to prompt it
 

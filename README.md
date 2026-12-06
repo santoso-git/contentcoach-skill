@@ -13,12 +13,12 @@ picture 2× larger, Kling 3.0, MiniMax H3, Grok Video,
 Seedance 2.0 Mini and Seedance 2.5 for video, and ElevenLabs' Eleven v4 for
 speech and SFX v3 for sound effects,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
-providers **Kie AI** and **fal.ai** directly with your own API keys. You pay
+providers **Crun**, **Kie AI** and **fal.ai** directly with your own API keys. You pay
 them directly; nothing goes through anyone else.
 
 **Instead of a generation app.** You don't need a subscription to Higgsfield,
 Runway or a similar app. The skill runs the same kind of models through your own
-Kie AI or fal.ai account, and you pay per image or clip at the provider's price.
+Crun, Kie AI or fal.ai account, and you pay per image or clip at the provider's price.
 
 **Alongside your other skills.** Your agent can use it in the same task as its
 other skills. A design skill builds a landing page, and this one makes the hero
@@ -26,7 +26,7 @@ image, the product shots and a short clip for it, saved straight into the projec
 
 ## 🚀 Give this to your agent
 
-> Install the ContentCoach skill from https://github.com/santoso-git/contentcoach-skill: clone it to ~/.contentcoach-skill and link its contentcoach folder into your skills folder. Then check whether KIE_API_KEY or FAL_KEY is set in my shell, without showing the value. If neither is, tell me where to create one and how to add it to my shell profile. Never ask me to paste a key into the chat.
+> Install the ContentCoach skill from https://github.com/santoso-git/contentcoach-skill: clone it to ~/.contentcoach-skill and link its contentcoach folder into your skills folder. Then check whether CRUN_API_KEY, KIE_API_KEY or FAL_KEY is set in my shell, without showing the value. If none is, tell me where to create one and how to add it to my shell profile. Never ask me to paste a key into the chat.
 
 Paste it into Claude Code, Cursor or Codex. The sections below do the same by
 hand.
@@ -86,9 +86,14 @@ For example: `/contentcoach prompt a 15-second ad for a wooden chair`.
 
 ## 🔑 1. Get a key
 
-One is enough. With both, the skill falls back from one to the other.
+One is enough. With more, the skill takes the cheapest route that can do the
+job and falls back to the next.
 
-- **Kie AI** — cheapest for nearly every model. Create a key at
+- **Crun** — the cheapest for most image and video models since December
+  2026: Nano Banana, GPT Image 2.5 at 1K, MiniMax H3 Image, Kling 3.0, MiniMax
+  H3 and Seedance. Create a key at https://crun.ai and top up some credits.
+- **Kie AI** — every model, and first where Crun is missing or cannot do the
+  job (a transparent background, Grok Video, speech). Create a key at
   https://kie.ai/api-key and top up some credits.
 - **fal.ai** — the fallback, plus a few things only fal does (a seed on Nano
   Banana, Grok Imagine edits, MiniMax H3 at 480P, 4K or with a seed). Create a key at
@@ -98,6 +103,7 @@ Put them in your shell profile (`~/.zshrc` on a Mac, `~/.bashrc` on Linux) —
 not in a project, and never in git:
 
 ```bash
+export CRUN_API_KEY="your-crun-key"
 export KIE_API_KEY="your-kie-key"
 export FAL_KEY="your-fal-key"
 ```
@@ -162,7 +168,7 @@ What changed, and when, is in [CHANGELOG.md](CHANGELOG.md).
 
 ## 💰 What it costs
 
-You pay Kie and fal at their own prices. A draft image is 0.009–0.08 USD; a
+You pay Crun, Kie and fal at their own prices. A draft image is 0.005–0.08 USD; a
 five-second video clip is 0.06–5.82 USD depending on model, resolution and provider. **Video
 costs roughly ten times an image, so the skill quotes every clip and waits for
 your yes before it runs**, and it does the same before anything at 2K or 4K. The full
@@ -171,41 +177,43 @@ real runs, and the rest are marked as the provider's list price. Before anything
 paid is sent, the agent checks the request against the model's published
 schema, free, so a misspelt field cannot bill a run that ignored it. When a
 price looks stale, the skill can look up the provider's current
-list price and fields in Kie's and fal's free catalogues before it spends
+list price and fields in the providers' free catalogues before it spends
 anything.
 
 ### Prices per model
 
 What one image or one five-second clip costs, in USD, at each provider. **M**
 is measured in a real run, with its date where the recipe records one; **L**
-is the provider's list price. Every price below was checked against Kie's
-catalogue and fal's price list on 18–19 Nov 2026. Kie and fal change prices
+is the provider's list price. Kie's and fal's prices were checked against their
+catalogues on 18–19 Nov 2026, Crun's with its free estimate on 6 Dec 2026;
+Crun's Seedance is settled on tokens and can land up to a tenth higher.
+Providers change prices
 from time to time: the recipe in [`contentcoach/models/`](contentcoach/models/)
 is the source, and the skill can read the current list price for free before
 it spends anything.
 
 **Images**, one picture:
 
-| Model | Kie AI | fal.ai |
-|---|---|---|
-| Nano Banana 2 | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
-| Nano Banana 2.1 | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
-| GPT Image 2.5 | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
-| MiniMax H3 Image | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
-| Grok Imagine 2.0 | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
-| BiRefNet v2, remove a background | — | about 0.001 (M, 18 Nov) |
-| Recraft Crisp Upscale, 2× | 0.0025 (M, 19 Nov) | 0.004 (L, PNG in only) |
+| Model | Crun | Kie AI | fal.ai |
+|---|---|---|---|
+| Nano Banana 2 | 1K 0.025 (M, 6 Dec) · 2K 0.03 · 4K 0.04 (L) | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
+| Nano Banana 2.1 | 1K 0.015 (M, 4 Dec) · 2K 0.025 · 4K 0.035 (L) | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
+| GPT Image 2.5 | 1K 0.01 (M, 6 Dec) · 2K 0.035 · 4K 0.045 (L), no transparency | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
+| MiniMax H3 Image | 1K 0.005 (M, 4 Dec) · 2K 0.005 · 4K 0.01 (L), references free | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
+| Grok Imagine 2.0 | 0.02 (M, 6 Dec), references free | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
+| BiRefNet v2, remove a background | — | — | about 0.001 (M, 18 Nov) |
+| Recraft Crisp Upscale, 2× | — | 0.0025 (M, 19 Nov) | 0.004 (L, PNG in only) |
 
 **Video**, five seconds:
 
-| Model | Kie AI | fal.ai |
-|---|---|---|
-| Kling 3.0, no sound | 720p 0.38 · 1080p 0.505 (L, raised 10 Nov) | 1080p 0.56 (L) |
-| Kling 3.0, sound | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
-| MiniMax H3, always sound | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
-| Grok Video 1.5 | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
-| Seedance 2.0 Mini, sound | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
-| Seedance 2.5 | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
+| Model | Crun | Kie AI | fal.ai |
+|---|---|---|---|
+| Kling 3.0, no sound | 720p 0.35 · 1080p 0.45 (L) | 720p 0.38 · 1080p 0.505 (L, raised 10 Nov) | 1080p 0.56 (L) |
+| Kling 3.0, sound | 720p 0.50 (M, 6 Dec) · 1080p 0.675 (L) | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
+| MiniMax H3, always sound | 480P 0.0625 · 768P 0.10 (M, 6 Dec) · 2K 0.1625 (L) | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
+| Grok Video 1.5 | — | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
+| Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
+| Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
 
 **Sound**, per 1,000 characters of speech or per second of sound effect:
 
@@ -237,8 +245,9 @@ it spends anything.
 
 ## 🔒 What goes where
 
-Your prompt and any reference images go straight from your machine to Kie AI or
-fal.ai, under your own account. For Kie, reference images are uploaded to Kie's
+Your prompt and any reference images go straight from your machine to Crun, Kie AI or
+fal.ai, under your own account. Crun takes reference images only as public
+links; the skill uploads them through Kie when you have a Kie key. For Kie, reference images are uploaded to Kie's
 temporary file storage, which deletes them within one to three days; fal receives them inline.
 Results are downloaded into your project straight away, because the providers'
 links expire within hours. Your keys stay in your shell; the skill never writes

@@ -6,6 +6,30 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 6 Dec 2026
 
+- **New provider: Crun** (crun.ai), with the user's own `CRUN_API_KEY`.
+  Submit to `POST https://api.crun.ai/api/v1/client/job/CreateTask` with
+  `x-api-key`, poll `GET …/client/job/TaskInfo?task_id=`, read the file from
+  `data.result.media_urls[0]` and the cost from `data.credits` (1 credit =
+  0.005 USD). Free lookups: `account/balance`, `account/usage` and
+  `job/estimate-credits`. Schemas at `https://docs.crun.ai/models/<page>.json`,
+  and the schema check in SKILL.md now has a Crun branch.
+- **Crun is first** for the models it has: Nano Banana 2 and 2.1, GPT Image
+  2.5, Grok Imagine 2.0, MiniMax H3 Image, Kling 3.0, MiniMax H3, Seedance 2.0
+  Mini and Seedance 2.5. Kie comes next, for everything Crun lacks (Grok Video,
+  transparency, upscale, speech) and on a Crun 402 or 429. Each recipe has a
+  Crun section with its id, fields and a body; prices are Crun's estimate of
+  6 Dec. Measured by the ContentCoach app on 4 and 6 Dec: Nano Banana 2 1K
+  0.025, Nano Banana 2.1 1K 0.015, GPT Image 2.5 1K 0.01, Grok Imagine 2.0
+  0.02, MiniMax H3 Image 1K 0.005, Kling 3.0 5 s 720p with sound 0.50, MiniMax
+  H3 5 s 768P 0.10, Seedance 2.0 Mini 5 s 480p 0.0785 (estimate 0.0725) and
+  Seedance 2.5 10 s 480p 0.9668.
+- **Crun takes reference images only as links.** The skill uploads a local
+  file to Kie's temporary storage first.
+- **Homepage:** a Crun column in the price list, Crun in the install steps,
+  new examples Nos. 14–17 (one portrait put into three scenes — a volcano,
+  a cargo plane, the sea floor — and a Kling clip, all through Crun; Grok
+  took a second run after the first put a glowing disc across the body), and a viewer: click any print to see it large with
+  its full prompt, and turn through them with the arrow keys.
 - **Grok Video on fal has 21:9 and 5:2** on text- and reference-to-video
   (fal's schema, 6 Dec), run by the ContentCoach app: 896×384 and 880×352 at
   480p. Kie has neither, so those shapes cost fal's price, about seven times

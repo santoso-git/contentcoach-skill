@@ -1,7 +1,7 @@
-# Kie AI and fal.ai — what differs
+# Crun, Kie AI and fal.ai — what differs
 
-Two providers carrying the same model families, and almost no agreement between
-them. Copying a value from one provider's recipe to the other's is the most
+Three providers carrying the same model families, and almost no agreement
+between them. Copying a value from one provider's recipe to the other's is the most
 reliable way to break a call — often silently, with a billed result that
 ignored part of the request.
 
@@ -42,6 +42,47 @@ reporting a missing URL.
 but kie.ai returns 403 to plain fetch tools. Use `curl -A 'Mozilla/5.0 …'`.
 Those pages give field names but no prices; the reliable price is
 `creditsConsumed` from a real run.
+
+## Crun
+
+crun.ai resells the same upstream models as Kie, cheaper on most of them (prices
+in the recipes, from Crun's free `estimate-credits`, 6 Dec 2026). Its flow is
+Kie's under other names:
+
+| | Crun |
+|---|---|
+| Auth header | `x-api-key: $CRUN_API_KEY` |
+| Submit | `POST https://api.crun.ai/api/v1/client/job/CreateTask`, body `{model, input}` as on Kie; answer `data.task_id` |
+| Poll | `GET …/client/job/TaskInfo?task_id=` (not "GetTaskInfo"); `data.status` `pending` `running` `success` `failed` |
+| Result | `data.result.media_urls[0]`; an error in `data.result.message` |
+| Reports cost | `data.credits` — the reservation while running, **what was consumed** once finished; 1 credit = 0.005 USD |
+| References | public HTTPS URLs only, in `img_urls` (images, frames) or `reference_images` (likeness) |
+| Schema | one OpenAPI page per model at `https://docs.crun.ai/models/<page>.json`; **the page path is not the model id** — each recipe names it |
+| Free reads | `GET …/client/account/balance`, `GET …/client/account/usage`, `POST …/client/job/estimate-credits` |
+| Limits | at most 20 new jobs per 10 s, answered 429; 402 is an empty balance. Results are kept 14 days. Crun recommends polling every 15–30 s |
+
+**`estimate-credits` takes the exact body you would submit** and returns
+`{credits, estimated}` without creating a job. `estimated: true` (Seedance,
+Grok Imagine) means Crun settles the real cost on tokens afterwards; a run has
+landed up to a tenth above the estimate.
+
+```bash
+curl -sS -X POST https://api.crun.ai/api/v1/client/job/estimate-credits \
+  -H "x-api-key: $CRUN_API_KEY" -H "Content-Type: application/json" \
+  --data @"/tmp/cc-$NAME.req.json" | jq -c '.data | {credits, estimated, usd: (.credits * 0.005)}'
+```
+
+**Field names differ from Kie on every model** — `img_urls` where Kie has
+`image_input` or `first_frame_url`, `audio` where Kie has `sound` or
+`generate_audio`, lowercase `1k` on GPT Image, an integer `duration`. Video
+models split into `-t2v`, `-i2v` and `-r2v` ids where Kie has one. Copy the
+body from the recipe's *Crun* section, never from its Kie section.
+
+**What Crun cannot do**, so the job goes to Kie or fal: a transparent
+background (GPT Image), a seed (every model), an end frame without a start
+frame, frames and likeness pictures in one job, more than 3 references or
+2,000 prompt characters on H3 Image, `4:5` or `auto` on H3 Image, and Grok
+Video 1.5 (Crun's price equals Kie's with fewer fields).
 
 ## Checking a price or a field live
 

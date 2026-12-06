@@ -1,4 +1,4 @@
-# MiniMax H3 (via Kie AI and fal.ai)
+# MiniMax H3 (via Crun, Kie AI and fal.ai)
 
 Cheap clips, 4–15 seconds, and the **only video model with a seed** (on fal).
 Since Kie's price cut, **768P on Kie is the cheapest H3 there is**: 0.20 USD for
@@ -88,6 +88,26 @@ jq -n --arg p "PROMPT" '{prompt:$p, duration:5, resolution:"480P", aspect_ratio:
 
 `x-fal-billable-units` in the headers is the real cost, but confirm what one
 unit means for this model before trusting it — it differs per model.
+
+## Crun
+
+**Half of Kie's price:** per 5 s, 0.0625 USD at 480P, **0.10 at 768P**, 0.1625
+at 2K (Crun's free estimate, 6 Dec 2026). **Measured 6 Dec 2026** (by the
+ContentCoach app): 5 s at 768P, 0.10 USD as quoted.
+
+| Field | Crun |
+|---|---|
+| Model ids | `minimax/h3-t2v` (text) · `minimax/h3-i2v` (frames) · `minimax/h3-r2v` (likeness) — schema pages `minimax/h3-text-to-video`, `…/h3-image-to-video`, `…/h3-reference-to-video` |
+| Frames | i2v: `img_urls` `[first]` or `[first, last]`, required — **an end frame needs a start frame**; `aspect_ratio` only `auto` |
+| Likeness | r2v: `reference_images`, up to 9 |
+| Resolution | `480P` `768P` `2K` — no 4K |
+| Other | `duration`, an integer; `fast_mode`. **No seed** — a seed means fal. Sound comes back as on the other routes |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"minimax/h3-t2v",input:{prompt:$p,
+  duration:5, resolution:"768P", aspect_ratio:"16:9"}}' > "/tmp/cc-$NAME.req.json"
+```
 
 ## How to prompt it
 

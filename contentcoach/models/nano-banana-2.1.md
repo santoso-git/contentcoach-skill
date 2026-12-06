@@ -1,4 +1,4 @@
-# Nano Banana 2.1 (Google, via Kie AI and fal.ai)
+# Nano Banana 2.1 (Google, via Crun, Kie AI and fal.ai)
 
 Google's successor to Nano Banana 2, released 6 Oct 2026. Same family and the
 same request shape as `nano-banana-2.md`, under a new id. On Kie it is **the
@@ -66,6 +66,25 @@ fal's schema also takes `seed` (same seed, same picture), and adds fields the
 skill does not need: `thinking_level`, `system_prompt`, `enable_web_search`,
 `safety_tolerance`. Poll at the URLs the submit returns; the sub-path is dropped
 as for every fal app.
+
+## Crun
+
+**The cheapest route when `CRUN_API_KEY` is set:** 0.015 · 0.025 · 0.035 USD at
+1K · 2K · 4K (3 · 5 · 7 credits, Crun's free estimate 6 Dec 2026). **Measured
+4 Dec 2026** (by the ContentCoach app): 1K, 0.015 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `google/nano-banana-2-1` — schema page `google/nano-banana-2-1` |
+| References | `img_urls`, up to 14 public URLs (Kie: `image_input`, 10) |
+| Size | `resolution` `1K` `2K` `4K`; `aspect_ratio` incl. `4:5` `21:9` `auto` |
+| Other | **no `output_format`**: read the file type from the result URL. No seed |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"google/nano-banana-2-1",input:{prompt:$p,
+  aspect_ratio:"16:9", resolution:"1K"}}' > "/tmp/cc-$NAME.req.json"
+```
 
 ## How to prompt it
 

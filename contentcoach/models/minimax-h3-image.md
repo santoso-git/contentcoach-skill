@@ -1,4 +1,4 @@
-# MiniMax H3 Image (via Kie AI)
+# MiniMax H3 Image (via Crun, Kie AI and fal.ai)
 
 MiniMax's image model, the image sibling of MiniMax H3 video. Text to image,
 or a new picture from up to 16 reference images. **The cheapest image model
@@ -51,6 +51,28 @@ NAME="NAME"   # the job name, see SKILL.md, Running a job
 jq -n --arg p "The man from Image 1 …" --arg r "https://…" '{prompt:$p, image_urls:[$r],
   image_size:{width:1360,height:768}, output_format:"png"}' > "/tmp/cc-$NAME.req.json"
 # submit to minimax/h3-image/edit (or text-to-image, without image_urls)
+```
+
+## Crun
+
+**Cheapest of all: 0.005 USD up to 2K, 0.01 at 4K, references free** (1 · 1 · 2
+credits, Crun's free estimate 6 Dec 2026). **Measured 4 Dec 2026** (by the
+ContentCoach app): 1K, 0.005 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `minimax/h3-image`, one id with or without references — schema page `minimax/h3-image` |
+| References | `img_urls`, **at most 3** public URLs. Crun documents no citation syntax; write "the man in the first reference image" |
+| Prompt | **at most 2,000 characters**; `enhance_prompt`, default on |
+| Size | `resolution` `1K` `2K` `4K`; `aspect_ratio` `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `3:1` `1:3` `21:9` — **no `4:5`, no `auto`** |
+
+More than three references, a longer prompt, 4:5 or `auto` go to Kie.
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"minimax/h3-image",input:{prompt:$p,
+  aspect_ratio:"4:3", resolution:"2K", enhance_prompt:true}}' > "/tmp/cc-$NAME.req.json"
+# references: add img_urls:["https://…"]
 ```
 
 ## The prompt is rewritten into English first

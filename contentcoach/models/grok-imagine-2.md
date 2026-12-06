@@ -1,4 +1,4 @@
-# Grok Imagine Image 2.0 (xAI, via Kie AI and fal.ai)
+# Grok Imagine Image 2.0 (xAI, via Crun, Kie AI and fal.ai)
 
 A different look from Nano Banana, and the cheapest image here. Reach for it when
 Nano Banana's reading of the brief is wrong, or when asked for.
@@ -53,6 +53,27 @@ jq -n --arg p "PROMPT" '{prompt:$p, aspect_ratio:"1:1", resolution:"1k", quality
 
 - Record `revised_prompt` from the response in the sidecar when it is not `null`.
 - **One billable unit is 0.01 USD** on this model: a `1k`/`low` image bills 4.
+
+## Crun
+
+**0.02 USD, the same as Kie, and it takes your own pictures:** `img_urls`, up
+to 5 public URLs, at no extra cost — fal charges 0.04 plus 0.01 per picture.
+So Crun is the route for an edit or a picture from references. Crun's free
+estimate, 6 Dec 2026, says 4 credits and marks it "estimated". **Measured
+6 Dec 2026** (by the ContentCoach app): 1:1 with one reference, 0.02 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `grok-imagine-image-2.0` — schema page `grok-imagine/image-2-0` |
+| References | `img_urls`, up to 5 public URLs, with `n: 1` |
+| Size | `aspect_ratio` `1:1` `2:3` `3:2` `3:4` `4:3` `9:16` `16:9` — **no `auto`**, no resolution or quality field |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"grok-imagine-image-2.0",input:{prompt:$p,
+  aspect_ratio:"16:9", n:1}}' > "/tmp/cc-$NAME.req.json"
+# your own pictures: add img_urls:["https://…"]
+```
 
 ## How to prompt it
 

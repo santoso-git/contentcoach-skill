@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ContentCoach — an image, video and sound skill for your coding agent</title>
-<meta name="description" content="A skill for Cursor, Codex and Claude Code that makes images, short videos, speech and sound effects with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Seedance and Eleven v4. Calls Kie AI and fal.ai directly with your own key, instead of a subscription to a generation app.">
+<meta name="description" content="A skill for Cursor, Codex and Claude Code that makes images, short videos, speech and sound effects with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Seedance and Eleven v4. Calls Crun, Kie AI and fal.ai directly with your own key, instead of a subscription to a generation app.">
 <meta property="og:title" content="ContentCoach — an image, video and sound skill for your coding agent">
 <meta property="og:description" content="Install one skill. Ask your agent for a picture, a clip or a voice-over; it comes back as a file in your project.">
 <link rel="canonical" href="https://skill.contentcoach.se/">
@@ -282,6 +282,49 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
   @keyframes printline{from{clip-path:inset(0 100% 0 0);opacity:.2}to{clip-path:inset(0 0 0 0);opacity:1}}
 }
 
+/* ---------- the viewer: a print held up to the light ---------- */
+.prints .print img,.prints .print video[autoplay]{cursor:zoom-in}
+.ptools .pview{display:inline-flex;align-items:center;gap:6px}
+.ptools .pview svg{width:12px;height:12px}
+.viewer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden}
+.viewer::backdrop{background:rgba(20,19,17,.9)}
+.v-scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;padding:clamp(14px,3vh,32px) var(--gutter) clamp(20px,4vh,40px);display:grid;place-items:center;scrollbar-color:var(--env) transparent}
+.v-sheet{display:grid;grid-template-columns:minmax(0,auto) minmax(260px,340px);gap:0;max-width:min(1320px,100%);background:var(--paper);border:1px solid var(--hair)}
+.v-media{padding:14px;display:grid;place-items:center;min-width:0;background:var(--paper)}
+.v-media img,.v-media video{display:block;max-width:100%;max-height:calc(100vh - 2 * clamp(14px,3vh,32px) - 30px);width:auto;height:auto;object-fit:contain;background:var(--paper-2)}
+.v-media.cutout img{background:var(--env)}
+.v-side{border-left:2px solid var(--ink);padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px;min-width:0;max-height:calc(100vh - 2 * clamp(14px,3vh,32px));overflow-y:auto}
+.v-bar{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.v-count{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-right:auto}
+.v-btn{display:inline-grid;place-items:center;width:38px;height:38px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);cursor:pointer;padding:0}
+.v-btn:hover{background:var(--env)}
+.v-btn:active{background:var(--lab);border-color:var(--lab);color:var(--paper)}
+.v-btn svg{width:16px;height:16px}
+.v-btn.v-close{background:var(--ink);color:var(--env)}
+.v-btn.v-close:hover{background:var(--ink-soft);border-color:var(--ink-soft)}
+.v-cap{display:grid;gap:10px}
+.v-cap .back{font-size:12.5px}
+.v-cap .prompt{font-size:14.5px}
+.v-cap .prompt-full{color:var(--ink-soft)}
+.v-alt{margin:0;font:400 14px/1.45 var(--sans);color:var(--ink-soft)}
+.v-keys{margin-top:auto;font:500 12px/1.4 var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){
+  .viewer[open]::backdrop{animation:dim .3s ease-out both}
+  .viewer.in .v-sheet{animation:lift .55s cubic-bezier(.16,1,.3,1) both}
+  .viewer.turn .v-media>*{animation:develop .45s cubic-bezier(.16,1,.3,1) both}
+  @keyframes lift{from{transform:translateY(36px) rotate(-1.2deg);opacity:0}to{transform:none;opacity:1}}
+  @keyframes develop{from{opacity:0;filter:blur(6px) saturate(.2)}to{opacity:1;filter:none}}
+}
+@media (max-width:900px){
+  .v-scroll{place-items:start center;padding:10px}
+  .v-sheet{grid-template-columns:1fr}
+  .v-media{padding:10px}
+  .v-media img,.v-media video{max-height:68vh}
+  .v-side{border-left:0;border-top:2px solid var(--ink);max-height:none;overflow:visible}
+  .v-bar{position:sticky;top:0;background:var(--paper);padding-top:4px;z-index:1}
+  .v-keys{display:none}
+}
+
 /* ---------- narrow ---------- */
 @media (max-width:900px){
   .env-grid{grid-template-columns:1fr;align-items:start}
@@ -348,7 +391,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
     <div class="env-grid">
       <div>
         <p class="lede">A skill for Cursor, Codex and Claude Code. Ask your agent for a picture or a short clip; the skill picks the model, places the order and saves the result in your project.</p>
-        <p class="lede-2"><b>It does the job of a Runway account and its MCP, without the account.</b> Seedance, Kling, Nano Banana and the rest run on your own Kie AI or fal.ai key, and you pay per image or clip at the provider's price, with no subscription. Your agent can write out the prompt or a timed shot list for you, and quotes every clip before it runs.</p>
+        <p class="lede-2"><b>It does the job of a Runway account and its MCP, without the account.</b> Seedance, Kling, Nano Banana and the rest run on your own Crun, Kie AI or fal.ai key, and you pay per image or clip at the provider's price, with no subscription. Your agent can write out the prompt or a timed shot list for you, and quotes every clip before it runs.</p>
 
         <div class="order-wrap">
           <div class="order" role="group" aria-label="An example order">
@@ -362,7 +405,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
               <span class="tick"><span class="box x" aria-hidden="true"></span>2K</span>
               <span class="tick"><span class="box" aria-hidden="true"></span>4K</span>
             </div></div>
-            <div class="order-row"><span>Agent</span><div class="fill note">Cursor, Codex or Claude Code, with your own Kie AI or fal.ai key.</div></div>
+            <div class="order-row"><span>Agent</span><div class="fill note">Cursor, Codex or Claude Code, with your own Crun, Kie AI or fal.ai key.</div></div>
           </div>
         </div>
 
@@ -377,9 +420,9 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
 
       <div class="fan" aria-hidden="true">
         <figure class="print p1" style="--ar:16/9"><img src="examples/contentcoach-skill_cup-windowsill_1790429059_720.webp" width="720" height="402" alt=""><figcaption>No. 1 · Nano Banana 2 · 2K</figcaption></figure>
-        <figure class="print p2" style="--ar:1/1"><img src="examples/contentcoach-skill_lighthouse-riso_1790429483_720.webp" width="720" height="720" alt=""><figcaption>No. 5 · Grok Imagine 2.0</figcaption></figure>
+        <figure class="print p2" style="--ar:1/1"><img src="examples/contentcoach-skill_seafloor-desk-gpt25-crun_1796590390_720.webp" width="720" height="720" alt=""><figcaption>No. 16 · GPT Image 2.5 · Crun</figcaption></figure>
         <figure class="print p3" style="--ar:4/3"><img src="examples/contentcoach-skill_bakery-sign_1790429269_720.webp" width="720" height="540" alt=""><figcaption>No. 3 · GPT Image 2 · 2K</figcaption></figure>
-        <div class="pocket"><span>Prints enclosed<small>11 frames and two clips · 1.29 USD in all</small></span></div>
+        <div class="pocket"><span>Prints enclosed<small>14 frames and three clips · 1.84 USD in all</small></span></div>
       </div>
     </div>
   </div>
@@ -390,7 +433,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
   <div class="wrap">
     <div class="sec-head">
       <h2>What the models made</h2>
-      <p>Ten images and two clips, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
+      <p>Fourteen images and three clips, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
     </div>
 
     <div class="prints">
@@ -484,20 +527,40 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
         <div class="shots-notes"><p class="solo-note"><b>The cheapest image here.</b> MiniMax H3 Image on Kie: 0.009 USD a picture at 2K, plus 0.0025 for the portrait it was given. The face came from that one photo, and the sign is spelled right; it went beside the door rather than above it.</p>
         <p class="solo-note"><b>Not for an exact logo.</b> H3 redraws logos and cartoon characters in its own style. When a logo must stay as drawn, use Nano Banana.</p></div>
       </div>
+
+      <h3 class="edit-head">One portrait, three models, through Crun</h3>
+      <div class="row">
+        <figure class="print" style="--ar:928/1152;--k:0.806"><img src="examples/contentcoach-skill_volcano-ridge-nb2-crun_1796590372.webp" width="928" height="1152" loading="lazy" alt="A bald man with a short beard in a charcoal shell jacket stands on a dark ridge; behind him a volcano erupts, lava runs through the valley and a green aurora lights the sky.">
+          <figcaption><span class="back"><span>No. 14</span><span>Nano Banana 2</span><span>1K · 4:5</span><span>Crun</span><b>0.025 USD</b></span>
+          <p class="prompt"><span>Prompt</span>The person stands on a narrow basalt ridge at the rim of an erupting volcano at blue hour, wearing a charcoal technical shell jacket, lit from below by rivers of orange lava that wind through the black valley behind…</p><p class="prompt prompt-full" hidden><span>Prompt</span>Using the person in the reference image, keep the face, hair and facial features exactly as in the reference. The person stands on a narrow basalt ridge at the rim of an erupting volcano at blue hour, wearing a charcoal technical shell jacket, lit from below by rivers of orange lava that wind through the black valley behind. Ash drifts through the air and a green aurora ripples across the sky above the plume. Wide shot from a low angle with a 24mm lens: the person sharp in the lower third, the eruption filling the frame behind. Photorealistic, cinematic colour, high dynamic range. No text, signs, labels or logos anywhere in the image.</p><div class="ptools"><button class="pfull" type="button" aria-expanded="false">Full prompt</button><button class="pcopy" type="button">Copy prompt</button></div></figcaption></figure>
+        <figure class="print" style="--ar:1024/1024;--k:1"><img src="examples/contentcoach-skill_cargo-ramp-grok2-crun_1796592265.webp" width="1024" height="1024" loading="lazy" alt="The same man in an olive flight suit and parachute harness stands in the open rear door of a cargo plane, hands on the frame, above clouds and snowy peaks at sunrise.">
+          <figcaption><span class="back"><span>No. 15</span><span>Grok Imagine 2.0</span><span>1K · 1:1</span><span>Crun</span><b>0.02 USD</b></span>
+          <p class="prompt"><span>Prompt</span>The person stands still in the open rear doorway of a cargo plane high above a sea of clouds at sunrise, both feet planted on the loading ramp and both hands resting on the door frame, wearing an olive flight suit and a parachute harness…</p><p class="prompt prompt-full" hidden><span>Prompt</span>Using the person in the reference image, keep the face, hair and facial features exactly as in the reference. The person stands still in the open rear doorway of a cargo plane high above a sea of clouds at sunrise, both feet planted on the loading ramp and both hands resting on the door frame, wearing an olive flight suit and a parachute harness. Full-length figure, head to feet, nothing cropped. Far below, snow-covered mountain peaks break through the clouds in pink and gold light. Shot from inside the dark fuselage looking out, warm rim light on the shoulders and the face clearly lit by the sunrise, 35mm lens, photorealistic, cinematic. No text, signs, labels or logos anywhere in the image.</p><div class="ptools"><button class="pfull" type="button" aria-expanded="false">Full prompt</button><button class="pcopy" type="button">Copy prompt</button></div></figcaption></figure>
+        <figure class="print" style="--ar:1024/1024;--k:1"><img src="examples/contentcoach-skill_seafloor-desk-gpt25-crun_1796590390.webp" width="1024" height="1024" loading="lazy" alt="The same man reads a book at an antique desk on a sandy sea floor, with silver fish circling, a manta ray overhead and blank sheets of paper floating up.">
+          <figcaption><span class="back"><span>No. 16</span><span>GPT Image 2.5</span><span>1K · 1:1</span><span>Crun</span><b>0.01 USD</b></span>
+          <p class="prompt"><span>Prompt</span>The person sits at an antique wooden writing desk on the white sand floor of a sunlit tropical sea, ten metres down, calmly reading a book as if in a quiet study, wearing a dark linen shirt that drifts in the current…</p><p class="prompt prompt-full" hidden><span>Prompt</span>Using the person in the reference image, keep the face, hair and facial features exactly as in the reference. The person sits at an antique wooden writing desk on the white sand floor of a sunlit tropical sea, ten metres down, calmly reading a book as if in a quiet study, wearing a dark linen shirt that drifts in the current. A school of silver fish spirals around the desk, a manta ray glides overhead, and shafts of sunlight fall through the surface in moving bands. Loose sheets of paper float upward from the desk. The book pages and the paper sheets are blank. Underwater wide-angle lens, crisp detail, turquoise and gold palette, photorealistic. No text, signs, labels or logos anywhere in the image.</p><div class="ptools"><button class="pfull" type="button" aria-expanded="false">Full prompt</button><button class="pcopy" type="button">Copy prompt</button></div></figcaption></figure>
+      </div>
+      <div class="shots">
+        <figure class="print clip" style="--ar:960/732"><video src="examples/contentcoach-skill_portrait-nod-kling3-crun_1796566781.mp4" poster="examples/contentcoach-skill_portrait-nod-kling3-crun_1796566781.webp" width="960" height="732" controls playsinline preload="none" aria-label="A five-second clip with sound, made from the portrait: the man looks into the camera, smiles, nods once and turns his head toward the light."></video>
+          <figcaption><span class="back"><span>No. 17</span><span>Kling 3.0</span><span>720p · 5 s · sound</span><span>the portrait as start frame</span><span>Crun</span><b>0.50 USD</b></span>
+          <p class="prompt"><span>Prompt</span>The man in the photo looks into the camera, smiles slightly and nods once, then turns his head toward the light on his right. Slow push-in. Soft studio light, dark background. Sound: quiet room tone.</p></figcaption></figure>
+        <div class="shots-notes"><p class="solo-note"><b>The same photo, three scenes.</b> One portrait went to three models, each with a scene written for it: a volcano, a cargo plane, the sea floor. The face held in all three; the cheapest, GPT Image 2.5 on Crun, cost a cent. Grok needed a second run: the first put a glowing disc across the body, so the prompt was rewritten to ask for a still, full-length figure.</p>
+        <p class="solo-note"><b>Then the photo itself, moving.</b> Kling took the portrait as its first frame and ran five seconds with sound. Crun charged 0.50 USD, against 0.57 on Kie. Sound on: press play.</p></div>
+      </div>
     </div>
 
     <div class="legend">
-      <div><h3>Nano Banana 2</h3><p>The default. Photos, scenes, products, and editing a picture you already have. Its successor, 2.1, costs half as much on Kie: 0.02 USD at 1K.</p></div>
+      <div><h3>Nano Banana 2</h3><p>The default. Photos, scenes, products, and editing a picture you already have. Its successor, 2.1, costs 0.015 USD at 1K on Crun and 0.02 on Kie.</p></div>
       <div><h3>GPT Image 2.5</h3><p>When words inside the image must be readable, and for careful edits. No. 7 is 2.5, Nos. 9 and 10 its slower Sunburst variant; Nos. 3 and 4 were made with 2, its predecessor.</p></div>
-      <div><h3>MiniMax H3 Image</h3><p>The cheapest picture: 0.009 USD at 1K or 2K on Kie. Photographic scenes and a person from a photo; it redraws logos in its own style. No. 13.</p></div>
+      <div><h3>MiniMax H3 Image</h3><p>The cheapest picture: 0.005 USD at 1K or 2K on Crun, 0.009 on Kie. Photographic scenes and a person from a photo; it redraws logos in its own style. No. 13.</p></div>
       <div><h3>Grok Imagine 2.0</h3><p>Cheap, with a looser, stylised hand.</p></div>
       <div><h3>Recraft Crisp Upscale</h3><p>Makes a picture you have twice as wide and twice as tall, and sharpens the detail already in it, for 0.0025 USD on Kie. It invents nothing: a blurred picture stays blurred.</p></div>
       <div><h3>BiRefNet v2</h3><p>Removes the background from a picture you already have, for about 0.001 USD on fal. Nothing is generated, so a product or a logo keeps every detail; a transparent PNG comes back.</p></div>
     </div>
     <div class="legend legend-video">
       <div><h3>Kling 3.0</h3><p>The default for video. Animates a still you like, 3–15 seconds, sound optional.</p></div>
-      <div><h3>MiniMax H3</h3><p>Cheap clips with dramatic motion, always with sound: 768P on Kie at 0.20 USD for five seconds. On fal, the only one that can repeat a take with a seed.</p></div>
-      <div><h3>Grok Video · Seedance</h3><p>Grok on fal keeps a person recognisable from photos; on Kie, and now on fal, it can run from a first picture to a last one. Seedance 2.0 Mini keeps the subject of a start frame, with sound, for 0.21 USD; Seedance 2.5 is for hero shots up to 30 seconds, at a price.</p></div>
+      <div><h3>MiniMax H3</h3><p>Cheap clips with dramatic motion, always with sound: 768P at 0.10 USD for five seconds on Crun, 0.20 on Kie. On fal, the only one that can repeat a take with a seed.</p></div>
+      <div><h3>Grok Video · Seedance</h3><p>Grok on fal keeps a person recognisable from photos; on Kie, and now on fal, it can run from a first picture to a last one. Seedance 2.0 Mini keeps the subject of a start frame, with sound, for 0.16 USD at 720p on Crun; Seedance 2.5 is for hero shots up to 30 seconds, at a price.</p></div>
     </div>
   </div>
 </section>
@@ -506,12 +569,12 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
   <div class="wrap">
     <div class="sec-head">
       <h2>Install the skill</h2>
-      <p>A key from Kie AI or fal.ai in your shell, and the skill folder linked into your agent. You pay the providers directly; nothing goes through ContentCoach.</p>
+      <p>A key from Crun, Kie AI or fal.ai in your shell, and the skill folder linked into your agent. You pay the providers directly; nothing goes through ContentCoach.</p>
     </div>
 
     <div class="tldr">
       <h3>Short version: give this to your agent</h3>
-      <div class="slip"><p class="say"><code>Install the ContentCoach skill from https://github.com/santoso-git/contentcoach-skill: clone it to ~/.contentcoach-skill and link its contentcoach folder into your skills folder. Then check whether KIE_API_KEY or FAL_KEY is set in my shell, without showing the value. If neither is, tell me where to create one and how to add it to my shell profile. Never ask me to paste a key into the chat.</code></p><button class="copy" type="button">Copy</button></div>
+      <div class="slip"><p class="say"><code>Install the ContentCoach skill from https://github.com/santoso-git/contentcoach-skill: clone it to ~/.contentcoach-skill and link its contentcoach folder into your skills folder. Then check whether CRUN_API_KEY, KIE_API_KEY or FAL_KEY is set in my shell, without showing the value. If none is, tell me where to create one and how to add it to my shell profile. Never ask me to paste a key into the chat.</code></p><button class="copy" type="button">Copy</button></div>
       <p class="hint">Paste it into Claude Code, Cursor or Codex. It installs the skill and checks for a key; the steps below do the same by hand.</p>
     </div>
 
@@ -520,8 +583,9 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
         <div class="lbl">1<small>Key</small></div>
         <div class="body">
           <h3>Get a key and put it in your shell</h3>
-          <p>Create one at <a href="https://kie.ai/api-key">Kie AI</a>, the cheapest for nearly every model, or at <a href="https://fal.ai/dashboard/keys">fal.ai</a>, and top up a little credit. One is enough; with both, the skill falls back from one to the other. Add the lines for the keys you have to <code>~/.zshrc</code> on a Mac or <code>~/.bashrc</code> on Linux, never to a project or git, then open a new terminal and restart your editor.</p>
-          <div class="cmdbox"><pre class="cmd"><code>export KIE_API_KEY="your-kie-key"
+          <p>Create one at <a href="https://crun.ai">Crun</a>, the cheapest for most image and video models, at <a href="https://kie.ai/api-key">Kie AI</a>, which has every model, or at <a href="https://fal.ai/dashboard/keys">fal.ai</a>, and top up a little credit. One is enough; with more, the skill falls back from one to the next. Add the lines for the keys you have to <code>~/.zshrc</code> on a Mac or <code>~/.bashrc</code> on Linux, never to a project or git, then open a new terminal and restart your editor.</p>
+          <div class="cmdbox"><pre class="cmd"><code>export CRUN_API_KEY="your-crun-key"
+export KIE_API_KEY="your-kie-key"
 export FAL_KEY="your-fal-key"</code></pre><button class="copy" type="button">Copy</button></div>
         </div>
       </div>
@@ -569,15 +633,15 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     </div>
     <div class="terms">
       <div><h3>Your agent writes the prompt, if you want</h3><p>Your words are sent as you wrote them. The first time you ask in a short sentence, the agent offers to write it out the way the model's own guide wants it: subject, light, camera, motion, sound, a timed shot list for a short story. Say yes once, yes always (<code>auto on</code>), or no; it asks only once. <code>prompt</code> does it on demand without running anything. No extra model, no extra call, no extra key: just a few hundred tokens of the agent you already use. It works well with smaller, cheaper agent models such as Claude Haiku, and it gets better as the agent you already use gets better. A finished prompt, such as one copied from the examples above, goes through untouched.</p></div>
-      <div><h3>Instead of a generation app</h3><p>No subscription to Higgsfield, Runway or a similar app. The skill runs the same kind of models through your own Kie AI or fal.ai account, and you pay per image or clip at the provider's price.</p></div>
+      <div><h3>Instead of a generation app</h3><p>No subscription to Higgsfield, Runway or a similar app. The skill runs the same kind of models through your own Crun, Kie AI or fal.ai account, and you pay per image or clip at the provider's price.</p></div>
       <div><h3>Alongside your other skills</h3><p>Your agent can use it in the same task as its other skills. A design skill builds a landing page, and this one makes the hero image, the product shots and a short clip for it, saved straight into the project.</p></div>
       <div><h3>Kept up to date</h3><p>Models and prices change every month. When a provider renames a model or changes a field or a price, the recipe is fixed, and new models get a recipe of their own as they come out. Run <code>git -C ~/.contentcoach-skill pull</code> to get them; the no-install route always reads the latest. Between updates, the skill can check a provider's current price and fields in its free catalogue.</p></div>
-      <div><h3>Your own key</h3><p>The skill calls Kie AI and fal.ai directly with a key you create there, and you pay them at their own prices. Nothing goes through ContentCoach, and nobody hands out keys.</p></div>
+      <div><h3>Your own key</h3><p>The skill calls Crun, Kie AI and fal.ai directly with a key you create there, and you pay them at their own prices. Nothing goes through ContentCoach, and nobody hands out keys.</p></div>
       <div><h3>Video is quoted first</h3><p>A clip costs roughly ten times an image. The skill shows you the model, provider, length, resolution and price before every clip, and runs only on your yes. One yes covers one run.</p></div>
-      <div><h3>Cheapest route first</h3><p>With a Kie key the skill starts there, since it is the cheaper provider for nearly every model, and falls back to fal. It always says which provider ran and what it cost.</p></div>
+      <div><h3>Cheapest route first</h3><p>With a Crun key the skill starts there, since it is the cheapest for most image and video models. Where Crun lacks a model or a feature it goes to Kie, and then to fal. It always says which provider ran and what it cost.</p></div>
       <div><h3>Drafts first</h3><p>Everything is made at 1K unless you ask. Ask for 2K or 4K once you have a favourite.</p></div>
       <div><h3>Real files, not descriptions</h3><p>For a logo, a product or a face, give the agent the file. A logo described in words comes back wrong every time.</p></div>
-      <div><h3>Where your data goes</h3><p>Prompts and reference images go straight from your machine to Kie AI or fal.ai, under your own account. For Kie, reference images are uploaded to its temporary file storage, which deletes them within one to three days; fal receives them inline. Result links expire within hours, so the skill downloads them straight away.</p></div>
+      <div><h3>Where your data goes</h3><p>Prompts and reference images go straight from your machine to Crun, Kie AI or fal.ai, under your own account. Crun takes reference images only as links, so the skill puts them in Kie's temporary storage first. For Kie, reference images are uploaded to its temporary file storage, which deletes them within one to three days; fal receives them inline. Result links expire within hours, so the skill downloads them straight away.</p></div>
     </div>
   </div>
 </section>
@@ -589,6 +653,9 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     </div>
     <ol class="log">
       <li><time datetime="2026-12-06">6 Dec<small>2026</small></time><ul>
+        <li><b>New provider: Crun.</b> With a <code>CRUN_API_KEY</code> the skill starts there for Nano Banana 2 and 2.1, GPT Image 2.5, Grok Imagine 2.0, MiniMax H3 Image, Kling 3.0, MiniMax H3, Seedance 2.0 Mini and Seedance 2.5, and goes to Kie for the rest. The cheapest image is now 0.005 USD, MiniMax H3 Image on Crun. The price list has a Crun column.</li>
+        <li><b>New examples, Nos. 14–17:</b> one portrait put into three scenes (a volcano, a cargo plane, the sea floor) and a five-second Kling clip, all through Crun, 0.555 USD together.</li>
+        <li><b>Click a print to enlarge it,</b> with its full prompt beside it. Arrow keys turn to the next one.</li>
         <li><b>Grok Video on fal</b> now makes ultra-wide clips in 21:9 and 5:2. Kie has neither shape, so they cost fal's price, about seven times Kie's.</li>
       </ul></li>
       <li><time datetime="2026-12-03">3 Dec<small>2026</small></time><ul>
@@ -681,91 +748,92 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
       <div class="sheet-head">
         <div>
           <h2 id="prices-title">Price list</h2>
-          <span class="docket">Kie AI and fal.ai · USD · 6 Dec 2026</span>
+          <span class="docket">Crun, Kie AI and fal.ai · USD · 6 Dec 2026</span>
         </div>
         <button class="x-close" type="button" data-close-prices><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg><span>Close</span></button>
       </div>
-      <p class="sheet-intro">What the two providers charge for every model the skill has a recipe for. You pay them directly, from your own account. A ticked box <span class="box mini x" aria-hidden="true"></span>marks a price measured in a real run; the rest are the provider's listed price.</p>
+      <p class="sheet-intro">What the three providers charge for every model the skill has a recipe for. You pay them directly, from your own account. A ticked box <span class="box mini x" aria-hidden="true"></span>marks a price measured in a real run; the rest are the provider's listed price, and Crun's are its own free estimate.</p>
 
       <table class="rate">
         <caption>Images <small>per image</small></caption>
-        <thead><tr><th scope="col">Size</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
+        <thead><tr><th scope="col">Size</th><th scope="col">Crun</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Nano Banana 2</th></tr>
-        <tr style="--i:1"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.04</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08</td></tr>
-        <tr style="--i:2"><td>2K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.12</td></tr>
-        <tr style="--i:3"><td>4K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.09</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.16</td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Nano Banana 2.1<small>new 6 Oct; quality not yet compared</small></th></tr>
-        <tr style="--i:4"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.02</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08</td></tr>
-        <tr style="--i:5"><td>2K</td><td>0.03</td><td class="none">—</td></tr>
-        <tr style="--i:6"><td>4K</td><td>0.045</td><td class="none">—</td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">GPT Image 2.5</th></tr>
-        <tr style="--i:7"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.03</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0136<small>0.021 with a reference</small></td></tr>
-        <tr style="--i:8"><td>2K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.05</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.028<small>with a reference</small></td></tr>
-        <tr style="--i:9"><td>4K</td><td>0.08</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.039<small>with a reference</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Grok Imagine 2.0</th></tr>
-        <tr style="--i:10"><td>1k</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.02<small>one size</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.04 low<small>0.06 medium</small></td></tr>
-        <tr style="--i:11"><td>2k</td><td class="none">—</td><td>0.06 low<small>0.08 medium</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">MiniMax H3 Image<small>plus 0.0025 a reference; fal prices it in tokens</small></th></tr>
-        <tr style="--i:12"><td>1K or 2K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.009<small>same price</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0295<small>1K, one reference</small></td></tr>
-        <tr style="--i:13"><td>4K</td><td>0.0275</td><td class="none">—</td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">BiRefNet v2<small>removes the background, fal only</small></th></tr>
-        <tr style="--i:14"><td>a picture</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.001<small>0.000575 per compute second</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Recraft Crisp Upscale<small>2× larger and sharper</small></th></tr>
-        <tr style="--i:15"><td>a picture</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0025</td><td>0.004<small>PNG in only</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Nano Banana 2</th></tr>
+        <tr style="--i:1"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.025</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.04</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08</td></tr>
+        <tr style="--i:2"><td>2K</td><td>0.03</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.12</td></tr>
+        <tr style="--i:3"><td>4K</td><td>0.04</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.09</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.16</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Nano Banana 2.1<small>quality not yet compared</small></th></tr>
+        <tr style="--i:4"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.015</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.02</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08</td></tr>
+        <tr style="--i:5"><td>2K</td><td>0.025</td><td>0.03</td><td class="none">—</td></tr>
+        <tr style="--i:6"><td>4K</td><td>0.035</td><td>0.045</td><td class="none">—</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">GPT Image 2.5<small>no transparency on Crun</small></th></tr>
+        <tr style="--i:7"><td>1K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.01</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.03</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0136<small>0.021 with a reference</small></td></tr>
+        <tr style="--i:8"><td>2K</td><td>0.035</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.05</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.028<small>with a reference</small></td></tr>
+        <tr style="--i:9"><td>4K</td><td>0.045</td><td>0.08</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.039<small>with a reference</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Grok Imagine 2.0</th></tr>
+        <tr style="--i:10"><td>1k</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.02</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.02<small>one size</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.04 low<small>0.06 medium</small></td></tr>
+        <tr style="--i:11"><td>2k</td><td class="none">—</td><td class="none">—</td><td>0.06 low<small>0.08 medium</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">MiniMax H3 Image<small>references free on Crun, 0.0025 each on Kie</small></th></tr>
+        <tr style="--i:12"><td>1K or 2K</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.005</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.009<small>same price</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0295<small>1K, one reference</small></td></tr>
+        <tr style="--i:13"><td>4K</td><td>0.01</td><td>0.0275</td><td class="none">—</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">BiRefNet v2<small>removes the background, fal only</small></th></tr>
+        <tr style="--i:14"><td>a picture</td><td class="none">—</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.001<small>0.000575 per compute second</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Recraft Crisp Upscale<small>2× larger and sharper</small></th></tr>
+        <tr style="--i:15"><td>a picture</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0025</td><td>0.004<small>PNG in only</small></td></tr>
         </tbody>
       </table>
 
       <table class="rate">
         <caption>Video <small>per 5-second clip</small></caption>
-        <thead><tr><th scope="col">Size</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
+        <thead><tr><th scope="col">Size</th><th scope="col">Crun</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Kling 3.0<small>Kie raised it on 10 Nov</small></th></tr>
-        <tr style="--i:16"><td>720p, no sound</td><td>0.38<small>0.0755/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:17"><td>720p, sound</td><td>0.57<small>0.1135/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:18"><td>1080p, no sound</td><td>0.505<small>0.101/s</small></td><td>0.56<small>0.112/s</small></td></tr>
-        <tr style="--i:19"><td>1080p, sound</td><td>0.755<small>0.151/s</small></td><td>0.84<small>0.168/s</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">MiniMax H3<small>always with sound; a seed on fal only</small></th></tr>
-        <tr style="--i:20"><td>480P</td><td class="none">—</td><td>0.25<small>0.05/s</small></td></tr>
-        <tr style="--i:21"><td>768P</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.20<small>0.04/s</small></td><td>0.30<small>0.06/s</small></td></tr>
-        <tr style="--i:22"><td>2K</td><td>0.33<small>0.065/s</small></td><td>0.65<small>0.13/s</small></td></tr>
-        <tr style="--i:23"><td>4K</td><td class="none">—</td><td>0.80<small>0.16/s</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Grok Video 1.5<small>sound can be switched off on Kie</small></th></tr>
-        <tr style="--i:24"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
-        <tr style="--i:25"><td>720p</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
-        <tr style="--i:26"><td>1080p</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Seedance 2.0 Mini<small>with sound, Kie only</small></th></tr>
-        <tr style="--i:27"><td>480p</td><td>0.10<small>0.019/s</small></td><td class="none">—</td></tr>
-        <tr style="--i:28"><td>720p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.21<small>0.041/s</small></td><td class="none">—</td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Seedance 2.5<small>up to 30 seconds</small></th></tr>
-        <tr style="--i:29"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td></tr>
-        <tr style="--i:30"><td>720p</td><td>1.58<small>0.315/s</small></td><td>2.37<small>0.473/s, listed</small></td></tr>
-        <tr style="--i:31"><td>1080p</td><td>3.95<small>0.79/s, listed</small></td><td>5.82<small>1.164/s, listed</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Kling 3.0</th></tr>
+        <tr style="--i:16"><td>720p, no sound</td><td>0.35<small>0.07/s</small></td><td>0.38<small>0.0755/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:17"><td>720p, sound</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.50<small>0.10/s</small></td><td>0.57<small>0.1135/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:18"><td>1080p, no sound</td><td>0.45<small>0.09/s</small></td><td>0.505<small>0.101/s</small></td><td>0.56<small>0.112/s</small></td></tr>
+        <tr style="--i:19"><td>1080p, sound</td><td>0.675<small>0.135/s</small></td><td>0.755<small>0.151/s</small></td><td>0.84<small>0.168/s</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">MiniMax H3<small>always with sound; a seed on fal only</small></th></tr>
+        <tr style="--i:20"><td>480P</td><td>0.0625<small>0.0125/s</small></td><td class="none">—</td><td>0.25<small>0.05/s</small></td></tr>
+        <tr style="--i:21"><td>768P</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.10<small>0.02/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.20<small>0.04/s</small></td><td>0.30<small>0.06/s</small></td></tr>
+        <tr style="--i:22"><td>2K</td><td>0.1625<small>0.0325/s</small></td><td>0.33<small>0.065/s</small></td><td>0.65<small>0.13/s</small></td></tr>
+        <tr style="--i:23"><td>4K</td><td class="none">—</td><td class="none">—</td><td>0.80<small>0.16/s</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Grok Video 1.5<small>not on Crun; sound can be switched off on Kie</small></th></tr>
+        <tr style="--i:24"><td>480p</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
+        <tr style="--i:25"><td>720p</td><td class="none">—</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
+        <tr style="--i:26"><td>1080p</td><td class="none">—</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Seedance 2.0 Mini<small>with sound; not on fal</small></th></tr>
+        <tr style="--i:27"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0725<small>0.0785 billed</small></td><td>0.10<small>0.019/s</small></td><td class="none">—</td></tr>
+        <tr style="--i:28"><td>720p</td><td>0.1575</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.21<small>0.041/s</small></td><td class="none">—</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Seedance 2.5<small>up to 30 seconds</small></th></tr>
+        <tr style="--i:29"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.50<small>10 s billed 0.9668</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td></tr>
+        <tr style="--i:30"><td>720p</td><td>1.075</td><td>1.58<small>0.315/s</small></td><td>2.37<small>0.473/s, listed</small></td></tr>
+        <tr style="--i:31"><td>1080p</td><td>2.65</td><td>3.95<small>0.79/s, listed</small></td><td>5.82<small>1.164/s, listed</small></td></tr>
         </tbody>
       </table>
 
       <table class="rate">
         <caption>Sound <small>speech per 1,000 characters, effects per second</small></caption>
-        <thead><tr><th scope="col">Unit</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
+        <thead><tr><th scope="col">Unit</th><th scope="col">Crun</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
-        <tr class="grp"><th colspan="3" scope="rowgroup">Eleven v4<small>speech; Turbo is faster</small></th></tr>
-        <tr style="--i:32"><td>1,000 characters</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>
-        <tr class="grp"><th colspan="3" scope="rowgroup">SFX v3<small>sound effects, fal only</small></th></tr>
-        <tr style="--i:33"><td>a second</td><td class="none">—</td><td>0.002</td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Eleven v4<small>speech; Turbo is faster</small></th></tr>
+        <tr style="--i:32"><td>1,000 characters</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">SFX v3<small>sound effects, fal only</small></th></tr>
+        <tr style="--i:33"><td>a second</td><td class="none">—</td><td class="none">—</td><td>0.002</td></tr>
         </tbody>
       </table>
 
       <div class="tally" style="--i:34">
-        <div><b>0.0136 USD</b><span>The cheapest image: GPT Image 2.5 on fal, at 1K.</span></div>
+        <div><b>0.005 USD</b><span>The cheapest image: MiniMax H3 Image on Crun, at 1K or 2K.</span></div>
         <div><b>0.06 USD</b><span>The cheapest clip: five seconds of Grok Video on Kie.</span></div>
       </div>
 
       <ul class="fine">
+        <li>Crun's prices come from its free estimate, read on 6 December. Seedance and Grok are settled on tokens there, so the bill can differ a little: a 480p Mini clip estimated at 0.0725 was billed 0.0785.</li>
+        <li>With a Crun key the skill starts there for the models Crun has, and moves to Kie when Crun lacks a model or a feature, such as a transparent background or Grok Video.</li>
         <li>Kling on Kie was measured at 0.07 USD a second, exactly the quote, before Kie raised it on 10 November; the new rates are Kie's list.</li>
         <li>GPT Image 2.5 comes as Flare, the default, and Sunburst, slower with finer detail. On Kie both cost the same; Sunburst was measured there at 0.03 USD for 1K, in one to one and a half minutes, and a transparent background works.</li>
-        <li>GPT Image 2.5 on fal is measured at every size at medium quality, Flare and Sunburst alike: 0.0136 USD for 1K from text, and 0.021, 0.028 and 0.039 USD at 1K, 2K and 4K when editing a picture. That makes fal the cheaper route for it.</li>
-        <li>The longest Seedance clip, 30 seconds at 720p, is 9.45 USD on Kie and listed at 14.19 USD on fal, where 480p measured well below its listed price. The skill quotes every clip and waits for your yes.</li>
-        <li>Seedance 2.0 Mini's price was first sold as a Kie discount ending on 7 October 2026. Kie still charged it after that date.</li>
+        <li>GPT Image 2.5 on fal is measured at every size at medium quality: 0.0136 USD for 1K from text, and 0.021, 0.028 and 0.039 USD at 1K, 2K and 4K when editing a picture.</li>
+        <li>The longest Seedance clip, 30 seconds at 720p, is 9.45 USD on Kie and listed at 14.19 USD on fal. The skill quotes every clip and waits for your yes.</li>
         <li>Nano Banana 2.1 on fal has no measured price above 1K yet, so 2K and 4K are not listed.</li>
         <li>1080p on Grok Video and Seedance 2.5 is the providers' list price, not yet run.</li>
         <li>Prices move. The provider's bill is what counts.</li>
@@ -776,13 +844,31 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
   <div class="rates-pocket" aria-hidden="true"><span>Price list enclosed<small>Pull out, read, tuck back in</small></span></div>
 </dialog>
 
+<dialog id="viewer" class="viewer" aria-label="Enlarged print">
+  <div class="v-scroll">
+    <article class="v-sheet">
+      <div class="v-media"></div>
+      <div class="v-side">
+        <div class="v-bar">
+          <span class="v-count" aria-live="polite"></span>
+          <button class="v-btn v-prev" type="button" aria-label="Previous print"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+          <button class="v-btn v-next" type="button" aria-label="Next print"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+          <button class="v-btn v-close" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button>
+        </div>
+        <div class="v-cap"></div>
+        <p class="v-keys">← → to turn the prints · Esc to put it back</p>
+      </div>
+    </article>
+  </div>
+</dialog>
+
 <script>
 (function(){
   var BASE='https://raw.githubusercontent.com/santoso-git/contentcoach-skill/main/contentcoach/SKILL.md';
   var REPO='https://github.com/santoso-git/contentcoach-skill';
   var AGENTS={
     cursor:{dir:'~/.cursor/skills',note:'Cursor reads skills from ~/.cursor/skills',hint:'Restart Cursor. The skill is used in Agent mode. To update, run git -C ~/.contentcoach-skill pull.'},
-    codex:{dir:'~/.agents/skills',note:'Codex reads skills from ~/.agents/skills',hint:'Restart Codex. The skill calls Kie AI and fal.ai over the network, so approve the curl calls when Codex asks, or use a sandbox mode that allows network. To update, run git -C ~/.contentcoach-skill pull.'},
+    codex:{dir:'~/.agents/skills',note:'Codex reads skills from ~/.agents/skills',hint:'Restart Codex. The skill calls Crun, Kie AI and fal.ai over the network, so approve the curl calls when Codex asks, or use a sandbox mode that allows network. To update, run git -C ~/.contentcoach-skill pull.'},
     claude:{dir:'~/.claude/skills',note:'Claude Code reads skills from ~/.claude/skills',hint:'Start a new session. Ask in plain words, or type /contentcoach. To update, run git -C ~/.contentcoach-skill pull.'}
   };
   var out=document.getElementById('agent-out');
@@ -828,6 +914,66 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
   dlg.addEventListener('cancel',function(e){e.preventDefault();closePrices();});
   dlg.addEventListener('close',function(){dlg.classList.remove('in','out'); document.documentElement.style.overflow='';});
   dlg.addEventListener('click',function(e){ if(!e.target.closest('.sheet')) closePrices(); });
+
+  // The viewer: click a print to hold it up large, with its back-print and full prompt.
+  var V=document.getElementById('viewer'), vm=V.querySelector('.v-media'), vc=V.querySelector('.v-cap'), vn=V.querySelector('.v-count');
+  var figs=[].slice.call(document.querySelectorAll('#prints .print'));
+  var cur=-1, opener=null;
+  var ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9.5 2.5h4v4M13.5 2.5 9 7M6.5 13.5h-4v-4M2.5 13.5 7 9"/></svg>';
+  figs.forEach(function(f,i){
+    var cap=f.querySelector('figcaption'); if(!cap) return;
+    var tools=cap.querySelector('.ptools');
+    if(!tools){tools=document.createElement('div');tools.className='ptools';cap.appendChild(tools);}
+    var b=document.createElement('button'); b.type='button'; b.className='pview'; b.innerHTML=ICON+'Enlarge';
+    b.setAttribute('aria-haspopup','dialog'); b.dataset.i=i; tools.insertBefore(b,tools.firstChild);
+    var m=f.querySelector('img,video[autoplay]');
+    if(m && !m.closest('.contact')) m.addEventListener('click',function(){show(i,b)});
+  });
+  function fill(i){
+    var f=figs[i], m=f.querySelector(':scope > img, :scope > video'), el;
+    if(m.tagName==='VIDEO'){
+      el=document.createElement('video'); el.src=m.currentSrc||m.src; el.poster=m.poster; el.controls=true; el.playsInline=true;
+      el.loop=m.loop; el.muted=m.muted; el.setAttribute('aria-label',m.getAttribute('aria-label')||'');
+      if(!still.matches) el.autoplay=true;
+    }else{
+      el=document.createElement('img'); el.src=m.currentSrc||m.src; el.alt=m.alt; el.width=m.naturalWidth||m.width; el.height=m.naturalHeight||m.height;
+    }
+    vm.className='v-media'+(f.classList.contains('cutout')?' cutout':'');
+    vm.replaceChildren(el);
+    var cap=f.querySelector('figcaption').cloneNode(true), parts=[];
+    var back=cap.querySelector('.back'); if(back) parts.push(back);
+    [].forEach.call(cap.querySelectorAll('.prompt.asked'),function(p){parts.push(p)});
+    var full=cap.querySelector('.prompt-full'), short=cap.querySelector('.prompt:not(.prompt-full):not(.asked)');
+    if(full){full.hidden=false; parts.push(full);} else if(short){parts.push(short);}
+    if(m.alt||m.getAttribute('aria-label')){var a=document.createElement('p');a.className='v-alt';a.textContent=m.alt||m.getAttribute('aria-label');parts.push(a);}
+    vc.replaceChildren.apply(vc,parts);
+    vn.textContent='Print '+(i+1)+' of '+figs.length;
+    V.querySelector('.v-scroll').scrollTop=0;
+    figs.forEach(function(g){var v=g.querySelector(':scope > video[autoplay]'); if(v) v.pause();});
+    cur=i;
+  }
+  function show(i,from){
+    opener=from||document.activeElement;
+    fill(i);
+    if(!V.open){V.classList.remove('turn'); V.showModal(); document.documentElement.style.overflow='hidden'; void V.offsetWidth; V.classList.add('in');}
+    V.querySelector('.v-close').focus({preventScroll:true});
+  }
+  function turn(d){ if(cur<0) return; V.classList.remove('turn'); void V.offsetWidth; fill((cur+d+figs.length)%figs.length); V.classList.add('turn'); }
+  function hide(){ if(V.open) V.close(); }
+  V.addEventListener('close',function(){
+    vm.replaceChildren(); V.classList.remove('in','turn'); document.documentElement.style.overflow=''; cur=-1;
+    if(!still.matches) figs.forEach(function(g){var v=g.querySelector(':scope > video[autoplay]'); if(v) v.play().catch(function(){});});
+    if(opener&&opener.focus) opener.focus({preventScroll:true});
+  });
+  V.querySelector('.v-close').addEventListener('click',hide);
+  V.querySelector('.v-prev').addEventListener('click',function(){turn(-1)});
+  V.querySelector('.v-next').addEventListener('click',function(){turn(1)});
+  V.addEventListener('click',function(e){ if(!e.target.closest('.v-sheet')) hide(); });
+  V.addEventListener('keydown',function(e){
+    if(e.target.closest('video')) return;
+    if(e.key==='ArrowRight'){e.preventDefault();turn(1)} else if(e.key==='ArrowLeft'){e.preventDefault();turn(-1)}
+  });
+  document.addEventListener('click',function(e){ var b=e.target.closest('.pview'); if(b) show(+b.dataset.i,b); });
 
   document.addEventListener('click',function(e){
     var t=e.target.closest('.pfull,.pcopy'); if(!t) return;

@@ -51,6 +51,10 @@ tables, which held exactly at 480p.
 corrected its price text by 10 Nov 2026, which had labelled this rate "720p";
 fal 0.25 USD per second, 1.25 for 5 s.
 
+**Not on Crun here.** Crun sells Grok Video 1.5 at Kie's price, with one list
+of up to 7 reference pictures and no frame or sound fields (schema, 4 Dec
+2026), so Kie stays first.
+
 ## What an image means
 
 - **Kie `image_urls`:** pictures of who the video is about, cited in the

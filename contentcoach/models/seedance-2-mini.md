@@ -1,4 +1,4 @@
-# Seedance 2.0 Mini (ByteDance, via Kie AI)
+# Seedance 2.0 Mini (ByteDance, via Crun and Kie AI)
 
 The cheap Seedance. Text-to-video or image-to-video, 4–15 seconds, 480p or
 720p, with sound included. In a side-by-side test on one start frame (4 Oct
@@ -75,6 +75,30 @@ NAME="NAME"   # the job name, see SKILL.md, Running a job
 jq -n --arg p "PROMPT" '{model:"bytedance/seedance-2-mini", input:{
   prompt:$p, resolution:"720p", aspect_ratio:"16:9",
   duration:5, generate_audio:true}}' > "/tmp/cc-$NAME.req.json"
+```
+
+## Crun
+
+**About a quarter under Kie:** per 5 s with sound, 0.0725 USD at 480p and
+0.1575 at 720p (Crun's free estimate, 6 Dec 2026, marked "estimated": Crun
+settles Seedance on tokens afterwards). **Measured:** 5 s at 480p billed
+0.0785 against a quote of 0.0725 (4 Dec 2026); 5 s at 720p billed 33.25
+credits, 0.166, against 31.5 listed (27 Oct). Quote with about a tenth on top.
+
+| Field | Crun |
+|---|---|
+| Model ids | `bytedance/seedance2-0-mini-t2v` · `-i2v` · `-r2v` — three where Kie has one. Schema pages `seedance/2-0-mini/text-to-video`, `…/image-to-video`, `…/reference-to-video` |
+| Sound | `audio`, default true in the schema — **always send it**; it was false in a run on 27 Oct |
+| Frames | i2v: `img_urls` `[first]` or `[first, last]`; an end frame needs a start |
+| Likeness | r2v: `reference_images`, up to 9 |
+| Other | `resolution` `480p` `720p`; `duration`, an integer |
+
+Frames and likeness pictures cannot go in one job on Crun either.
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"bytedance/seedance2-0-mini-t2v",input:{prompt:$p,
+  duration:5, resolution:"720p", aspect_ratio:"9:16", audio:true}}' > "/tmp/cc-$NAME.req.json"
 ```
 
 ## How to prompt it

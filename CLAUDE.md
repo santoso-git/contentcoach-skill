@@ -24,8 +24,8 @@ committed here is published.
 
 ## The boundary
 
-The skill calls **Kie AI** and **fal.ai** directly, with keys the user creates
-and pays for themselves (`KIE_API_KEY`, `FAL_KEY`). It has nothing to do with the
+The skill calls **Crun**, **Kie AI** and **fal.ai** directly, with keys the user
+creates and pays for themselves (`CRUN_API_KEY`, `KIE_API_KEY`, `FAL_KEY`). It has nothing to do with the
 ContentCoach web app or its API at create.contentcoach.se: no shared keys, no
 shared code, no calls. Users are not guests of anything; they are customers of
 the providers. When a provider changes a model id, a field or a price, fix the
@@ -33,8 +33,8 @@ recipe in `contentcoach/models/` from a real run.
 
 ## Working here
 
-- **Local only, git-ignored:** `.env` (copies of `KIE_API_KEY` and `FAL_KEY`
-  from the app repo, for test runs: `set -a; source .env; set +a`) and
+- **Local only, git-ignored:** `.env` (copies of `CRUN_API_KEY`, `KIE_API_KEY`
+  and `FAL_KEY` from the app repo, for test runs: `set -a; source .env; set +a`) and
   `generations/` (test outputs with sidecars). Never commit either.
 - **Pushing is a release.** Santoso approves each push explicitly; commit
   locally and ask.
@@ -77,15 +77,23 @@ recipe in `contentcoach/models/` from a real run.
   a Claude Haiku agent from a one-line brief (the sidecar keeps both); No. 13
   (Santoso himself at an "MCP" door, MiniMax H3 Image from his portrait)
   through the app on 19 Nov — the portrait is not published, the sidecar's
-  `refs` says `portrait.jpg`. Update the pocket total ("11 frames and two
-  clips · 1.29 USD") and the intro count when adding one.
+  `refs` says `portrait.jpg`; Nos. 14–17 (Santoso
+  from one photo in three scenes, by Nano Banana 2, Grok Imagine 2.0 and GPT
+  Image 2.5, and a Kling 3.0 clip from the same photo) through the app via Crun
+  on 6 Dec, prompts written by the app session that day. The app's house
+  presets (`web/lib/house-presets.js`) are not its own: Santoso pasted them in
+  on 19 Aug and does not know their source, so never publish them either.
+  The app's Seedance and Nano Banana preset libraries
+  (`data/…`) are scraped from elsewhere: never publish those prompts. Update the
+  pocket total ("14 frames and three clips · 1.84 USD") and the intro count
+  when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name
-  skill.contentcoach.se and the user's own Kie/fal key.
+  skill.contentcoach.se and the user's own Kie/fal key (not yet Crun).
 
 ## Rules
 
-- Never commit a key. The skill reads `KIE_API_KEY` and `FAL_KEY` from the environment.
+- Never commit a key. The skill reads `CRUN_API_KEY`, `KIE_API_KEY` and `FAL_KEY` from the environment.
 - In the skill files, write prices as `0.08 USD`: a dollar sign followed by a digit is
   substituted away when Claude Code loads a skill.
 - Video costs roughly ten times an image. The skill must keep the rule that the

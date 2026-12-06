@@ -1,4 +1,4 @@
-# GPT Image 2.5 — Flare and Sunburst (OpenAI, via Kie AI and fal.ai)
+# GPT Image 2.5 — Flare and Sunburst (OpenAI, via Crun, Kie AI and fal.ai)
 
 The one to reach for when **text inside the picture has to be readable** —
 signs, packaging, posters, UI mockups, lettering. Letterforms hold, and Swedish
@@ -91,6 +91,28 @@ jq -n --arg p "PROMPT" '{prompt:$p, image_size:{width:1360,height:768}, quality:
 - **One billable unit is one US dollar** on this model — not Nano Banana's 0.08.
 - `quality` scales the price roughly fourfold per step. Draft at `medium` or
   `low`; rerun only the winner higher.
+
+## Crun
+
+**The cheapest route at 1K: 0.01 USD** (2 credits), against fal's 0.0136. At
+2K and 4K Crun is 0.035 and 0.045 — fal stays cheaper there (0.0275, 0.0389
+with a reference). Crun's free estimate, 6 Dec 2026. **Measured 6 Dec 2026**
+(by the ContentCoach app): 1K, 1:1, one reference, 0.01 USD.
+
+| Field | Crun |
+|---|---|
+| Model id | `openai/gpt-image-2-5` for both directions; `model_variant` `flare` (default) or `sunburst` — schema page `openai/gpt-image-2-5` |
+| References | `img_urls`, up to 15 public URLs |
+| Size | `resolution` **`1k` `2k` `4k` in lowercase**; `aspect_ratio` incl. `4:5` `21:9` `auto`, **default `1:1`, so always send it** |
+| Background | **none.** A transparent background goes to Kie or fal |
+| Other | `n`, send 1. No `quality` field |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"openai/gpt-image-2-5",input:{prompt:$p,
+  model_variant:"flare", aspect_ratio:"1:1", resolution:"1k", n:1}}' > "/tmp/cc-$NAME.req.json"
+# references: add img_urls:["https://…"]
+```
 
 ## Sunburst
 
