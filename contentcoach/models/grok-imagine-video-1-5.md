@@ -14,10 +14,17 @@ SKILL.md, *Running a job*.
 | Model id | `grok-imagine-video-1-5-preview` — one endpoint | `xai/grok-imagine-video/v1.5/text-to-video` · `…/image-to-video` · `…/reference-to-video` |
 | Duration | number 1–15, default **8** | integer 1–15; default **6** on text- and image-to-video, **8** on reference-to-video |
 | Resolution | `480p` `720p` `1080p`, default `480p` | `480p` `720p` `1080p`; default `720p`; reference-to-video stops at `720p`, default **`480p`** |
-| Aspect | `auto` `1:1` `16:9` `9:16` `3:2` `2:3` | on text- and reference-to-video, never image-to-video |
+| Aspect | `auto` `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` | `16:9` (default) `4:3` `3:2` `1:1` `2:3` `3:4` `9:16` **`21:9` `5:2`**, on text- and reference-to-video, never image-to-video |
 | Images | `image_urls[]`, **one** since 2 Dec 2026 (was up to 7); or `first_frame_url`, `last_frame_url`, `loop_url`, `keyframes` | `image_url` (first frame), plus on image-to-video `end_image_url` and `keyframes` (up to 4); or `reference_image_urls[]` (likeness, up to 7) |
 | Sound | `enable_audio`, default `true` | on; `generate_audio: false` on image-to-video only |
 | Docs | https://kie.ai/model/grok-imagine-video-1-5-preview.md | https://fal.ai/models/xai/grok-imagine-video/v1.5/text-to-video |
+
+**21:9 and 5:2 mean fal.** Kie has neither (Kie's schema, 4 and 6 Dec 2026),
+so a clip in those shapes costs fal's price, about seven times Kie's: 5 s at
+480p is 0.40 USD on fal against 0.06 in 16:9 on Kie. Quote it as such. With a
+start frame the picture sets the shape on both. **Run on fal, 6 Dec 2026** (by
+the ContentCoach app, text-to-video at 480p): 21:9 came back 896×384, 5:2
+880×352.
 
 The defaults disagree, so **always send duration and resolution**. 1080p is
 listed but not yet run on either provider; see the cost table.

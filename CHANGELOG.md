@@ -4,6 +4,14 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 6 Dec 2026
+
+- **Grok Video on fal has 21:9 and 5:2** on text- and reference-to-video
+  (fal's schema, 6 Dec), run by the ContentCoach app: 896×384 and 880×352 at
+  480p. Kie has neither, so those shapes cost fal's price, about seven times
+  Kie's (0.40 USD for 5 s at 480p against 0.06). The recipe's Kie list now
+  includes 4:3 and 3:4, which Kie's schema has.
+
 ## 3 Dec 2026
 
 - **MiniMax H3 Image on fal is measured** (by the ContentCoach app): an edit
