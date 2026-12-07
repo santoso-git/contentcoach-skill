@@ -89,7 +89,7 @@ recipe in `contentcoach/models/` from a real run.
   when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name
-  skill.contentcoach.se and the user's own Kie/fal key (not yet Crun).
+  skill.contentcoach.se and the user's own Crun, Kie AI or fal.ai key.
 
 ## Rules
 
