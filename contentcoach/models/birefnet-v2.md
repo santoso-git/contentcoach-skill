@@ -12,6 +12,7 @@ including the schema check.
 |---|---|
 | Provider | **fal.ai only.** Kie has no BiRefNet; its `recraft/remove-background` is not tested here |
 | Endpoint | `fal-ai/birefnet/v2` |
+| Polling | the queue, with the `status_url` and `response_url` the submit returns. They sit under `fal-ai/birefnet/requests/{id}`, **without `/v2`**; a hand-built address with `/v2` answers 405 with an empty body (ContentCoach app, 8 Dec 2026) |
 | Input | `image_url` — a public URL or a base64 data URI (SKILL.md, *Reference images*) |
 | Output | `image.url`, a PNG with transparency, the same size as the source |
 | Cost | **0.000575 USD per compute second** (fal's price list, 18 Nov 2026) — about 0.001 USD a picture |

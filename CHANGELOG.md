@@ -6,6 +6,10 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 8 Dec 2026
 
+- **BiRefNet v2:** poll with the `status_url` and `response_url` fal returns.
+  They lack `/v2`; a hand-built address with `/v2` answers 405 (by the
+  ContentCoach app). SKILL.md's fal block already does this.
+
 - **MiniMax H3 Image, Crun against Kie:** twelve pictures with No. 13's prompt
   and portrait (by the ContentCoach app, 0.0925 USD) showed no clear
   difference; it looks like the same model. Crun reads `<Picture 1>`. Without
