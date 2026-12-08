@@ -14,7 +14,9 @@ USD and come from real runs unless marked as listed. To get the latest, run
   and portrait (by the ContentCoach app, 0.0925 USD) showed no clear
   difference; it looks like the same model. Crun reads `<Picture 1>`. Without
   Crun's `enhance_prompt` both pictures followed a written prompt, against one
-  of three with it; noted in the recipe as a thing to try, not a rule.
+  of four with it, and a tyre-change prompt lost its errors without it. The
+  recipe now sends `enhance_prompt: false` on Crun, since the skill always
+  writes the prompt out (Santoso's decision).
 
 - **New recipe: HappyWan and HappyWan Prime** (`models/happywan.md`),
   Alibaba's video model with sound, on Crun, Kie and fal. 2–45 seconds,

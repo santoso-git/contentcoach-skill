@@ -63,7 +63,7 @@ ContentCoach app): 1K, 0.005 USD.
 |---|---|
 | Model id | `minimax/h3-image`, one id with or without references — schema page `minimax/h3-image` |
 | References | `img_urls`, **at most 3** public URLs. Crun documents no citation syntax; write "the man in the first reference image" |
-| Prompt | **at most 2,000 characters**; `enhance_prompt`, default on |
+| Prompt | **at most 2,000 characters**; `enhance_prompt` — **send `false`** for a prompt written out by the skill (always, here), `true` only for a bare brief passed on unchanged. Crun's docs contradict themselves on the default, so always send it |
 | Size | `resolution` `1K` `2K` `4K`; `aspect_ratio` `1:1` `16:9` `9:16` `4:3` `3:4` `3:2` `2:3` `3:1` `1:3` `21:9` — **no `4:5`, no `auto`** |
 
 More than three references, a longer prompt, 4:5 or `auto` go to Kie.
@@ -78,16 +78,18 @@ no "-official" channel for H3 Image. Kie sends references to its edit model
 
 - **`<Picture 1>` works on Crun** as well as "the man in the first reference
   image" did; neither did better.
-- **With a prompt already written out, try `enhance_prompt: false`.** Both
-  pictures without the rewrite followed the prompt (open door, glance back,
-  sign above), against one of three with it; with it on, the framing varied
-  more. Two pictures are too few to settle it, so the body below keeps it on.
-  Kie's `expand_prompt: false` changed nothing visible in two pictures.
+- **`enhance_prompt: false` for a written prompt** (Santoso's decision, 8 Dec
+  2026). On the door prompt, both pictures without the rewrite followed it
+  (open door, glance back, sign above), against one of four with it. On a
+  tyre-change prompt, two with the rewrite came back with a tyre without a
+  rim and an extra wheel; two without it had the wheel, hub, calliper and
+  overall right (8 Dec, this skill). A lean from a few pictures, not a
+  finding. Kie's `expand_prompt: false` changed nothing visible in two.
 
 ```bash
 NAME="NAME"   # the job name, see SKILL.md, Running a job
 jq -n --arg p "PROMPT" '{model:"minimax/h3-image",input:{prompt:$p,
-  aspect_ratio:"4:3", resolution:"2K", enhance_prompt:true}}' > "/tmp/cc-$NAME.req.json"
+  aspect_ratio:"4:3", resolution:"2K", enhance_prompt:false}}' > "/tmp/cc-$NAME.req.json"
 # references: add img_urls:["https://…"]
 ```
 
