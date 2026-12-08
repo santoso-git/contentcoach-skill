@@ -414,7 +414,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5 13 8.5"/></svg></a>
           <button class="quiet pl" type="button" data-open-prices aria-haspopup="dialog">See the price list</button>
           <a class="quiet" href="https://github.com/santoso-git/contentcoach-skill/blob/main/contentcoach/SKILL.md">Read the skill</a>
-          <div class="stamp" aria-hidden="true">Updated<b>6 Dec 2026</b></div>
+          <div class="stamp" aria-hidden="true">Updated<b>8 Dec 2026</b></div>
         </div>
       </div>
 
@@ -561,6 +561,7 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
       <div><h3>Kling 3.0</h3><p>The default for video. Animates a still you like, 3–15 seconds, sound optional.</p></div>
       <div><h3>MiniMax H3</h3><p>Cheap clips with dramatic motion, always with sound: 768P at 0.10 USD for five seconds on Crun, 0.20 on Kie. On fal, the only one that can repeat a take with a seed.</p></div>
       <div><h3>Grok Video · Seedance</h3><p>Grok on fal keeps a person recognisable from photos; on Kie, and now on fal, it can run from a first picture to a last one. Seedance 2.0 Mini keeps the subject of a start frame, with sound, for 0.16 USD at 720p on Crun; Seedance 2.5 is for hero shots up to 30 seconds, at a price.</p></div>
+      <div><h3>HappyWan</h3><p>The longest clips, up to 45 seconds, and the one that edits or extends a video you already have. Five seconds at 480p is 0.225 USD on Crun. Not yet run.</p></div>
     </div>
   </div>
 </section>
@@ -649,9 +650,15 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
   <div class="wrap">
     <div class="sec-head">
       <h2>What changed</h2>
-      <p>The lab's log, newest first. Last updated <time datetime="2026-12-06">6 December 2026</time>.</p>
+      <p>The lab's log, newest first. Last updated <time datetime="2026-12-08">8 December 2026</time>.</p>
     </div>
     <ol class="log">
+      <li><time datetime="2026-12-08">8 Dec<small>2026</small></time><ul>
+        <li><b>New: HappyWan and HappyWan Prime,</b> Alibaba's video model, on Crun, Kie and fal: clips up to 45 seconds, and editing or extending a video you have. 0.225 USD for five seconds at 480p on Crun. Listed, not yet run.</li>
+        <li><b>Grok Video on Crun,</b> from a picture only, at Kie's price: 0.06 USD for five seconds at 480p, measured.</li>
+        <li><b>Better prompts</b> for Grok Imagine, GPT Image, Nano Banana, Kling and MiniMax H3, from the makers' own prompting guides.</li>
+        <li><b>Safer retries on Crun.</b> When Crun answers with a server error, the skill no longer resends the job elsewhere before checking whether it was taken.</li>
+      </ul></li>
       <li><time datetime="2026-12-06">6 Dec<small>2026</small></time><ul>
         <li><b>New provider: Crun.</b> With a <code>CRUN_API_KEY</code> the skill starts there for Nano Banana 2 and 2.1, GPT Image 2.5, Grok Imagine 2.0, MiniMax H3 Image, Kling 3.0, MiniMax H3, Seedance 2.0 Mini and Seedance 2.5, and goes to Kie for the rest. The cheapest image is now 0.005 USD, MiniMax H3 Image on Crun. The price list has a Crun column.</li>
         <li><b>New examples, Nos. 14–17:</b> one portrait put into three scenes (a volcano, a cargo plane, the sea floor) and a five-second Kling clip, all through Crun, 0.555 USD together.</li>
@@ -748,7 +755,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
       <div class="sheet-head">
         <div>
           <h2 id="prices-title">Price list</h2>
-          <span class="docket">Crun, Kie AI and fal.ai · USD · 6 Dec 2026</span>
+          <span class="docket">Crun, Kie AI and fal.ai · USD · 8 Dec 2026</span>
         </div>
         <button class="x-close" type="button" data-close-prices><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg><span>Close</span></button>
       </div>
@@ -797,10 +804,10 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <tr style="--i:21"><td>768P</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.10<small>0.02/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.20<small>0.04/s</small></td><td>0.30<small>0.06/s</small></td></tr>
         <tr style="--i:22"><td>2K</td><td>0.1625<small>0.0325/s</small></td><td>0.33<small>0.065/s</small></td><td>0.65<small>0.13/s</small></td></tr>
         <tr style="--i:23"><td>4K</td><td class="none">—</td><td class="none">—</td><td>0.80<small>0.16/s</small></td></tr>
-        <tr class="grp"><th colspan="4" scope="rowgroup">Grok Video 1.5<small>not on Crun; sound can be switched off on Kie</small></th></tr>
-        <tr style="--i:24"><td>480p</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
-        <tr style="--i:25"><td>720p</td><td class="none">—</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
-        <tr style="--i:26"><td>1080p</td><td class="none">—</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">Grok Video 1.5<small>from a picture only on Crun; sound can be switched off on Kie</small></th></tr>
+        <tr style="--i:24"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06<small>0.012/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.41<small>0.08/s + 0.01 per image</small></td></tr>
+        <tr style="--i:25"><td>720p</td><td>0.1125</td><td>0.11<small>0.0225/s</small></td><td>0.70<small>0.14/s</small></td></tr>
+        <tr style="--i:26"><td>1080p</td><td>0.20</td><td>0.20<small>0.04/s</small></td><td>1.25<small>0.25/s</small></td></tr>
         <tr class="grp"><th colspan="4" scope="rowgroup">Seedance 2.0 Mini<small>with sound; not on fal</small></th></tr>
         <tr style="--i:27"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0725<small>0.0785 billed</small></td><td>0.10<small>0.019/s</small></td><td class="none">—</td></tr>
         <tr style="--i:28"><td>720p</td><td>0.1575</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.21<small>0.041/s</small></td><td class="none">—</td></tr>
@@ -808,6 +815,10 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <tr style="--i:29"><td>480p</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.50<small>10 s billed 0.9668</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.70<small>0.14/s</small></td></tr>
         <tr style="--i:30"><td>720p</td><td>1.075</td><td>1.58<small>0.315/s</small></td><td>2.37<small>0.473/s, listed</small></td></tr>
         <tr style="--i:31"><td>1080p</td><td>2.65</td><td>3.95<small>0.79/s, listed</small></td><td>5.82<small>1.164/s, listed</small></td></tr>
+        <tr class="grp"><th colspan="4" scope="rowgroup">HappyWan · Prime<small>up to 45 seconds, with sound; listed, unrun</small></th></tr>
+        <tr style="--i:32"><td>480p</td><td>0.225<small>Prime 0.35</small></td><td>0.25<small>Prime 0.34</small></td><td>0.25<small>Prime 0.34</small></td></tr>
+        <tr style="--i:33"><td>720p</td><td>0.45<small>Prime 0.70</small></td><td>0.50<small>Prime 0.70</small></td><td>0.50<small>Prime 0.70</small></td></tr>
+        <tr style="--i:34"><td>1080p</td><td>0.90<small>Prime 1.40</small></td><td>1.00<small>Prime 1.40</small></td><td>1.00<small>Prime 1.40</small></td></tr>
         </tbody>
       </table>
 
@@ -816,26 +827,26 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <thead><tr><th scope="col">Unit</th><th scope="col">Crun</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
         <tr class="grp"><th colspan="4" scope="rowgroup">Eleven v4<small>speech; Turbo is faster</small></th></tr>
-        <tr style="--i:32"><td>1,000 characters</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>
+        <tr style="--i:35"><td>1,000 characters</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>
         <tr class="grp"><th colspan="4" scope="rowgroup">SFX v3<small>sound effects, fal only</small></th></tr>
-        <tr style="--i:33"><td>a second</td><td class="none">—</td><td class="none">—</td><td>0.002</td></tr>
+        <tr style="--i:36"><td>a second</td><td class="none">—</td><td class="none">—</td><td>0.002</td></tr>
         </tbody>
       </table>
 
-      <div class="tally" style="--i:34">
+      <div class="tally" style="--i:37">
         <div><b>0.005 USD</b><span>The cheapest image: MiniMax H3 Image on Crun, at 1K or 2K.</span></div>
-        <div><b>0.06 USD</b><span>The cheapest clip: five seconds of Grok Video on Kie.</span></div>
+        <div><b>0.06 USD</b><span>The cheapest clip: five seconds of Grok Video on Kie or Crun.</span></div>
       </div>
 
       <ul class="fine">
         <li>Crun's prices come from its free estimate, read on 6 December. Seedance and Grok are settled on tokens there, so the bill can differ a little: a 480p Mini clip estimated at 0.0725 was billed 0.0785.</li>
-        <li>With a Crun key the skill starts there for the models Crun has, and moves to Kie when Crun lacks a model or a feature, such as a transparent background or Grok Video.</li>
+        <li>With a Crun key the skill starts there for the models Crun has, and moves to Kie when Crun lacks a model or a feature, such as a transparent background or Grok Video from text. HappyWan Prime starts on Kie, a hair cheaper there.</li>
         <li>Kling on Kie was measured at 0.07 USD a second, exactly the quote, before Kie raised it on 10 November; the new rates are Kie's list.</li>
         <li>GPT Image 2.5 comes as Flare, the default, and Sunburst, slower with finer detail. On Kie both cost the same; Sunburst was measured there at 0.03 USD for 1K, in one to one and a half minutes, and a transparent background works.</li>
         <li>GPT Image 2.5 on fal is measured at every size at medium quality: 0.0136 USD for 1K from text, and 0.021, 0.028 and 0.039 USD at 1K, 2K and 4K when editing a picture.</li>
         <li>The longest Seedance clip, 30 seconds at 720p, is 9.45 USD on Kie and listed at 14.19 USD on fal. The skill quotes every clip and waits for your yes.</li>
         <li>Nano Banana 2.1 on fal has no measured price above 1K yet, so 2K and 4K are not listed.</li>
-        <li>1080p on Grok Video and Seedance 2.5 is the providers' list price, not yet run.</li>
+        <li>1080p on Grok Video and Seedance 2.5 is the providers' list price, not yet run. HappyWan has not run on any route; an edited or extended video also bills its input seconds.</li>
         <li>Prices move. The provider's bill is what counts.</li>
       </ul>
       <div class="perf" aria-hidden="true"></div>

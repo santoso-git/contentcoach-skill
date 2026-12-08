@@ -107,9 +107,24 @@ by the price.
   said ("tjugo procent", not "20 %").
 - **Only the words the user gave.** Do not add a greeting, a sign-off or a
   call to action.
-- **Tone goes in a leading tag** in square brackets — `[calm]`, `[warm]`,
-  `[excitedly]`, `[whispers]`, `[laughs]`, `[sighs]` — not in prose. Tags
-  count as characters.
+- **Tone goes in a leading tag** in square brackets, in English — `[calm]`,
+  `[warm]`, `[excitedly]`, `[whispers]`, `[laughs]`, `[sighs]` — not in prose.
+  Tags count as characters.
+- **Few tags, and only for the voice.** One at the start of a paragraph and
+  one where the mood shifts, not one per sentence. Describe the voice ("[low,
+  warm voice]"), never a sound: v4 can read a vague tag as a sound effect. No
+  action or music tags such as `[standing]` or `[music]`.
+- **Pacing with punctuation:** an ellipsis for a pause or a hesitation, a dash
+  for a short break. SSML `<break>` tags do not work on v4. Capitals on one or
+  two words at most, for emphasis.
+- Brand and product names stay exactly as written.
 - **A sound effect is described in English:** the action, the material, the
   space and the distance — "heavy wooden door creaks open and slams shut in a
   stone vault".
+- **One sound per run.** A short sequence joined with "then" works; several
+  unrelated sounds come out better one at a time.
+- **No counts:** "knock four times" is not followed. For a musical element,
+  name tempo and key ("drum loop, 90 BPM").
+- Audio words help where they fit: impact, whoosh, ambience, loop, drone,
+  foley, close-miked, distant. Add no music or voices the user did not ask
+  for.

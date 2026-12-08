@@ -1,7 +1,7 @@
 # Seedance 2.5 (ByteDance, via Crun, Kie AI and fal.ai)
 
-High-end video with native sound, and the only model here that goes past 15
-seconds — up to 30. Use it when asked for, or when the clip must be long.
+High-end video with native sound, up to 30 seconds (HappyWan, unrun, goes to
+45). Use it when asked for, or when the clip must be long.
 
 > **The most expensive thing in this skill by far.** A 5-second 720p clip is
 > 1.58 USD on Kie and listed at 2.37 on fal; 30 seconds at 720p is 9.45 USD on

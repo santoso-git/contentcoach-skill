@@ -117,7 +117,8 @@ From Google's own guide for the model:
   an edit, open with the verb — remove, replace, change, place — and say what
   stays the same. Don't re-describe what an image already shows.
 - Words in the picture: in quotes, with the lettering described — the word
-  "GLOW" in a flowing brush script. For more than a word or two, use GPT
+  "GLOW" in a flowing brush script. Text in another language than the prompt:
+  name the language and quote the exact words (Google's guide). For more than a word or two, use GPT
   Image 2.5.
 
 ## Changing an image you already made

@@ -179,7 +179,10 @@ From 799 working GPT Image 2 prompts (a public CC0 collection), measured:
   single softbox, sodium street light. Camera words land too (85mm, f/1.4).
 - **Exclusions go in the prompt**, since there is no negative field: "no text
   anywhere else, no watermark".
-- **An edit is a command:** what changes, and what must stay identical.
+- **An edit is a command:** "change only X", then what must stay identical
+  (OpenAI's image prompting guide, read 8 Dec 2026).
+- **Spell unusual words and brand names letter by letter** as well as in
+  quotes: the word "KVARNEN", K-V-A-R-N-E-N (the same guide).
 - Prose, not JSON, unless the subject is a labelled diagram.
 - A word with diacritics: quote it and name them, `the word "TÄVLING" with an
   umlaut over the A`.

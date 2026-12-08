@@ -77,10 +77,15 @@ jq -n --arg p "PROMPT" '{model:"grok-imagine-image-2.0",input:{prompt:$p,
 
 ## How to prompt it
 
-- **Name the finished asset first** — a product shot, a poster, a hero banner,
-  a portrait — before any description.
-- Then subject → setting → composition (distance, lens, angle, focal point) →
-  light → style → the details that must be exact. One paragraph, 30–70 words.
+From xAI's own Image prompting guide (docs.grok.com, Imagine, read 8 Dec 2026):
+
+- **The subject first,** with its form, what carries it and where it is. Then
+  detail and focus, art direction with two or three named props, light
+  (source, direction, hardness), colour and composition. One paragraph,
+  30–70 words.
+- **An edit names one to three changes, then what stays,** concretely: "same
+  wrist, same angle". An edit that opens with "keep everything" barely
+  touches the picture; a whole new prompt resets the scene.
 - **Style words come last.** A prompt that opens with "cinematic" or
   "premium" gives an attractive picture with no focus.
 - For photorealism, exact nouns and visible details, and state what generators

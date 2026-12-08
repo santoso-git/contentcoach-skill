@@ -51,9 +51,32 @@ tables, which held exactly at 480p.
 corrected its price text by 10 Nov 2026, which had labelled this rate "720p";
 fal 0.25 USD per second, 1.25 for 5 s.
 
-**Not on Crun here.** Crun sells Grok Video 1.5 at Kie's price, with one list
-of up to 7 reference pictures and no frame or sound fields (schema, 4 Dec
-2026), so Kie stays first.
+## Crun — from a picture only, at Kie's price
+
+Crun sells the same preview model at Kie's price (2.4 · 4.5 · 8 credits a
+second at 480p · 720p · 1080p), but **only from a picture**: no text-only job,
+no end frame, no sound field. **Measured 8 Dec 2026** (by the ContentCoach
+app): 480p, 5 s, one portrait, 0.06 USD, 70 s from submit to file. The clip
+started on the portrait, 640×480 after its 4:3, and had an audio track that
+was all but silent (−53 dB at most) although the prompt asked for room tone.
+Whether Crun gives the model's usual sound is not settled, so **when sound
+matters, use Kie**, whose `enable_audio` is on by default.
+
+| Field | Crun |
+|---|---|
+| Model id | `grok-imagine-video-1.5-preview` — schema page `grok-imagine/video-1-5-preview` |
+| Pictures | `img_urls`, 1–7, required. One is the picture to animate (a start frame); two to seven are likeness references |
+| Other | `resolution` `480p` `720p` (`1080p` with one picture only); `duration` 1–15, an integer; `aspect_ratio` `auto` `1:1` `2:3` `3:2` `16:9` `9:16`, ignored with one picture |
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"grok-imagine-video-1.5-preview",input:{prompt:$p,
+  img_urls:["https://…/start.jpg"], resolution:"480p", duration:5}}' > "/tmp/cc-$NAME.req.json"
+```
+
+Crun also lists `grok-imagine-video-1.5-preview-official`, which takes text
+alone and costs about four times as much (10 credits a second at 480p). Not
+used here.
 
 ## What an image means
 
@@ -136,6 +159,8 @@ From xAI's own guide, which is unusually specific:
 - **Sound** is on unless Kie gets `enable_audio: false` or fal's
   image-to-video gets `generate_audio: false` (unrun): physical impacts and
   ambience come through best. Put it last. Spoken lines are unreliable; add
-  one only if the user asked.
+  one only if the user asked. xAI says 1.5 lip-syncs speech, but the
+  ContentCoach app's runs more often returned only music on prompts driven
+  by mood. A run with a written line has not been made yet.
 - Don't ask for 4K or 8K (it stops at 1080p), and don't re-describe the
   reference.

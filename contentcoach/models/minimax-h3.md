@@ -119,5 +119,10 @@ jq -n --arg p "PROMPT" '{model:"minimax/h3-t2v",input:{prompt:$p,
 - **Direct the sound** like a shot, since there always is sound: instruments,
   timing, intent — "low drone, one restrained hit as the title locks" — or
   name the ambience you want.
+- **A camera move is type, amplitude and speed:** "push in with small
+  amplitude, slowly" (MiniMax's Video Prompt Writing Guide, read 8 Dec 2026).
+  Write amplitude and speed only when they matter. The guide's own shot format
+  (`[Shot 2] At 00:03.500, the camera cuts to …`) is unrun on these routes;
+  keep the time ranges above.
 - Lock a person by naming what must persist: hair, clothes, colours, props.
 - Negative direction works here: "hard cuts only, no dissolves".

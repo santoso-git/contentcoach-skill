@@ -82,7 +82,13 @@ body from the recipe's *Crun* section, never from its Kie section.
 background (GPT Image), a seed (every model), an end frame without a start
 frame, frames and likeness pictures in one job, more than 3 references or
 2,000 prompt characters on H3 Image, `4:5` or `auto` on H3 Image, and Grok
-Video 1.5 (Crun's price equals Kie's with fewer fields).
+Video 1.5 from text, to an end frame or with a sound switch (Crun takes it
+from a picture only, at Kie's price).
+
+**A failed submit is either a refusal or uncertain.** 402, 422 and 429 bill
+nothing; move the job. A 5xx, no answer or `code: 200` without a `task_id`
+may have been taken: read `…/client/account/usage` before resubmitting
+anywhere (SKILL.md, *Running a job*).
 
 ## Checking a price or a field live
 

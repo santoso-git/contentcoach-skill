@@ -4,6 +4,40 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 8 Dec 2026
+
+- **New recipe: HappyWan and HappyWan Prime** (`models/happywan.md`),
+  Alibaba's video model with sound, on Crun, Kie and fal. 2–45 seconds,
+  480p–1080p, text, frames or references to video, and editing or extending
+  a video. **Unrun**: fields from the three schemas and prices from the price
+  pages, 8 Dec 2026; Crun's checked with its free estimate (5 s at 480p, 45
+  credits = 0.225 USD). HappyWan is cheapest on Crun (0.045 USD a second at
+  480p), Prime on Kie and fal (0.068). Kie and fal default to 1080p and Kie's
+  duration to "the model picks", so the recipe always sends both. Input video
+  is billed too. fal's call path (`alibaba/happy-wan/…` or
+  `fal-ai/happy-wan/…`) is unconfirmed. Prompt advice from Martini's tested
+  guide (7 Dec 2026), with a link.
+- **Grok Video 1.5 on Crun**, from a picture only, at Kie's price. Measured
+  8 Dec 2026 by the ContentCoach app: 480p, 5 s, 0.06 USD, 70 s. Its audio
+  track was nearly silent, so a clip that needs sound goes to Kie.
+- **A failed Crun submit is read before the job moves.** 402, 422 and 429
+  bill nothing and go to Kie. A 5xx, no answer or `code: 200` without a
+  `task_id` may have been taken: check the Crun usage or balance before
+  resubmitting anywhere, or it can be paid twice. A 429 or 5xx while polling
+  means ask again; a failed job bills 0.
+- **Eleven v4:** more on writing the script (few tags, voice not sound, no
+  SSML `<break>`, pacing with punctuation) and the sound-effect prompt (one
+  sound per run, no counts).
+- **Prompt advice from the makers' own guides**, read 8 Dec 2026. Grok
+  Imagine 2.0 (xAI) now opens with the subject, not the kind of asset, and an
+  edit names one to three changes and then what stays. GPT Image 2.5
+  (OpenAI) spells unusual words and brand names letter by letter, and edits
+  as "change only X". Nano Banana (Google) names the language of text that
+  is not in the prompt's language. Kling 3.0 writes "one continuous long take
+  without any cuts" for a long action. MiniMax H3 describes a camera move by
+  type, amplitude and speed. On Grok Video 1.5, xAI's claim of lip-synced
+  speech is noted, unrun.
+
 ## 6 Dec 2026
 
 - **New provider: Crun** (crun.ai), with the user's own `CRUN_API_KEY`.

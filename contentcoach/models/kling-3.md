@@ -123,7 +123,8 @@ jq -n --arg p "PROMPT" '{model:"kling/v3",input:{prompt:$p,
 - **With a start frame**, the picture already says what is there: spend the
   prompt on what happens, and keep the person's clothes and props as they are.
 - **One continuous shot**, no shot markers: Kie's body sends
-  `multi_shots: false`.
+  `multi_shots: false`. For a long action, Kling's own 3.0 guide (read 8 Dec
+  2026) writes "one continuous long take without any cuts".
 - With sound on, one short line of ambience tied to the action.
 - Describe what should be there rather than what should not; only fal has a
   `negative_prompt` field.

@@ -1,6 +1,6 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini and Seedance 2.5, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini, Seedance 2.5 and HappyWan, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
 license: MIT
 ---
 
@@ -88,6 +88,7 @@ installed copy, fetch them from
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
 | Video — hero shot, or longer than 15 s | Seedance 2.5 | `seedance-2.5.md` |
+| Video — up to 45 s, or edit or extend a video you have (unrun) | HappyWan · Prime | `happywan.md` |
 | Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
@@ -110,7 +111,9 @@ Cheapest route first, and **say which route ran and why** in the reply.
   Grok Imagine 2.0 while taking your own pictures. Skip it when the job needs
   something Crun lacks (`models/providers.md`, *Crun*): a transparent
   background, a seed, an end frame without a start frame, and the rest listed
-  there. A 402 or 429 from Crun moves the job to Kie.
+  there. HappyWan **Prime** is the one model a hair cheaper on Kie. A 402,
+  422 or 429 from Crun moves the job to Kie; a 5xx or no answer does not
+  (*Running a job*, Crun).
 - **Kie next**, or first without a Crun key. It is cheaper than fal for nearly
   everything, and the only route for Grok Video's first-to-last frame.
 - **fal** when only `FAL_KEY` is set, when Kie fails, or when the job needs
@@ -438,8 +441,22 @@ TID=$(jq -r '.data.task_id // empty' "/tmp/cc-$NAME.submit.json")
 if [ -n "$TID" ]; then echo "task id: $TID"; else echo "SUBMIT FAILED — nothing to poll:"; jq -c '{code, message, errors}' "/tmp/cc-$NAME.submit.json"; fi
 ```
 
-A 402 (empty balance) or 429 (more than 20 jobs in 10 s) means the job was not
-created: run it on Kie instead, and say so.
+**Read a failed submit before moving the job.** The two kinds mean opposite
+things:
+
+- **A refusal in words bills nothing:** 402 (empty balance), 422 (a missing or
+  wrong field, "Missing Params or Type Error"), 429 (more than 20 jobs in
+  10 s). No job was created. Fix the field, or run it on Kie and say so.
+- **A 5xx, no answer, a body that is not JSON, or `code: 200` without a
+  `task_id` is uncertain.** Crun answers a server fault in JSON too
+  (`{"code": 500, "message": "Internal Service Error"}`), and none of these
+  says whether the job was taken. **Do not resubmit on Kie or fal yet** — that
+  can pay twice. Read `GET …/client/account/usage` or the balance first, and
+  tell the user.
+
+While polling, a 429 or 5xx from `TaskInfo` means ask again later, not a
+failed job. `code: 404` means Crun does not know the task id. A `failed` job
+bills 0 credits.
 
 **Crun — poll and download** (fill in `NAME` and the task id):
 
@@ -566,8 +583,9 @@ is which. Check the provider's pricing page before relying on them.
 | Kling 3.0, 5 s, no sound | **0.35 at 720p** · 0.45 at 1080p | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |
 | Kling 3.0, 5 s, with sound | **0.50 at 720p** · 0.675 at 1080p | 0.57 · 0.755 | 0.84 at 1080p |
 | MiniMax H3, 5 s | **0.0625 at 480P · 0.10 at 768P** · 0.1625 at 2K | 0.20 at 768P · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |
-| Grok Video 1.5, 5 s at 480p | — (Kie's price) | **0.06** · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
+| Grok Video 1.5, 5 s at 480p | 0.06, from a picture only (Kie's price) | **0.06** · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | 0.10 at 480p · 0.21 at 720p | — |
+| HappyWan · Prime, 5 s at 480p (listed, unrun) | **0.225** · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
 | Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | 0.70 · 1.58 · 3.95 (1080p listed) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
@@ -600,5 +618,6 @@ usually an empty balance, not a bad key. Check the balance before blaming auth.
 | Schema check prints `STOP` | The body has a field the model does not take, or a value it does not allow. Kie would bill the run and silently drop it. Fix the body before submitting. |
 | fal `COMPLETED` but the body has `detail` instead of `images`, `video` or `audio` | The job failed on the caller's side, usually a reference fal could not download. Report the `detail` text. |
 | Kie `state: fail` | Read `failMsg` and tell the user. Try once more at most. |
-| Crun 402 or 429 on submit | Empty balance, or more than 20 jobs in 10 s. No job was created: run it on Kie and say so. |
+| Crun 402, 422 or 429 on submit | Empty balance, a wrong field, or more than 20 jobs in 10 s. No job was created: fix it, or run it on Kie and say so. |
+| Crun 5xx, no answer, or `code: 200` without `task_id` | Uncertain: the job may have been taken. Do not resubmit elsewhere; read the Crun usage or balance first. |
 | Crun `status: failed` | Read `result.message` and tell the user. Try once more at most. |

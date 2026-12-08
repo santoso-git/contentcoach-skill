@@ -10,7 +10,7 @@ anywhere but the provider's.
 It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images,
 BiRefNet v2 for removing a background, Recraft Crisp Upscale for making a
 picture 2× larger, Kling 3.0, MiniMax H3, Grok Video,
-Seedance 2.0 Mini and Seedance 2.5 for video, and ElevenLabs' Eleven v4 for
+Seedance 2.0 Mini, Seedance 2.5 and HappyWan for video, and ElevenLabs' Eleven v4 for
 speech and SFX v3 for sound effects,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Crun**, **Kie AI** and **fal.ai** directly with your own API keys. You pay
@@ -93,7 +93,7 @@ job and falls back to the next.
   2026: Nano Banana, GPT Image 2.5 at 1K, MiniMax H3 Image, Kling 3.0, MiniMax
   H3 and Seedance. Create a key at https://crun.ai and top up some credits.
 - **Kie AI** — every model, and first where Crun is missing or cannot do the
-  job (a transparent background, Grok Video, speech). Create a key at
+  job (a transparent background, Grok Video from text, speech). Create a key at
   https://kie.ai/api-key and top up some credits.
 - **fal.ai** — the fallback, plus a few things only fal does (a seed on Nano
   Banana, Grok Imagine edits, MiniMax H3 at 480P, 4K or with a seed). Create a key at
@@ -211,9 +211,10 @@ it spends anything.
 | Kling 3.0, no sound | 720p 0.35 · 1080p 0.45 (L) | 720p 0.38 · 1080p 0.505 (L, raised 10 Nov) | 1080p 0.56 (L) |
 | Kling 3.0, sound | 720p 0.50 (M, 6 Dec) · 1080p 0.675 (L) | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
 | MiniMax H3, always sound | 480P 0.0625 · 768P 0.10 (M, 6 Dec) · 2K 0.1625 (L) | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
-| Grok Video 1.5 | — | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
+| Grok Video 1.5 | 480p 0.06 (M, 8 Dec), from a picture only | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
 | Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
 | Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
+| HappyWan (unrun) | 480p 0.225 · 720p 0.45 · 1080p 0.90 (L); Prime 0.35 · 0.70 · 1.40 | 480p 0.25 · 720p 0.50 · 1080p 1.00 (L); Prime 0.34 · 0.70 · 1.40 | as Kie (L) |
 
 **Sound**, per 1,000 characters of speech or per second of sound effect:
 
