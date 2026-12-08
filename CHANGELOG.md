@@ -6,6 +6,12 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 8 Dec 2026
 
+- **Homepage No. 13 replaced** by a Crun picture with the same prompt and
+  portrait, made by the ContentCoach app with `enhance_prompt: false` in its
+  Kie-against-Crun series (task 831c40a9…, 1 credit = 0.005 USD). The sign
+  now hangs above the door as asked; the Kie picture of 19 Nov (0.0115 USD)
+  had it beside the door. The pocket total stays 1.84 USD (1.835).
+
 - **BiRefNet v2:** poll with the `status_url` and `response_url` fal returns.
   They lack `/v2`; a hand-built address with `/v2` answers 405 (by the
   ContentCoach app). SKILL.md's fal block already does this.

@@ -76,7 +76,8 @@ recipe in `contentcoach/models/` from a real run.
   (octopus barista, six arms) with this skill on 9 Oct, its prompt written by
   a Claude Haiku agent from a one-line brief (the sidecar keeps both); No. 13
   (Santoso himself at an "MCP" door, MiniMax H3 Image from his portrait)
-  through the app on 19 Nov — the portrait is not published, the sidecar's
+  first through the app on Kie on 19 Nov, replaced on 8 Dec by the app's Crun
+  run of the same prompt with `enhance_prompt` off — the portrait is not published, the sidecar's
   `refs` says `portrait.jpg`; Nos. 14–17 (Santoso
   from one photo in three scenes, by Nano Banana 2, Grok Imagine 2.0 and GPT
   Image 2.5, and a Kling 3.0 clip from the same photo) through the app via Crun
