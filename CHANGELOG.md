@@ -17,6 +17,10 @@ USD and come from real runs unless marked as listed. To get the latest, run
   is billed too. fal's call path (`alibaba/happy-wan/…` or
   `fal-ai/happy-wan/…`) is unconfirmed. Prompt advice from Martini's tested
   guide (7 Dec 2026), with a link.
+- **HappyWan measured on Crun** (by the ContentCoach app, 8 Dec 2026):
+  `happywan-r2v`, one likeness picture, 5 s at 480P with sound, 45 credits =
+  0.225 USD as estimated, 227 s. Crun's reference-to-video takes a duration
+  of 2–45, or `-1` for an edit. Kie, fal and Prime are still unrun.
 - **Grok Video 1.5 on Crun**, from a picture only, at Kie's price. Measured
   8 Dec 2026 by the ContentCoach app: 480p, 5 s, 0.06 USD, 70 s. Its audio
   track was nearly silent, so a clip that needs sound goes to Kie.

@@ -8,9 +8,10 @@ have**. 2–45 seconds, the longest clip in this skill, at 480p, 720p or 1080p.
 end to end. It costs about 40 % more a second and bills input video at its own
 rate (below).
 
-> **Unrun, 8 Dec 2026.** Every field and price here is read from the
-> providers' schemas and price pages, not from a run. Say so in the quote, and
-> write what the run billed into the sidecar. A long clip is expensive: 45 s
+> **One route measured, 8 Dec 2026:** HappyWan on Crun, references to video
+> (below). Everything else here — Kie, fal, Prime, text, frames, edit and
+> extend — is read from the providers' schemas and price pages, unrun. Say so
+> in the quote, and write what the run billed into the sidecar. A long clip is expensive: 45 s
 > at 1080p is 8.10 USD on Crun. Quote every clip and wait for a yes
 > (SKILL.md, rule 1).
 
@@ -73,10 +74,16 @@ fal. So **HappyWan goes to Crun, Prime to Kie**.
 **Always send a whole number.** Left out on Kie, the price is unknown until
 the job ends. Editing is the exception everywhere: the clip keeps the source
 video's length (Kie and Crun require `duration: -1`; fal's edit endpoints have
-no duration field). Crun's reference-to-video schema lists `-1` as its only
-value while its description says 2–45; unresolved until a run.
+no duration field). On Crun's reference-to-video, `duration` takes 2–45 or
+`-1`, and `-1` is for an edit (the schema's `oneOf`; 5 ran on 8 Dec 2026).
 
 ## Crun (HappyWan first)
+
+**Measured 8 Dec 2026** (by the ContentCoach app): `happywan-r2v`, one
+likeness picture, `task_type: "reference"`, 5 s, `480P`, 16:9, sound on. 45
+credits = 0.225 USD, exactly the estimate. 227 s from submit to file. The clip
+was 5.04 s, 854×480 at 24 fps, with a sound track; the person was
+recognisable by head, beard and jumper in a full-figure action scene.
 
 ```bash
 NAME="NAME"   # the job name, see SKILL.md, Running a job

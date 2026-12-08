@@ -88,7 +88,7 @@ installed copy, fetch them from
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
 | Video — hero shot, or longer than 15 s | Seedance 2.5 | `seedance-2.5.md` |
-| Video — up to 45 s, or edit or extend a video you have (unrun) | HappyWan · Prime | `happywan.md` |
+| Video — up to 45 s, or edit or extend a video you have (Crun measured, the rest unrun) | HappyWan · Prime | `happywan.md` |
 | Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
@@ -585,7 +585,7 @@ is which. Check the provider's pricing page before relying on them.
 | MiniMax H3, 5 s | **0.0625 at 480P · 0.10 at 768P** · 0.1625 at 2K | 0.20 at 768P · 0.33 at 2K | 0.25 at 480P · 0.30 at 768P |
 | Grok Video 1.5, 5 s at 480p | 0.06, from a picture only (Kie's price) | **0.06** · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | 0.10 at 480p · 0.21 at 720p | — |
-| HappyWan · Prime, 5 s at 480p (listed, unrun) | **0.225** · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
+| HappyWan · Prime, 5 s at 480p | **0.225** (measured) · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
 | Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | 0.70 · 1.58 · 3.95 (1080p listed) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
