@@ -6,6 +6,12 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 8 Dec 2026
 
+- **MiniMax H3 Image, Crun against Kie:** twelve pictures with No. 13's prompt
+  and portrait (by the ContentCoach app, 0.0925 USD) showed no clear
+  difference; it looks like the same model. Crun reads `<Picture 1>`. Without
+  Crun's `enhance_prompt` both pictures followed a written prompt, against one
+  of three with it; noted in the recipe as a thing to try, not a rule.
+
 - **New recipe: HappyWan and HappyWan Prime** (`models/happywan.md`),
   Alibaba's video model with sound, on Crun, Kie and fal. 2–45 seconds,
   480p–1080p, text, frames or references to video, and editing or extending

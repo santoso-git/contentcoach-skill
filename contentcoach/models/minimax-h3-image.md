@@ -68,6 +68,22 @@ ContentCoach app): 1K, 0.005 USD.
 
 More than three references, a longer prompt, 4:5 or `auto` go to Kie.
 
+**Same model as Kie, judging by a side-by-side on 8 Dec 2026** (by the
+ContentCoach app): No. 13's prompt with the same portrait, 2K, 4:3, twelve
+pictures, 0.0925 USD in all. At two or three pictures a variant, neither route
+was clearly better; a poor Crun picture earlier that day was chance. Crun has
+no "-official" channel for H3 Image. Kie sends references to its edit model
+(1–16 references, paid each); Crun has one id with at most 3, free. Crun took
+20–47 s, Kie 22–85 s.
+
+- **`<Picture 1>` works on Crun** as well as "the man in the first reference
+  image" did; neither did better.
+- **With a prompt already written out, try `enhance_prompt: false`.** Both
+  pictures without the rewrite followed the prompt (open door, glance back,
+  sign above), against one of three with it; with it on, the framing varied
+  more. Two pictures are too few to settle it, so the body below keeps it on.
+  Kie's `expand_prompt: false` changed nothing visible in two pictures.
+
 ```bash
 NAME="NAME"   # the job name, see SKILL.md, Running a job
 jq -n --arg p "PROMPT" '{model:"minimax/h3-image",input:{prompt:$p,
