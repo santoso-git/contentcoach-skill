@@ -6,6 +6,18 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 8 Dec 2026
 
+- **Runs by the ContentCoach app since October, now in the recipes:**
+  MiniMax H3 on Kie at 2K, 6 s from a picture with sound, 0.39 USD (20 Nov);
+  H3 on Crun from a first and a last frame, 5 s at 768P, 0.10 USD (27 Oct);
+  Nano Banana 2.1 edits on Kie with one reference, 1K, 0.02 USD each (9 Oct),
+  and a 2K picture recorded at 0.03; GPT Image 2.5 with eight references on
+  fal's `/edit`, 0.0779 USD, where Kie failed twice with `failCode` 500 and
+  billed nothing (2 Dec); Grok Video 1.5 on Kie at 720p, 10 s from a picture,
+  0.225 USD (31 Oct). The Grok recipe no longer says fal's image-to-video is
+  unrun: it was measured at 0.41 USD on 21 Aug. Two of these (NB 2.1 at 2K,
+  Grok at 720p) come from the app's sidecars and are not checked against
+  Kie's bill.
+
 - **Homepage No. 13 replaced** by a Crun picture with the same prompt and
   portrait, made by the ContentCoach app with `enhance_prompt: false` in its
   Kie-against-Crun series (task 831c40a9…, 1 credit = 0.005 USD). The sign

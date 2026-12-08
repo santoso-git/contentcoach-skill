@@ -42,10 +42,12 @@ Measured 21 Aug 2026, one 5-second 480p clip from a picture on each route:
 
 5 s at 720p: 0.11 USD on Kie, 0.70 on fal. Also measured on Kie: 8 s and 10 s
 at 480p, 0.096 and 0.12 USD — the same 0.012 per second. Runs so far: Kie text-
-and image-to-video, fal text-to-video; fal's image- and reference-to-video are
-unrun. fal adds 0.01 USD per image,
-including the required frame. The 720p rows are extrapolated from the published
-tables, which held exactly at 480p.
+and image-to-video, fal text- and image-to-video (the 0.41 above); fal's
+reference-to-video is unrun. fal adds 0.01 USD per image,
+including the required frame. **Kie's 720p held too:** 10 s from a picture,
+0.225 USD (31 Oct 2026, the ContentCoach app's sidecar, not checked against
+Kie's bill). fal's 720p row is extrapolated from its published table, which
+held exactly at 480p.
 
 **1080p (listed, unrun):** Kie 0.04 USD per second, 0.20 for 5 s — Kie
 corrected its price text by 10 Nov 2026, which had labelled this rate "720p";

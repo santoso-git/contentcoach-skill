@@ -26,6 +26,11 @@ Send the body with the patterns in SKILL.md, *Running a job*.
 2736×1536 PNG, 10 credits = 0.05 USD as listed. It held the subject exactly
 while replacing the whole background.
 
+**Eight references** (by the ContentCoach app, 2 Dec 2026, base64, 1536×1024,
+`medium`): fal's `/edit` took them for **0.0779 USD**. The same job on Kie
+failed twice with `failCode` 500 and billed nothing. Many references go to
+fal.
+
 **Confirmed on fal, 27 Sep 2026**, all at `quality: medium`, measured from
 `x-fal-billable-units` (one unit = 1 USD), Flare and Sunburst alike:
 

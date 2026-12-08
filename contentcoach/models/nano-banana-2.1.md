@@ -26,9 +26,12 @@ Send the body with the patterns in SKILL.md, *Running a job*.
 **Confirmed on Kie, 8 Oct 2026:** text-to-image, 1K, 3:2 → 1264×848 PNG,
 4 credits = **0.02 USD, as listed**, in under 15 seconds. **Confirmed on fal, 6
 Oct 2026:** text-to-image at 1K, 0.08 USD (`x-fal-billable-units`), PNG
-1024×1024, quoted lettering rendered correctly. **Editing with references is
-not yet run on either route.** Kie's 2K and 4K are its listed prices; fal's are
-not known — read `x-fal-billable-units` after the run.
+1024×1024, quoted lettering rendered correctly. **Confirmed on Kie, 9 Oct
+2026** (by the ContentCoach app): two edits with one reference, 1K, 3:2, 0.02
+USD each, as listed. A 2K picture on Kie was recorded at 0.03 USD (1 Nov 2026,
+the app's sidecar, not checked against Kie's bill). Editing on fal is unrun.
+Kie's 4K is its listed price; fal's 2K and 4K are not known — read
+`x-fal-billable-units` after the run.
 
 ## Kie AI
 

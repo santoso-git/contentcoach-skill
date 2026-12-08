@@ -42,13 +42,14 @@ prompt; if the clip must be silent, strip the track afterwards with
 | Route and resolution | per second | 5 s | 15 s |
 |---|---|---|---|
 | **Kie `768P`** | **0.04 USD** | **0.20 USD** | 0.60 USD |
-| Kie `2K` (its default, listed) | 0.065 USD | 0.33 USD | 0.98 USD |
+| Kie `2K` (its default) | 0.065 USD | 0.33 USD | 0.98 USD |
 | fal `480P` | 0.05 USD | 0.25 USD | 0.75 USD |
 | fal `768P` | 0.06 USD | 0.30 USD | 0.90 USD |
 | fal `2K` (its default) | 0.13 USD | 0.65 USD | 1.95 USD |
 | fal `4K` | 0.16 USD | 0.80 USD | 2.40 USD |
 
-fal's prices are its listed ones (15 Oct 2026). Kie is half fal's price at
+Kie's 2K is measured: 6 s from a picture, with sound, 0.39 USD (20 Nov 2026,
+by the ContentCoach app). fal's prices are its listed ones (15 Oct 2026). Kie is half fal's price at
 2K and two thirds of it at 768P. Go to fal only for 480P, 4K or
 a seed.
 
@@ -93,7 +94,9 @@ unit means for this model before trusting it — it differs per model.
 
 **Half of Kie's price:** per 5 s, 0.0625 USD at 480P, **0.10 at 768P**, 0.1625
 at 2K (Crun's free estimate, 6 Dec 2026). **Measured 6 Dec 2026** (by the
-ContentCoach app): 5 s at 768P, 0.10 USD as quoted.
+ContentCoach app): 5 s at 768P, 0.10 USD as quoted. A first and a last
+frame cost the same, 20 credits = 0.10 USD for 5 s at 768P (27 Oct 2026, by
+the app).
 
 | Field | Crun |
 |---|---|
