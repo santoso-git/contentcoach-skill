@@ -4,6 +4,23 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 9 Dec 2026
+
+- **New recipe: Suno** (`models/suno.md`), music with or without vocals and
+  short sounds, on Crun and Kie at the same price: 0.06 USD a request with
+  two takes, 0.0125 a sound (Crun's free estimate and Kie's catalogue, 9 Dec
+  2026). New songs, sounds, cover, extend and the add-vocals, add-instrumental
+  and mashup jobs are measured on Kie (2 and 5 Oct 2026), a cover on Crun (8
+  Dec 2026), all by the ContentCoach app; a new song and sounds on Crun are
+  unrun. Crun wants `instrumental` in both modes. WAV, timed lyrics, add
+  vocals, add instrumental and mashup are Kie only. Lyrics come from the user;
+  no artist names in the style.
+- **New recipe: Nano Banana 3** (`models/nano-banana-3.md`), Google's newest
+  (8 Dec 2026), on Kie and fal, **unrun**: transparent backgrounds, 8K, up to
+  14 references. Kie 0.02 · 0.03 · 0.045 · 0.09 USD at 1K · 2K · 4K · 8K,
+  read 9 Dec 2026; fal is token-priced. Crun does not carry it yet. Nano
+  Banana 2 stays the default.
+
 ## 8 Dec 2026
 
 - **Runs by the ContentCoach app since October, now in the recipes:**

@@ -7,10 +7,10 @@ and sound from your AI agent. It is plain text — one `SKILL.md` and a recipe p
 run with `curl` and `jq`. No server, no package to install, no account
 anywhere but the provider's.
 
-It covers Nano Banana 2 and 2.1, GPT Image 2.5 and Grok Imagine for images,
+It covers Nano Banana 2, 2.1 and 3, GPT Image 2.5 and Grok Imagine for images,
 BiRefNet v2 for removing a background, Recraft Crisp Upscale for making a
 picture 2× larger, Kling 3.0, MiniMax H3, Grok Video,
-Seedance 2.0 Mini, Seedance 2.5 and HappyWan for video, and ElevenLabs' Eleven v4 for
+Seedance 2.0 Mini, Seedance 2.5 and HappyWan for video, Suno for music, and ElevenLabs' Eleven v4 for
 speech and SFX v3 for sound effects,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Crun**, **Kie AI** and **fal.ai** directly with your own API keys. You pay
@@ -198,6 +198,7 @@ it spends anything.
 |---|---|---|---|
 | Nano Banana 2 | 1K 0.025 (M, 6 Dec) · 2K 0.03 · 4K 0.04 (L) | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
 | Nano Banana 2.1 | 1K 0.015 (M, 4 Dec) · 2K 0.025 · 4K 0.035 (L) | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
+| Nano Banana 3, unrun | — | 1K 0.02 · 2K 0.03 · 4K 0.045 · 8K 0.09 (L, 9 Dec) | priced in tokens, about 0.04 at 1K (estimate) |
 | GPT Image 2.5 | 1K 0.01 (M, 6 Dec) · 2K 0.035 · 4K 0.045 (L), no transparency | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
 | MiniMax H3 Image | 1K 0.005 (M, 4 Dec) · 2K 0.005 · 4K 0.01 (L), references free | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
 | Grok Imagine 2.0 | 0.02 (M, 6 Dec), references free | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
@@ -215,6 +216,13 @@ it spends anything.
 | Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
 | Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
 | HappyWan | 480p 0.225 (M, 8 Dec) · 720p 0.45 · 1080p 0.90 (L); Prime 0.35 · 0.70 · 1.40 (L) | 480p 0.25 · 720p 0.50 · 1080p 1.00 (L); Prime 0.34 · 0.70 · 1.40 | as Kie (L) |
+
+**Music**, one request, two takes:
+
+| Model | Crun | Kie AI |
+|---|---|---|
+| Suno V6, a song | 0.06 (L, 9 Dec; a cover M, 8 Dec) | 0.06 (M, 2 Oct) |
+| Suno V6, a sound or loop | 0.0125 (L, 9 Dec) | 0.0125 (M, 2 Oct) |
 
 **Sound**, per 1,000 characters of speech or per second of sound effect:
 

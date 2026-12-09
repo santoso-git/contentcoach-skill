@@ -1,12 +1,12 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2 and 2.1, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini, Seedance 2.5 and HappyWan, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a voice-over, spoken text or a sound effect, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2, 2.1 and 3, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini, Seedance 2.5 and HappyWan, music and sounds with Suno, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a song, background music, a jingle, a loop, a voice-over, spoken text or a sound effect, or mentions ContentCoach.
 license: MIT
 ---
 
 # ContentCoach — images, video and sound with your own keys
 
-Makes images and short videos, and speech and sound effects, by calling up to three providers, **Crun**, **Kie AI** and **fal.ai**,
+Makes images and short videos, music, speech and sound effects, by calling up to three providers, **Crun**, **Kie AI** and **fal.ai**,
 over HTTP with `curl`. The user brings their own keys and pays the providers
 directly; nothing goes through any other server. Every output lands in one flat
 folder with a JSON sidecar recording how it was made.
@@ -78,6 +78,7 @@ installed copy, fetch them from
 |---|---|---|
 | Image — default, drafts, edits with references | Nano Banana 2 | `nano-banana-2.md` |
 | Image — the newer Nano Banana, half the price on Kie; on request or for cheap drafts | Nano Banana 2.1 | `nano-banana-2.1.md` |
+| Image — the newest Nano Banana (8 Dec 2026, unrun): transparent background, 8K, 14 references; Kie and fal only | Nano Banana 3 | `nano-banana-3.md` |
 | Image — readable text in the picture, transparent background; Sunburst for fine detail | GPT Image 2.5 (Flare, Sunburst) | `gpt-image-2.5.md` |
 | Image — cheapest, photographic, a person from a photo (not for an exact logo) | MiniMax H3 Image | `minimax-h3-image.md` |
 | Image — a different look | Grok Imagine 2.0 | `grok-imagine-2.md` |
@@ -89,6 +90,7 @@ installed copy, fetch them from
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
 | Video — hero shot, or longer than 15 s | Seedance 2.5 | `seedance-2.5.md` |
 | Video — up to 45 s, or edit or extend a video you have (Crun measured, the rest unrun) | HappyWan · Prime | `happywan.md` |
+| Music, song, jingle, background track; sounds and loops (two takes a request) | Suno V6 | `suno.md` |
 | Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
@@ -108,7 +110,7 @@ Cheapest route first, and **say which route ran and why** in the reply.
 - **Crun first** when `CRUN_API_KEY` is set and the recipe has a *Crun*
   section: it undercuts Kie on Nano Banana 2 and 2.1, GPT Image 2.5 at 1K, H3
   Image, Kling 3.0, MiniMax H3 and both Seedance models, and matches Kie on
-  Grok Imagine 2.0 while taking your own pictures. Skip it when the job needs
+  Grok Imagine 2.0 while taking your own pictures, and Suno at the same price. Skip it when the job needs
   something Crun lacks (`models/providers.md`, *Crun*): a transparent
   background, a seed, an end frame without a start frame, and the rest listed
   there. HappyWan **Prime** is the one model a hair cheaper on Kie. A 402,
@@ -575,6 +577,7 @@ is which. Check the provider's pricing page before relying on them.
 |---|---|---|---|
 | Nano Banana 2, 1K · 2K · 4K | **0.025** · 0.03 · 0.04 | 0.04 · 0.06 · 0.09 | 0.08 · 0.12 · 0.16 |
 | Nano Banana 2.1, 1K · 2K · 4K | **0.015** · 0.025 · 0.035 | 0.02 · 0.03 · 0.045 | 0.08 at 1K |
+| Nano Banana 3, 1K · 2K · 4K · 8K (listed, unrun) | — | **0.02** · 0.03 · 0.045 · 0.09 | token-priced, about 0.04 at 1K |
 | GPT Image 2.5, 1K · 2K · 4K | **0.01** · 0.035 · 0.045 (no transparency) | 0.03 · 0.05 · 0.08 | 0.0136 at 1K · with a reference 0.021 · **0.028 · 0.039**, `medium` |
 | Grok Imagine 2.0, 1k | 0.02, references free | 0.02 | 0.04 `low` · 0.06 `medium` |
 | MiniMax H3 Image, 1K or 2K · 4K | **0.005** · 0.01, references free (3 at most) | 0.009 · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |
@@ -587,6 +590,7 @@ is which. Check the provider's pricing page before relying on them.
 | Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | 0.10 at 480p · 0.21 at 720p | — |
 | HappyWan · Prime, 5 s at 480p | **0.225** (measured) · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
 | Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | 0.70 · 1.58 · 3.95 (1080p listed) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
+| Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125 | — |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
 
