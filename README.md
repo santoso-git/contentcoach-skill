@@ -18,7 +18,7 @@ them directly; nothing goes through anyone else.
 
 **Instead of a generation app.** You don't need a subscription to Higgsfield,
 Runway or a similar app. The skill runs the same kind of models through your own
-Crun, Kie AI or fal.ai account, and you pay per image or clip at the provider's price.
+Crun, Kie AI or fal.ai account, and you pay per image, clip or song at the provider's price.
 
 **Alongside your other skills.** Your agent can use it in the same task as its
 other skills. A design skill builds a landing page, and this one makes the hero
@@ -169,7 +169,8 @@ What changed, and when, is in [CHANGELOG.md](CHANGELOG.md).
 ## 💰 What it costs
 
 You pay Crun, Kie and fal at their own prices. A draft image is 0.005–0.08 USD; a
-five-second video clip is 0.06–5.82 USD depending on model, resolution and provider. **Video
+five-second video clip is 0.06–5.82 USD depending on model, resolution and provider; a
+song is 0.06 USD for two takes. **Video
 costs roughly ten times an image, so the skill quotes every clip and waits for
 your yes before it runs**, and it does the same before anything at 2K or 4K. The full
 table is in [`SKILL.md`](contentcoach/SKILL.md). Most prices are measured from
@@ -282,12 +283,12 @@ Not covered by that license:
   use them to present your own fork as this project.
 - **The fonts** in `docs/fonts/` — Sofia Sans, Sofia Sans Extra Condensed and
   JetBrains Mono, under the [SIL Open Font License 1.1](docs/fonts/OFL.txt).
-- **The example images and clips** in `docs/examples/`. They were generated with
+- **The example images, clips and song** in `docs/examples/`. They were generated with
   the AI models named in their `.json` sidecars and are shown as examples of
   output; reuse them at your own discretion.
 
 ContentCoach is not affiliated with or endorsed by Kie AI, fal.ai, Google,
-OpenAI, xAI, Kuaishou (Kling), MiniMax, ByteDance, Higgsfield or Runway. Model
+OpenAI, xAI, Kuaishou (Kling), MiniMax, ByteDance, Suno, Higgsfield or Runway. Model
 and product names belong to their owners. You use the providers under their
 own terms and pay them directly; the skill quotes prices from their pages and
 real runs, but the provider's bill is what counts.
