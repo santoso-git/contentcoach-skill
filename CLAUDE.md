@@ -81,12 +81,14 @@ recipe in `contentcoach/models/` from a real run.
   `refs` says `portrait.jpg`; Nos. 14–17 (Santoso
   from one photo in three scenes, by Nano Banana 2, Grok Imagine 2.0 and GPT
   Image 2.5, and a Kling 3.0 clip from the same photo) through the app via Crun
-  on 6 Dec, prompts written by the app session that day. The app's house
+  on 6 Dec, prompts written by the app session that day. No. 18 (Suno
+  instrumental "Cabin Rain", both takes and the cover Suno returned) with this
+  skill on Crun on 9 Dec, the style written by this session. The app's house
   presets (`web/lib/house-presets.js`) are not its own: Santoso pasted them in
   on 19 Aug and does not know their source, so never publish them either.
   The app's Seedance and Nano Banana preset libraries
   (`data/…`) are scraped from elsewhere: never publish those prompts. Update the
-  pocket total ("14 frames and three clips · 1.84 USD") and the intro count
+  pocket total ("14 frames, three clips and a song · 1.90 USD") and the intro count
   when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name

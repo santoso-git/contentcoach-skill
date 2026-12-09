@@ -152,6 +152,7 @@ section{padding-block:clamp(64px,9vw,112px)}
 .slip .copy{background:var(--ink);color:var(--env)}
 .slip .copy:hover{background:var(--ink-soft)}
 .slip .copy:active,.slip .copy.done{background:var(--lab);color:var(--paper)}
+.song audio{display:block;width:100%;margin-top:8px}
 .clip video{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;display:block;background:var(--ink)}
 .legend{margin-top:clamp(28px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
 .legend div{padding:16px 18px 0 0}
@@ -422,7 +423,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
         <figure class="print p1" style="--ar:16/9"><img src="examples/contentcoach-skill_cup-windowsill_1790429059_720.webp" width="720" height="402" alt=""><figcaption>No. 1 · Nano Banana 2 · 2K</figcaption></figure>
         <figure class="print p2" style="--ar:1/1"><img src="examples/contentcoach-skill_seafloor-desk-gpt25-crun_1796590390_720.webp" width="720" height="720" alt=""><figcaption>No. 16 · GPT Image 2.5 · Crun</figcaption></figure>
         <figure class="print p3" style="--ar:4/3"><img src="examples/contentcoach-skill_bakery-sign_1790429269_720.webp" width="720" height="540" alt=""><figcaption>No. 3 · GPT Image 2 · 2K</figcaption></figure>
-        <div class="pocket"><span>Prints enclosed<small>14 frames and three clips · 1.84 USD in all</small></span></div>
+        <div class="pocket"><span>Prints enclosed<small>14 frames, three clips and a song · 1.90 USD in all</small></span></div>
       </div>
     </div>
   </div>
@@ -433,7 +434,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
   <div class="wrap">
     <div class="sec-head">
       <h2>What the models made</h2>
-      <p>Fourteen images and three clips, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
+      <p>Fourteen images, three clips and a song, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
     </div>
 
     <div class="prints">
@@ -546,6 +547,17 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
           <p class="prompt"><span>Prompt</span>The man in the photo looks into the camera, smiles slightly and nods once, then turns his head toward the light on his right. Slow push-in. Soft studio light, dark background. Sound: quiet room tone.</p></figcaption></figure>
         <div class="shots-notes"><p class="solo-note"><b>The same photo, three scenes.</b> One portrait went to three models, each with a scene written for it: a volcano, a cargo plane, the sea floor. The face held in all three; the cheapest, GPT Image 2.5 on Crun, cost a cent. Grok needed a second run: the first put a glowing disc across the body, so the prompt was rewritten to ask for a still, full-length figure.</p>
         <p class="solo-note"><b>Then the photo itself, moving.</b> Kling took the portrait as its first frame and ran five seconds with sound. Crun charged 0.50 USD, against 0.57 on Kie. Sound on: press play.</p></div>
+      </div>
+
+      <h3 class="edit-head">Music, two takes for six cents</h3>
+      <div class="shots sq">
+        <figure class="print song" style="--ar:1/1;--k:1"><img src="examples/contentcoach-skill_suno-cabin-rain_1796820090_a.webp" width="1024" height="1024" loading="lazy" alt="The cover picture Suno returned with the song: a black-and-white photo of a weathered wooden chair under a rainy cabin window.">
+          <audio src="examples/contentcoach-skill_suno-cabin-rain_1796820090_a.mp3" controls preload="none" aria-label="Take A of Cabin Rain, an instrumental, 2 minutes 40 seconds"></audio>
+          <audio src="examples/contentcoach-skill_suno-cabin-rain_1796820090_b.mp3" controls preload="none" aria-label="Take B of Cabin Rain, an instrumental, 2 minutes 42 seconds"></audio>
+          <figcaption><span class="back"><span>No. 18</span><span>Suno V6 · Crun</span><span>instrumental · two takes</span><span>Cabin Rain</span><b>0.06 USD</b></span>
+          <p class="prompt"><span>Style</span>warm lo-fi, soft felt piano, brushed drums, upright bass, light rain ambience, 80 BPM, calm and unhurried</p></figcaption></figure>
+        <div class="shots-notes"><p class="solo-note"><b>Six cents, two songs.</b> One request gave two instrumentals of over two and a half minutes each, ready in 36 seconds. The upper player is take A, the lower take B.</p>
+        <p class="solo-note"><b>Bring your own words.</b> With lyrics, Suno sings them as written. The picture is the cover Suno sends back with the song.</p></div>
       </div>
     </div>
 
@@ -660,6 +672,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     <ol class="log">
       <li><time datetime="2026-12-09">9 Dec<small>2026</small></time><ul>
         <li><b>New: music with Suno.</b> A song, a jingle or a background track, with or without vocals, and short sounds and loops. Two takes for 0.06 USD on Crun or Kie.</li>
+        <li><b>New example, No. 18:</b> a lo-fi instrumental in two takes, 0.06 USD on Crun, ready in 36 seconds.</li>
         <li><b>New: Nano Banana 3,</b> Google's newest, with transparent backgrounds and 8K. 0.02 USD at 1K on Kie, the same as 2.1. Not yet run.</li>
       </ul></li>
       <li><time datetime="2026-12-08">8 Dec<small>2026</small></time><ul>
@@ -844,7 +857,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
         <thead><tr><th scope="col">Unit</th><th scope="col">Crun</th><th scope="col">Kie AI</th><th scope="col">fal.ai</th></tr></thead>
         <tbody>
         <tr class="grp"><th colspan="4" scope="rowgroup">Suno V6<small>music and sounds, two takes a request</small></th></tr>
-        <tr><td>a song</td><td>0.06</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06</td><td class="none">—</td></tr>
+        <tr><td>a song</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.06</td><td class="none">—</td></tr>
         <tr><td>a sound or loop</td><td>0.0125</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.0125</td><td class="none">—</td></tr>
         <tr class="grp"><th colspan="4" scope="rowgroup">Eleven v4<small>speech; Turbo is faster</small></th></tr>
         <tr style="--i:35"><td>1,000 characters</td><td class="none">—</td><td><span class="box mini x" role="img" aria-label="measured"></span>0.056<small>Turbo 0.028</small></td><td><span class="box mini x" role="img" aria-label="measured"></span>0.08<small>Turbo 0.04</small></td></tr>

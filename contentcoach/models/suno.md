@@ -25,8 +25,10 @@ cover, 2.5 a sound). Kie's are its catalogue.
 credits = 0.06 USD, 39 s; a sound loop, 2.5 credits = 0.0125 USD, 18 s. Cover,
 extend, add vocals, add instrumental and mashup on Kie, 5 Oct 2026, 0.06 each.
 On Crun, 8 Dec 2026: a cover of a 77 s upload with its own lyrics, 0.06 USD,
-two 78 s takes in 50 s. All by the ContentCoach app. Crun's new song and
-sounds are unrun.
+two 78 s takes in 50 s, by the ContentCoach app. On Crun, 9 Dec 2026, by this
+skill: a new instrumental in custom mode, `v6`, 60 s asked, 12 credits = 0.06
+USD, two takes of 160 and 162 s in 36 s (homepage No. 18). Crun's sounds are
+unrun.
 
 **Route:** Crun first when `CRUN_API_KEY` is set, else Kie. WAV, timed lyrics,
 add vocals, add instrumental and mashup are on Kie only. A take made on Crun

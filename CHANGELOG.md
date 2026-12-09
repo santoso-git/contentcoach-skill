@@ -11,10 +11,12 @@ USD and come from real runs unless marked as listed. To get the latest, run
   two takes, 0.0125 a sound (Crun's free estimate and Kie's catalogue, 9 Dec
   2026). New songs, sounds, cover, extend and the add-vocals, add-instrumental
   and mashup jobs are measured on Kie (2 and 5 Oct 2026), a cover on Crun (8
-  Dec 2026), all by the ContentCoach app; a new song and sounds on Crun are
-  unrun. Crun wants `instrumental` in both modes. WAV, timed lyrics, add
+  Dec 2026), all by the ContentCoach app; sounds on Crun are unrun. Crun wants `instrumental` in both modes. WAV, timed lyrics, add
   vocals, add instrumental and mashup are Kie only. Lyrics come from the user;
   no artist names in the style.
+- **Suno on Crun, measured by this skill:** a new 60 s instrumental in custom
+  mode, 0.06 USD (12 credits), two takes of 160 and 162 s in 36 s. It is the
+  homepage's new example, No. 18, with the cover picture Suno returns.
 - **New recipe: Nano Banana 3** (`models/nano-banana-3.md`), Google's newest
   (8 Dec 2026), on Kie and fal, **unrun**: transparent backgrounds, 8K, up to
   14 references. Kie 0.02 · 0.03 · 0.045 · 0.09 USD at 1K · 2K · 4K · 8K,

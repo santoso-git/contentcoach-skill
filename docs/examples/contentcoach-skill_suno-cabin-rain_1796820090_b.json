@@ -1,0 +1,21 @@
+{
+  "file": "contentcoach-skill_suno-cabin-rain_1796820090_b.mp3",
+  "model": "suno/music-generate",
+  "provider": "crun",
+  "prompt": "warm lo-fi, soft felt piano, brushed drums, upright bass, light rain ambience, 80 BPM, calm and unhurried",
+  "params": {
+    "mode": "custom",
+    "model": "v6",
+    "title": "Cabin Rain",
+    "instrumental": true,
+    "duration_requested": 60,
+    "duration": 162.0,
+    "task_id": "1aefc1c9-efab-47a9-aadd-b8cbcd058263",
+    "suno_id": "4f70d7a6-0933-4b77-90a5-5871b6faa9b9",
+    "suno_model_name": "chirp-hawk"
+  },
+  "cost_usd": 0.03,
+  "cost_note": "0.06 USD for the request (12 credits), two takes",
+  "date": "2026-12-09",
+  "seconds_to_result": 36
+}
