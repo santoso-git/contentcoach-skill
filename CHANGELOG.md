@@ -9,7 +9,8 @@ USD and come from real runs unless marked as listed. To get the latest, run
 - **Nano Banana 3 on Crun** (`google/nano-banana-3`), now the first route:
   0.012 · 0.014 · 0.018 · 0.020 USD at 1K · 2K · 4K · 8K (2.4 / 2.8 / 3.6 / 4
   credits), Crun's free estimate on 11 Dec 2026, marked `estimated`, so the
-  bill may land a little above. Unrun on Crun. Fields as Kie's, references in
+  bill may land a little above. Run on Crun at 1K the same day: 0.012 USD,
+  as estimated, a 1344×756 JPEG in 21 s. Fields as Kie's, references in
   `img_urls`. Kie at 1K is measured at 0.02 USD (the ContentCoach app, 9 Dec
   2026).
 

@@ -4,9 +4,10 @@ Google's newest Nano Banana, released 8 Dec 2026. The same family as 2.1,
 plus a **transparent background**, **8K**, up to 14 references and, on fal,
 mask editing. **Cheapest on Crun: 0.012 USD at 1K**, against 0.02 on Kie.
 
-> **Mostly unrun.** One run so far: Kie at 1K, 0.02 USD as listed (the
-> ContentCoach app, 9 Dec 2026). Crun and fal are read from their schemas and
-> price lookups (Crun 11 Dec, Kie and fal 9 Dec 2026). Say so when you offer
+> **Two runs so far, both at 1K.** Crun, 11 Dec 2026, by this skill: 16:9,
+> text only, 2.4 credits = 0.012 USD as estimated, a 1344×756 JPEG in 21 s.
+> Kie, 9 Dec 2026, by the ContentCoach app: 0.02 USD as listed. Larger sizes,
+> references, transparency and fal are read from schemas and price lookups. Say so when you offer
 > it, and write what the run billed into the sidecar. Nano Banana 2 stays the
 > default until the two are compared.
 
@@ -37,8 +38,8 @@ set.
 
 **Crun's price is an estimate.** Its free `estimate-credits` answers
 `estimated: true` for this model (11 Dec 2026), the same at every ratio and
-with transparency, so the bill is settled after the run and may land a little
-above it, as with Seedance (up to a tenth). Read the cost from `TaskInfo` and
+with transparency, so the bill is settled after the run. At 1K the bill matched
+the estimate exactly; the larger sizes are unrun. Read the cost from `TaskInfo` and
 write it in the sidecar. Crun also lists `google/nano-banana-3-official`,
 billed in tokens, with `thinking_level` and `n` (1–4); the skill does not use
 it.
