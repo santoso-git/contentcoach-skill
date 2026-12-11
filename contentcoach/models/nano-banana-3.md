@@ -1,29 +1,29 @@
-# Nano Banana 3 (Google, via Kie AI and fal.ai)
+# Nano Banana 3 (Google, via Crun, Kie AI and fal.ai)
 
 Google's newest Nano Banana, released 8 Dec 2026. The same family as 2.1,
 plus a **transparent background**, **8K**, up to 14 references and, on fal,
-mask editing. **On Kie it costs the same as 2.1: 0.02 USD at 1K.**
+mask editing. **Cheapest on Crun: 0.012 USD at 1K**, against 0.02 on Kie.
 
-> **Unrun.** Everything here is read from Kie's and fal's catalogues and
-> schemas on 9 Dec 2026. Nothing has been generated with it yet. Say so when
-> you offer it, and write what the run billed into the sidecar. Nano Banana 2
-> stays the default until the two are compared.
+> **Mostly unrun.** One run so far: Kie at 1K, 0.02 USD as listed (the
+> ContentCoach app, 9 Dec 2026). Crun and fal are read from their schemas and
+> price lookups (Crun 11 Dec, Kie and fal 9 Dec 2026). Say so when you offer
+> it, and write what the run billed into the sidecar. Nano Banana 2 stays the
+> default until the two are compared.
 
 Send the body with the patterns in SKILL.md, *Running a job*.
 
-| Field | Kie AI | fal.ai |
-|---|---|---|
-| Model id | `nano-banana-3` — no `google/` prefix | `google/nano-banana-3` · with refs `google/nano-banana-3/edit` — **`google/`, not `fal-ai/`** |
-| Body | nested in `input` | flat |
-| References | `image_input`, up to 14 **public URLs**, JPEG, PNG or WEBP | `image_urls`, up to 14, public URLs or base64 data URIs |
-| Size | `resolution` `1K` (default) · `2K` · `4K` · `8K`, uppercase K | the same |
-| Transparent background | `background: "transparent"` (PNG); also `opaque`, default `auto` | the same, with `output_format: "png"` |
-| Output format | **no `output_format` field**: take the extension from the result URL | `output_format` `png` (default) · `jpeg` · `webp` |
-| Seed | none | `seed` |
-| Cost 1K · 2K · 4K · 8K | **0.02 · 0.03 · 0.045 · 0.09 USD** (4 / 6 / 9 / 18 credits) | token-priced, about 0.04 · 0.06 · 0.13 · 0.40 at 1K · 2K · 4K · 8K (estimate) |
-| Crun | **not carried** on 9 Dec 2026 (its estimate answers "Unsupported model") | |
+| Field | Crun | Kie AI | fal.ai |
+|---|---|---|---|
+| Model id | `google/nano-banana-3` | `nano-banana-3` — no `google/` prefix | `google/nano-banana-3` · with refs `google/nano-banana-3/edit` — **`google/`, not `fal-ai/`** |
+| Body | nested in `input` | nested in `input` | flat |
+| References | `img_urls`, up to 14 **public URLs** | `image_input`, up to 14 **public URLs**, JPEG, PNG or WEBP | `image_urls`, up to 14, public URLs or base64 data URIs |
+| Size | the same as Kie | `resolution` `1K` (default) · `2K` · `4K` · `8K`, uppercase K | the same |
+| Transparent background | the same as Kie | `background: "transparent"` (PNG); also `opaque`, default `auto` | the same, with `output_format: "png"` |
+| Output format | none, as Kie | **no `output_format` field**: take the extension from the result URL | `output_format` `png` (default) · `jpeg` · `webp` |
+| Seed | none | none | `seed` |
+| Cost 1K · 2K · 4K · 8K | **0.012 · 0.014 · 0.018 · 0.020 USD** (2.4 / 2.8 / 3.6 / 4 credits, estimate) | 0.02 · 0.03 · 0.045 · 0.09 USD** (4 / 6 / 9 / 18 credits) | token-priced, about 0.04 · 0.06 · 0.13 · 0.40 at 1K · 2K · 4K · 8K (estimate) |
 
-Ratios on both: `auto` (follows the first reference, else 1:1), `1:1` `2:3`
+Ratios on all three: `auto` (follows the first reference, else 1:1), `1:1` `2:3`
 `3:2` `3:4` `4:3` `4:5` `5:4` `9:16` `16:9` `21:9`, and the extremes `1:4`
 `4:1` `1:8` `8:1`. The size tiers are pixel areas, so 16:9 at 8K is
 10880×6120. An 8K PNG is about 100 MB.
@@ -31,8 +31,34 @@ Ratios on both: `auto` (follows the first reference, else 1:1), `1:1` `2:3`
 **fal bills tokens**, `unit_price: 1` per "units" on its pricing endpoint, so
 `x-fal-billable-units` on the result reads as US dollars. Its listed token
 rates (input 1.764, text and reasoning 8.823, image 35.294 USD per million)
-give the estimate above. Thinking adds a little on top. **Use Kie**; fal is
-for a seed, base64 references, a mask or when only `FAL_KEY` is set.
+give the estimate above. Thinking adds a little on top. **Use Crun, then
+Kie**; fal is for a seed, base64 references, a mask or when only `FAL_KEY` is
+set.
+
+**Crun's price is an estimate.** Its free `estimate-credits` answers
+`estimated: true` for this model (11 Dec 2026), the same at every ratio and
+with transparency, so the bill is settled after the run and may land a little
+above it, as with Seedance (up to a tenth). Read the cost from `TaskInfo` and
+write it in the sidecar. Crun also lists `google/nano-banana-3-official`,
+billed in tokens, with `thinking_level` and `n` (1–4); the skill does not use
+it.
+
+## Crun
+
+```bash
+NAME="NAME"   # the job name, see SKILL.md, Running a job
+jq -n --arg p "PROMPT" '{model:"google/nano-banana-3",input:{prompt:$p,
+  aspect_ratio:"16:9", resolution:"1K"}}' > "/tmp/cc-$NAME.req.json"
+# references: add img_urls:["https://…"] (Crun takes links only; upload local files first, SKILL.md)
+# transparency: add background:"transparent"
+```
+
+- Fields from Crun's schema (`docs.crun.ai/models/google/nano-banana-3.json`):
+  `prompt` up to 20,000 characters, `img_urls` up to 14, `resolution`,
+  `aspect_ratio` (default `auto`), `background` `auto` · `transparent` ·
+  `opaque`.
+- No `output_format`: the poll block in SKILL.md takes the extension from the
+  result URL. Expect JPEG unless the background is transparent.
 
 ## Kie AI
 

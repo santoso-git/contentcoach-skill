@@ -78,7 +78,7 @@ installed copy, fetch them from
 |---|---|---|
 | Image — default, drafts, edits with references | Nano Banana 2 | `nano-banana-2.md` |
 | Image — the newer Nano Banana, half the price on Kie; on request or for cheap drafts | Nano Banana 2.1 | `nano-banana-2.1.md` |
-| Image — the newest Nano Banana (8 Dec 2026, unrun): transparent background, 8K, 14 references; Kie and fal only | Nano Banana 3 | `nano-banana-3.md` |
+| Image — the newest Nano Banana (8 Dec 2026, unrun): transparent background, 8K, 14 references; cheapest on Crun | Nano Banana 3 | `nano-banana-3.md` |
 | Image — readable text in the picture, transparent background; Sunburst for fine detail | GPT Image 2.5 (Flare, Sunburst) | `gpt-image-2.5.md` |
 | Image — cheapest, photographic, a person from a photo (not for an exact logo) | MiniMax H3 Image | `minimax-h3-image.md` |
 | Image — a different look | Grok Imagine 2.0 | `grok-imagine-2.md` |
@@ -577,7 +577,7 @@ is which. Check the provider's pricing page before relying on them.
 |---|---|---|---|
 | Nano Banana 2, 1K · 2K · 4K | **0.025** · 0.03 · 0.04 | 0.04 · 0.06 · 0.09 | 0.08 · 0.12 · 0.16 |
 | Nano Banana 2.1, 1K · 2K · 4K | **0.015** · 0.025 · 0.035 | 0.02 · 0.03 · 0.045 | 0.08 at 1K |
-| Nano Banana 3, 1K · 2K · 4K · 8K (listed, unrun) | — | **0.02** · 0.03 · 0.045 · 0.09 | token-priced, about 0.04 at 1K |
+| Nano Banana 3, 1K · 2K · 4K · 8K (Crun estimated, unrun; Kie 1K measured) | **0.012** · 0.014 · 0.018 · 0.020 | 0.02 · 0.03 · 0.045 · 0.09 | token-priced, about 0.04 at 1K |
 | GPT Image 2.5, 1K · 2K · 4K | **0.01** · 0.035 · 0.045 (no transparency) | 0.03 · 0.05 · 0.08 | 0.0136 at 1K · with a reference 0.021 · **0.028 · 0.039**, `medium` |
 | Grok Imagine 2.0, 1k | 0.02, references free | 0.02 | 0.04 `low` · 0.06 `medium` |
 | MiniMax H3 Image, 1K or 2K · 4K | **0.005** · 0.01, references free (3 at most) | 0.009 · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |

@@ -199,7 +199,7 @@ it spends anything.
 |---|---|---|---|
 | Nano Banana 2 | 1K 0.025 (M, 6 Dec) · 2K 0.03 · 4K 0.04 (L) | 1K 0.04 · 2K 0.06 · 4K 0.09 (M, 26 Sep) | 1K 0.08 · 2K 0.12 · 4K 0.16 (M) |
 | Nano Banana 2.1 | 1K 0.015 (M, 4 Dec) · 2K 0.025 · 4K 0.035 (L) | 1K 0.02 (M, 8 Oct) · 2K 0.03 · 4K 0.045 (L) | 1K 0.08 (M, 6 Oct) |
-| Nano Banana 3, unrun | — | 1K 0.02 · 2K 0.03 · 4K 0.045 · 8K 0.09 (L, 9 Dec) | priced in tokens, about 0.04 at 1K (estimate) |
+| Nano Banana 3 | 1K 0.012 · 2K 0.014 · 4K 0.018 · 8K 0.020 (L, 11 Dec) | 1K 0.02 (M, 9 Dec) · 2K 0.03 · 4K 0.045 · 8K 0.09 (L) | priced in tokens, about 0.04 at 1K (estimate) |
 | GPT Image 2.5 | 1K 0.01 (M, 6 Dec) · 2K 0.035 · 4K 0.045 (L), no transparency | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
 | MiniMax H3 Image | 1K 0.005 (M, 4 Dec) · 2K 0.005 · 4K 0.01 (L), references free | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
 | Grok Imagine 2.0 | 0.02 (M, 6 Dec), references free | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |

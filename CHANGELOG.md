@@ -4,6 +4,15 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 11 Dec 2026
+
+- **Nano Banana 3 on Crun** (`google/nano-banana-3`), now the first route:
+  0.012 · 0.014 · 0.018 · 0.020 USD at 1K · 2K · 4K · 8K (2.4 / 2.8 / 3.6 / 4
+  credits), Crun's free estimate on 11 Dec 2026, marked `estimated`, so the
+  bill may land a little above. Unrun on Crun. Fields as Kie's, references in
+  `img_urls`. Kie at 1K is measured at 0.02 USD (the ContentCoach app, 9 Dec
+  2026).
+
 ## 9 Dec 2026
 
 - **New recipe: Suno** (`models/suno.md`), music with or without vocals and
