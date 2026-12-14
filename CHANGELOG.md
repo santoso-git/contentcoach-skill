@@ -6,6 +6,11 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 14 Dec 2026
 
+- **Suno prompting** (`models/suno.md`, *Lyrics and style*): name an era
+  with the genre and let it pick the gear and the room ("1970s classic hard
+  rock", not "modern rock"); rephrase "the" + noun phrases that are band
+  names ("the doors", "the police"), which Suno refuses at 0 credits. From the
+  ContentCoach app's runs, 27 Oct and 2 Dec 2026.
 - **Seedance 2.x paused on Kie.** Kie's catalogue no longer lists
   `bytedance/seedance-2`, `-2-fast`, `-2-mini`, `-2-5`, `-2-5-draft` or
   `-2-5-flash`; the schema lookup answers 404 "not supported" (checked 14 Dec

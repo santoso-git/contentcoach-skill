@@ -43,9 +43,17 @@ has no Kie id, so a Kie follow-up uploads the file instead (SKILL.md,
   and tell the user Suno writes the words. Never write lyrics yourself unasked.
 - **The style is a description of the sound**: genre, era, tempo, instruments,
   voice. "warm lo-fi hip hop, soft Rhodes, vinyl crackle, 80 BPM".
+- **Name an era with the genre**, "1970s classic hard rock" rather than
+  "modern rock", and let the era pick the gear and the room: valve amps,
+  Hammond organ, drums recorded in the room, analogue tape. If the user gives
+  no era, choose the one the genre points to and say which. The same brief came
+  out much better in its 1970s version (the ContentCoach app, 27 Oct 2026).
 - **No artist or band names.** Suno refuses a style that names one, and an
   ordinary phrase can match a band: "when the doors open" failed with "Your
-  tags contain artist name the doors" (0 credits). Lyrics that quote a known
+  tags contain artist name the doors" (0 credits, 2 Dec 2026). Rephrase
+  "the" + noun phrases that are also band names: "the doors", "the police",
+  "the cure", "the who". In the user's own lyrics, point it out and ask
+  rather than change their words. Lyrics that quote a known
   song fail too, and an uploaded song that matches a released work is
   refused.
 - **The length is a wish.** Asked for 60 s, new songs came back 60 to 164 s.
