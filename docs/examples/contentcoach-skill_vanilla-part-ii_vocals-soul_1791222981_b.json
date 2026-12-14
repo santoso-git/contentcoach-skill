@@ -1,0 +1,22 @@
+{
+  "file": "contentcoach-skill_vanilla-part-ii_vocals-soul_1791222981_b.mp3",
+  "model": "ai-music-api/add-vocals",
+  "provider": "kie",
+  "prompt": "Classic soul and R&B ballad at mid-tempo, 80 BPM. A soulful, expressive vocal sits up front, pulls back with breathy phrasing in the verse, and pushes with grit and full-chest power in the chorus, holding long melodic runs over the changes. The existing drum groove maintains a steady backbeat on two and four under the singing. Electric piano chords and clean guitar fills sustain continuously beneath the vocal line. A warm, melodic bassline locks with the rhythm section to support the voice throughout. Natural acoustic space with slight plate reverb on the lead singer. Ends on a sustained vocal note fading naturally with the final chord.",
+  "refs": [
+    "contentcoach-skill_vanilla-part-ii_cover-club_1791218600_b.mp3"
+  ],
+  "params": {
+    "model": "V6",
+    "title": "Vanilla Part II (Club) – tagning 2",
+    "negative_tags": "rap, screaming",
+    "lyrics": "not recorded",
+    "take": "b of two (a 139.84 s, b 139.72 s)",
+    "note": "add vocals on take b of the club cover, sent without lyrics; no voice came, so it plays as the club cover remade in a soul style. Fields reconstructed from the app code at the time; task and take ids were not kept"
+  },
+  "cost_usd": 0.03,
+  "cost_note": "0.06 USD for the request, two takes (Kie creditsConsumed)",
+  "seconds_to_result": 60,
+  "created": "2026-10-05T19:56:21+02:00",
+  "made_by": "the ContentCoach app"
+}

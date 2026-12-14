@@ -1,0 +1,23 @@
+{
+  "file": "contentcoach-skill_vanilla-part-ii_cover-club_1791218600_b.mp3",
+  "model": "ai-music-api/upload-and-cover-audio",
+  "provider": "kie",
+  "prompt": "High-energy EDM club anthem at 126 BPM in a minor key. The vocals sit upfront and dry during the verses, push with heavy chest resonance in the build, and soar with pitched octave doubles over the chorus. Four-on-the-floor kick drives every beat, paired with open offbeat hi-hats and layered snare claps on two and four, cutting out completely during the breakdown. Sawtooth synth chords pulse through sidechain compression under the vocals, opening up into wide, detuned super-saw lead stabs on the drop. A punchy sub-bass locks with the kick, shifting into a rolling synth bassline on the drop. Structure runs intro, verse, build-up, chorus drop, verse, second build-up, final chorus drop, and outro. Heavy sidechain pumping on the pads and drop synths, with bright riser sweeps into each drop. Finishes on a high-energy four-bar outro beat and cuts cold on the final kick.",
+  "refs": [
+    "vanilla_part_ii.mp3"
+  ],
+  "params": {
+    "model": "V6",
+    "instrumental": false,
+    "title": "Vanilla Part II (Club)",
+    "duration": 139,
+    "lyrics": "none sent; Suno wrote the words",
+    "take": "b of two (a 139.36 s, b 140.0 s)",
+    "note": "fields reconstructed from the ContentCoach app code at the time; task and take ids were not kept"
+  },
+  "cost_usd": 0.03,
+  "cost_note": "0.06 USD for the request, two takes (Kie creditsConsumed)",
+  "seconds_to_result": 64,
+  "created": "2026-10-05T18:43:20+02:00",
+  "made_by": "the ContentCoach app"
+}

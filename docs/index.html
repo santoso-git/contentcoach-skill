@@ -152,6 +152,10 @@ section{padding-block:clamp(64px,9vw,112px)}
 .slip .copy{background:var(--ink);color:var(--env)}
 .slip .copy:hover{background:var(--ink-soft)}
 .slip .copy:active,.slip .copy.done{background:var(--lab);color:var(--paper)}
+.tracks ol{list-style:none;margin:0;padding:0;display:grid;gap:18px}
+.tracks li{display:grid;gap:8px}
+.tracks audio{display:block;width:100%}
+.tracks .prompt{margin:0}
 .song audio{display:block;width:100%;margin-top:8px}
 .clip video{width:100%;height:auto;aspect-ratio:var(--ar);object-fit:cover;display:block;background:var(--ink)}
 .legend{margin-top:clamp(28px,3vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink)}
@@ -423,7 +427,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
         <figure class="print p1" style="--ar:16/9"><img src="examples/contentcoach-skill_cup-windowsill_1790429059_720.webp" width="720" height="402" alt=""><figcaption>No. 1 · Nano Banana 2 · 2K</figcaption></figure>
         <figure class="print p2" style="--ar:1/1"><img src="examples/contentcoach-skill_seafloor-desk-gpt25-crun_1796590390_720.webp" width="720" height="720" alt=""><figcaption>No. 16 · GPT Image 2.5 · Crun</figcaption></figure>
         <figure class="print p3" style="--ar:4/3"><img src="examples/contentcoach-skill_bakery-sign_1790429269_720.webp" width="720" height="540" alt=""><figcaption>No. 3 · GPT Image 2 · 2K</figcaption></figure>
-        <div class="pocket"><span>Prints enclosed<small>14 frames, three clips and a song · 1.90 USD in all</small></span></div>
+        <div class="pocket"><span>Prints enclosed<small>14 frames, three clips and three songs · 2.02 USD in all</small></span></div>
       </div>
     </div>
   </div>
@@ -434,7 +438,7 @@ footer .big{font:800 44px/1 var(--display);text-transform:uppercase}
   <div class="wrap">
     <div class="sec-head">
       <h2>What the models made</h2>
-      <p>Fourteen images, three clips and a song, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
+      <p>Fourteen images, three clips and three songs, each from a single run of the models and providers the skill calls. Beneath each one: the model, the size, what it cost, and the prompt.</p>
     </div>
 
     <div class="prints">
@@ -559,6 +563,24 @@ SHOT 5 [12–15s]: First customer at the door, the bell rings. The baker hands o
         <div class="shots-notes"><p class="solo-note"><b>Six cents, two songs.</b> One request gave two instrumentals of over two and a half minutes each, ready in 36 seconds. The upper player is take A, the lower take B.</p>
         <p class="solo-note"><b>Bring your own words.</b> With lyrics, Suno sings them as written. The picture is the cover Suno sends back with the song.</p></div>
       </div>
+
+      <h3 class="edit-head">One song, three styles, for twelve cents</h3>
+      <div class="shots sq">
+        <figure class="print tracks">
+          <ol>
+            <li><span class="back"><span>Original</span><span>Vanilla Part II</span><span>recorded in 2000</span><span>not generated</span></span>
+              <audio src="examples/contentcoach-skill_vanilla-part-ii_original.mp3" controls preload="none" aria-label="The original Vanilla Part II, recorded in 2000, 2 minutes 19 seconds"></audio></li>
+            <li><span class="back"><span>No. 19</span><span>Suno V6 · Kie</span><span>cover of the original</span><b>0.06 USD</b></span>
+              <audio src="examples/contentcoach-skill_vanilla-part-ii_cover-club_1791218600_b.mp3" controls preload="none" aria-label="No. 19, an EDM club cover of the original, 2 minutes 20 seconds"></audio>
+              <p class="prompt"><span>Style</span>High-energy EDM club anthem at 126 BPM in a minor key. The vocals sit upfront and dry during the verses, push with heavy chest resonance in the build, and soar with pitched octave doubles over the chorus. Four-on-the-floor kick drives every beat, paired with open offbeat hi-hats and layered snare claps on two and four, cutting out completely during the breakdown. Sawtooth synth chords pulse through sidechain compression under the vocals, opening up into wide, detuned super-saw lead stabs on the drop. A punchy sub-bass locks with the kick, shifting into a rolling synth bassline on the drop. Structure runs intro, verse, build-up, chorus drop, verse, second build-up, final chorus drop, and outro. Heavy sidechain pumping on the pads and drop synths, with bright riser sweeps into each drop. Finishes on a high-energy four-bar outro beat and cuts cold on the final kick.</p></li>
+            <li><span class="back"><span>No. 20</span><span>Suno V6 · Kie</span><span>soul style on No. 19</span><b>0.06 USD</b></span>
+              <audio src="examples/contentcoach-skill_vanilla-part-ii_vocals-soul_1791222981_b.mp3" controls preload="none" aria-label="No. 20, the club cover remade in a soul style, 2 minutes 20 seconds"></audio>
+              <p class="prompt"><span>Style</span>Classic soul and R&amp;B ballad at mid-tempo, 80 BPM. A soulful, expressive vocal sits up front, pulls back with breathy phrasing in the verse, and pushes with grit and full-chest power in the chorus, holding long melodic runs over the changes. The existing drum groove maintains a steady backbeat on two and four under the singing. Electric piano chords and clean guitar fills sustain continuously beneath the vocal line. A warm, melodic bassline locks with the rhythm section to support the voice throughout. Natural acoustic space with slight plate reverb on the lead singer. Ends on a sustained vocal note fading naturally with the final chord.</p></li>
+          </ol>
+        </figure>
+        <div class="shots-notes"><p class="solo-note"><b>Start from a song you have.</b> The original is an improvised piece the skill's author recorded in 2000 for the collection Unwind Me; it was once on mp3.com. Uploaded as it is, it became a club track for 0.06 USD, in about a minute.</p>
+        <p class="solo-note"><b>Then build on the result.</b> The club track went back in with a soul style and came out as a soul version: another 0.06 USD. Each step gave two takes; these are the second ones. Run the same style again and it comes out a little different each time.</p></div>
+      </div>
     </div>
 
     <div class="legend">
@@ -671,6 +693,7 @@ mkdir -p ~/<wbr>.cursor/<wbr>skills &amp;&amp; ln -s ~/<wbr>.contentcoach-skill/
     </div>
     <ol class="log">
       <li><time datetime="2026-12-14">14 Dec<small>2026</small></time><ul>
+        <li><b>New examples, Nos. 19 and 20:</b> one of the author's own songs from 2000 as a club cover, then remade in a soul style. 0.06 USD a step.</li>
         <li><b>Suno songs name an era with the genre,</b> "1970s hard rock" rather than "modern rock", which gave a much better song.</li>
         <li><b>Seedance 2.0 Mini and 2.5 are paused on Kie,</b> which has taken them out of its catalogue for now. Mini runs on Crun; 2.5 on Crun, then fal.</li>
         <li><b>Suno Max Mode on Kie,</b> for a voice and style that hold through the whole song: 0.12 USD, twice the price, measured.</li>

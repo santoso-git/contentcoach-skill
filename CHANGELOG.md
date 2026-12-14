@@ -6,6 +6,11 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 14 Dec 2026
 
+- **New homepage examples, Nos. 19 and 20:** the author's own recording from
+  2000 uploaded to Suno on Kie as a club cover (`upload-and-cover-audio`,
+  0.06 USD, about a minute), then that cover sent to `add-vocals` with a soul
+  style and no lyrics (0.06 USD). With no lyrics no voice came, as the recipe
+  says, and it came back as the club track in a soul style.
 - **Suno references** (`models/suno.md`, *Lyrics and style*): an artist or a
   song named as a reference is translated into era, genre, tempo, instruments,
   voice and production, without the name; "more like X" changes the sound and

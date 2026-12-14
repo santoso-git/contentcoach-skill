@@ -83,12 +83,17 @@ recipe in `contentcoach/models/` from a real run.
   Image 2.5, and a Kling 3.0 clip from the same photo) through the app via Crun
   on 6 Dec, prompts written by the app session that day. No. 18 (Suno
   instrumental "Cabin Rain", both takes and the cover Suno returned) with this
-  skill on Crun on 9 Dec, the style written by this session. The app's house
+  skill on Crun on 9 Dec, the style written by this session. Nos. 19 and 20 (Vanilla Part II)
+  through the app on Kie on 5 Oct: Santoso's own unchanged recording from 2000
+  (collection Unwind Me, once on mp3.com; shown as "Original", not generated),
+  a club cover of it, then add-vocals without lyrics on that cover's take B,
+  which gave no voice and is shown as a soul style, not as vocals; styles
+  written by Santoso. The app's house
   presets (`web/lib/house-presets.js`) are not its own: Santoso pasted them in
   on 19 Aug and does not know their source, so never publish them either.
   The app's Seedance and Nano Banana preset libraries
   (`data/…`) are scraped from elsewhere: never publish those prompts. Update the
-  pocket total ("14 frames, three clips and a song · 1.90 USD") and the intro count
+  pocket total ("14 frames, three clips and three songs · 2.02 USD") and the intro count
   when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name
