@@ -590,7 +590,7 @@ is which. Check the provider's pricing page before relying on them.
 | Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | paused 14 Dec (was 0.10 · 0.21) | — |
 | HappyWan · Prime, 5 s at 480p | **0.225** (measured) · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
 | Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | paused 14 Dec (was 0.70 · 1.58 · 3.95) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
-| Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125; Max Mode 0.12 (listed) | — |
+| Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125; Max Mode 0.12 (measured) | — |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
 

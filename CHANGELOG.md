@@ -17,7 +17,8 @@ USD and come from real runs unless marked as listed. To get the latest, run
   2026). No reason given; it may come back, so the Kie parts stay in the
   recipes, marked paused. Seedance 2.0 Mini now runs on Crun only; Seedance
   2.5 on Crun, then fal. Reported by the ContentCoach app.
-- **Suno Max Mode on Kie** (`max_mode: true`, unrun): keeps the voice and the
+- **Suno Max Mode on Kie** (`max_mode: true`; measured the same day on a
+  cover, 24 credits = 0.12 USD, two takes of 164 and 166 s): keeps the voice and the
   style even through the song and bills twice, 24 credits = 0.12 USD a
   request (Kie's price lookup and schemas, 14 Dec 2026). Generate in custom
   mode, extend, cover, add vocals, add instrumental and mashup. Crun has no

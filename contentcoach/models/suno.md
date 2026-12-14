@@ -15,7 +15,7 @@ rule 2) and say that it returns two takes.
 | Extend an uploaded song | `suno/music-extend-upload` | `ai-music-api/upload-and-extend-audio` | 0.06 |
 | Vocals and instruments apart | `suno/vocal-separatio` (sic) | `ai-music-api/separate-vocals` | 0.05 |
 | Add vocals · add an instrumental · mashup | — | `ai-music-api/add-vocals` · `add-instrumental` · `mashup` | 0.06 |
-| Any song job above in **Max Mode** | — | `max_mode: true` | **0.12**, twice (listed, unrun) |
+| Any song job above in **Max Mode** | — | `max_mode: true` | **0.12**, twice (measured on a cover) |
 | WAV of a take | — | `ai-music-api/convert-to-wav-format` | 0.002 |
 | Timed lyrics of a take | — | `ai-music-api/timeStamped-lyrics` | 0.0025 |
 
@@ -113,7 +113,8 @@ video name a take by them.
 | `duration` | 10–360 s, custom mode only, **default 20 s**: always send it |
 | Custom only | `negative_tags`, `vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`, `variety` |
 
-**Max Mode** (Kie only, schemas and price read 14 Dec 2026, unrun):
+**Max Mode** (Kie only; measured 14 Dec 2026 on a cover through the
+ContentCoach app: 24 credits = 0.12 USD as listed, two takes of 164 and 166 s):
 `max_mode: true` spends more compute to keep the voice and the style even from
 the start of the song to the end, and **bills twice**: 24 credits = 0.12 USD a
 request. Generate takes it in custom mode only; extend, cover, add vocals, add
