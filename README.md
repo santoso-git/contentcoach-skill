@@ -222,7 +222,7 @@ it spends anything.
 
 | Model | Crun | Kie AI |
 |---|---|---|
-| Suno V6, a song | 0.06 (M, 9 Dec) | 0.06 (M, 2 Oct) |
+| Suno V6, a song | 0.06 (M, 9 Dec) | 0.06 (M, 2 Oct); Max Mode 0.12 (L, 14 Dec) |
 | Suno V6, a sound or loop | 0.0125 (L, 9 Dec) | 0.0125 (M, 2 Oct) |
 
 **Sound**, per 1,000 characters of speech or per second of sound effect:

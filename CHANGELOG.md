@@ -4,6 +4,14 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 14 Dec 2026
+
+- **Suno Max Mode on Kie** (`max_mode: true`, unrun): keeps the voice and the
+  style even through the song and bills twice, 24 credits = 0.12 USD a
+  request (Kie's price lookup and schemas, 14 Dec 2026). Generate in custom
+  mode, extend, cover, add vocals, add instrumental and mashup. Crun has no
+  such field. Reported by the ContentCoach app.
+
 ## 11 Dec 2026
 
 - **Nano Banana 3 on Crun** (`google/nano-banana-3`), now the first route:

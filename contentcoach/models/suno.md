@@ -15,6 +15,7 @@ rule 2) and say that it returns two takes.
 | Extend an uploaded song | `suno/music-extend-upload` | `ai-music-api/upload-and-extend-audio` | 0.06 |
 | Vocals and instruments apart | `suno/vocal-separatio` (sic) | `ai-music-api/separate-vocals` | 0.05 |
 | Add vocals · add an instrumental · mashup | — | `ai-music-api/add-vocals` · `add-instrumental` · `mashup` | 0.06 |
+| Any song job above in **Max Mode** | — | `max_mode: true` | **0.12**, twice (listed, unrun) |
 | WAV of a take | — | `ai-music-api/convert-to-wav-format` | 0.002 |
 | Timed lyrics of a take | — | `ai-music-api/timeStamped-lyrics` | 0.0025 |
 
@@ -103,6 +104,14 @@ video name a take by them.
 | `model` | `V6` (default) · `V6_MINI` · `V6_WILD`, uppercase |
 | `duration` | 10–360 s, custom mode only, **default 20 s**: always send it |
 | Custom only | `negative_tags`, `vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`, `variety` |
+
+**Max Mode** (Kie only, schemas and price read 14 Dec 2026, unrun):
+`max_mode: true` spends more compute to keep the voice and the style even from
+the start of the song to the end, and **bills twice**: 24 credits = 0.12 USD a
+request. Generate takes it in custom mode only; extend, cover, add vocals, add
+instrumental and mashup take it too, on `V6`, `V6_MINI` and `V6_WILD`. Crun's
+Suno schemas have no such field, so a Max job goes to Kie. Offer it for a song
+with vocals where a long take drifts; quote the 0.12 before running.
 
 ```bash
 NAME="NAME"   # the job name, see SKILL.md, Running a job
