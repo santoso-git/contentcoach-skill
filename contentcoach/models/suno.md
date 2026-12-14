@@ -53,7 +53,17 @@ has no Kie id, so a Kie follow-up uploads the file instead (SKILL.md,
   tags contain artist name the doors" (0 credits, 2 Dec 2026). Rephrase
   "the" + noun phrases that are also band names: "the doors", "the police",
   "the cure", "the who". In the user's own lyrics, point it out and ask
-  rather than change their words. Lyrics that quote a known
+  rather than change their words.
+- **An artist or a song as a reference** ("like Kent", "more like Euphoria"):
+  translate it into what makes it recognisable (era, genre, tempo,
+  instruments, the character of the voice, the production) and drop the name
+  and the title. Give a key or a BPM only if the user did.
+- **"More like X" on a style you already have** moves the sound and keeps the
+  rest: the singers and who sings what, the language, the structure, the
+  ending, the length and the tempo.
+- **Never guess the language from the artist's country.** A test on 14 Dec
+  2026 wrote "sung in Swedish" for English lyrics because the reference was
+  Swedish (the ContentCoach app). Lyrics that quote a known
   song fail too, and an uploaded song that matches a released work is
   refused.
 - **The length is a wish.** Asked for 60 s, new songs came back 60 to 164 s.

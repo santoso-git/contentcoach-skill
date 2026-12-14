@@ -6,6 +6,11 @@ USD and come from real runs unless marked as listed. To get the latest, run
 
 ## 14 Dec 2026
 
+- **Suno references** (`models/suno.md`, *Lyrics and style*): an artist or a
+  song named as a reference is translated into era, genre, tempo, instruments,
+  voice and production, without the name; "more like X" changes the sound and
+  keeps singers, language, structure, ending, length and tempo; the language
+  is never guessed from the artist's country. From the ContentCoach app.
 - **Suno prompting** (`models/suno.md`, *Lyrics and style*): name an era
   with the genre and let it pick the gear and the room ("1970s classic hard
   rock", not "modern rock"); rephrase "the" + noun phrases that are band
