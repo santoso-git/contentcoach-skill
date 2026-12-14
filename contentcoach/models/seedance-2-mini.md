@@ -1,4 +1,14 @@
-# Seedance 2.0 Mini (ByteDance, via Crun and Kie AI)
+# Seedance 2.0 Mini (ByteDance, via Crun; Kie AI paused)
+
+> **Paused on Kie since 14 Dec 2026.** Kie's catalogue no longer lists the
+> Seedance 2.x ids (`bytedance/seedance-2`, `-2-fast`, `-2-mini`, `-2-5`,
+> `-2-5-draft`, `-2-5-flash`); the schema lookup answers 404 "The model name
+> you specified is not supported". Kie has not said why, and it may come
+> back. The Kie parts below are kept for that day: read the schema lookup
+> (`models/providers.md`) before sending to Kie, and use Kie again once it
+> answers. **Until then Mini runs on Crun only**; with no
+> `CRUN_API_KEY` there is no route. Say so, and offer Kling 3.0 or Grok
+> Video on Kie instead.
 
 The cheap Seedance. Text-to-video or image-to-video, 4–15 seconds, 480p or
 720p, with sound included. In a side-by-side test on one start frame (4 Oct
@@ -12,7 +22,7 @@ poll block two or three times.
 | Field | Value |
 |---|---|
 | Model id | `bytedance/seedance-2-mini` — one endpoint; images are optional fields |
-| Provider | Kie AI only here. fal carries it (`bytedance/seedance-2.0/mini/…`), priced in tokens; no recipe |
+| Provider | Crun (see *Crun*); Kie AI paused since 14 Dec 2026. fal carries it (`bytedance/seedance-2.0/mini/…`), priced in tokens; no recipe |
 | Duration | integer 4–15, default 5 |
 | Resolution | `480p` `720p`, **default 720p** |
 | Aspect | `1:1` `4:3` `3:4` `16:9` `9:16` `21:9` `adaptive`, **default 16:9** |

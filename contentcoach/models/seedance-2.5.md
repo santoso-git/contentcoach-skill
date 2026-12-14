@@ -1,4 +1,12 @@
-# Seedance 2.5 (ByteDance, via Crun, Kie AI and fal.ai)
+# Seedance 2.5 (ByteDance, via Crun and fal.ai; Kie AI paused)
+
+> **Paused on Kie since 14 Dec 2026.** Kie's catalogue no longer lists the
+> Seedance 2.x ids (`bytedance/seedance-2`, `-2-fast`, `-2-mini`, `-2-5`,
+> `-2-5-draft`, `-2-5-flash`); the schema lookup answers 404 "The model name
+> you specified is not supported". Kie has not said why, and it may come
+> back. The Kie parts below are kept for that day: read the schema lookup
+> (`models/providers.md`) before sending to Kie, and use Kie again once it
+> answers. **Until then: Crun first, then fal.**
 
 High-end video with native sound, up to 30 seconds (HappyWan, unrun, goes to
 45). Use it when asked for, or when the clip must be long.
@@ -11,7 +19,7 @@ High-end video with native sound, up to 30 seconds (HappyWan, unrun, goes to
 Send the body with the patterns in SKILL.md, *Running a job*; long clips take
 many minutes, so expect to run the poll block several times.
 
-| Field | Kie AI (first) | fal.ai |
+| Field | Kie AI (paused 14 Dec 2026) | fal.ai |
 |---|---|---|
 | Model id | `bytedance/seedance-2-5` | `bytedance/seedance-2.5/us/text-to-video` · `…/us/image-to-video` · `…/us/reference-to-video` |
 | Body | nested in `input` | flat |

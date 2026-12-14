@@ -214,8 +214,8 @@ it spends anything.
 | Kling 3.0, sound | 720p 0.50 (M, 6 Dec) · 1080p 0.675 (L) | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
 | MiniMax H3, always sound | 480P 0.0625 · 768P 0.10 (M, 6 Dec) · 2K 0.1625 (L) | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
 | Grok Video 1.5 | 480p 0.06 (M, 8 Dec), from a picture only | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
-| Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | 480p 0.10 (L) · 720p 0.21 (M, 4 Oct) | — |
-| Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | 480p 0.70 (M, 18 Aug) · 720p 1.58 · 1080p 3.95 (L) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
+| Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | paused since 14 Dec (was 480p 0.10 · 720p 0.21) | — |
+| Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | paused since 14 Dec (was 480p 0.70 · 720p 1.58 · 1080p 3.95) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
 | HappyWan | 480p 0.225 (M, 8 Dec) · 720p 0.45 · 1080p 0.90 (L); Prime 0.35 · 0.70 · 1.40 (L) | 480p 0.25 · 720p 0.50 · 1080p 1.00 (L); Prime 0.34 · 0.70 · 1.40 | as Kie (L) |
 
 **Music**, one request, two takes:
