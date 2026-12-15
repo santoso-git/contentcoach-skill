@@ -170,7 +170,7 @@ What changed, and when, is in [CHANGELOG.md](CHANGELOG.md).
 
 You pay Crun, Kie and fal at their own prices. A draft image is 0.005–0.08 USD; a
 five-second video clip is 0.06–5.82 USD depending on model, resolution and provider; a
-song is 0.06 USD for two takes. **Video
+song, or a cover of a track you already have, is 0.06 USD for two takes. **Video
 costs roughly ten times an image, so the skill quotes every clip and waits for
 your yes before it runs**, and it does the same before anything at 2K or 4K. The full
 table is in [`SKILL.md`](contentcoach/SKILL.md). Most prices are measured from
@@ -283,11 +283,15 @@ Not covered by that license:
   use them to present your own fork as this project.
 - **The fonts** in `docs/fonts/` — Sofia Sans, Sofia Sans Extra Condensed and
   JetBrains Mono, under the [SIL Open Font License 1.1](docs/fonts/OFL.txt).
-- **The example images, clips and song** in `docs/examples/`. They were generated with
+- **The example images, clips and songs** in `docs/examples/`. They were generated with
   the AI models named in their `.json` sidecars and are shown as examples of
   output; reuse them at your own discretion.
+- **The original recording of "Vanilla Part II"**
+  (`docs/examples/contentcoach-skill_vanilla-part-ii_original.mp3`). It is the skill
+  author's own recording from 2000, not generated, and shown only as the source of
+  the two covers. All rights reserved.
 
-ContentCoach is not affiliated with or endorsed by Kie AI, fal.ai, Google,
+ContentCoach is not affiliated with or endorsed by Crun, Kie AI, fal.ai, Google,
 OpenAI, xAI, Kuaishou (Kling), MiniMax, ByteDance, Suno, Higgsfield or Runway. Model
 and product names belong to their owners. You use the providers under their
 own terms and pay them directly; the skill quotes prices from their pages and
