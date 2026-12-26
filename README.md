@@ -7,10 +7,10 @@ and sound from your AI agent. It is plain text — one `SKILL.md` and a recipe p
 run with `curl` and `jq`. No server, no package to install, no account
 anywhere but the provider's.
 
-It covers Nano Banana 2, 2.1 and 3, GPT Image 2.5 and Grok Imagine for images,
+It covers Nano Banana 2, 2.1 and 3, GPT Image 2.5, MiniMax H3 Image, Muse Image 2 and Grok Imagine for images,
 BiRefNet v2 for removing a background, Recraft Crisp Upscale for making a
 picture 2× larger, Kling 3.0, MiniMax H3, Grok Video,
-Seedance 2.0 Mini, Seedance 2.5 and HappyWan for video, Suno for music, and ElevenLabs' Eleven v4 for
+Seedance 2.0 Mini, Seedance 2.6 and 2.6 Flash, Muse Video 2 and HappyWan for video, Suno for music, and ElevenLabs' Eleven v4 for
 speech and SFX v3 for sound effects,
 from Cursor, Codex, Claude Code or any agent that can run `curl`. It calls the
 providers **Crun**, **Kie AI** and **fal.ai** directly with your own API keys. You pay
@@ -169,7 +169,7 @@ What changed, and when, is in [CHANGELOG.md](CHANGELOG.md).
 ## 💰 What it costs
 
 You pay Crun, Kie and fal at their own prices. A draft image is 0.005–0.08 USD; a
-five-second video clip is 0.06–5.82 USD depending on model, resolution and provider; a
+five-second video clip is 0.06–10.11 USD depending on model, resolution and provider; a
 song, or a cover of a track you already have, is 0.06 USD for two takes. **Video
 costs roughly ten times an image, so the skill quotes every clip and waits for
 your yes before it runs**, and it does the same before anything at 2K or 4K. The full
@@ -202,6 +202,7 @@ it spends anything.
 | Nano Banana 3 | 1K 0.012 (M, 11 Dec) · 2K 0.014 · 4K 0.018 · 8K 0.020 (L, 11 Dec) | 1K 0.02 (M, 9 Dec) · 2K 0.03 · 4K 0.045 · 8K 0.09 (L) | priced in tokens, about 0.04 at 1K (estimate) |
 | GPT Image 2.5 | 1K 0.01 (M, 6 Dec) · 2K 0.035 · 4K 0.045 (L), no transparency | 1K 0.03 · 2K 0.05 · 4K 0.08 (2K M, 26 Sep) | 1K 0.0136 from text; with a reference 1K 0.021 · 2K 0.028 · 4K 0.039 (M, 27 Sep, `medium`) |
 | MiniMax H3 Image | 1K 0.005 (M, 4 Dec) · 2K 0.005 · 4K 0.01 (L), references free | 1K or 2K 0.009 (M, 19 Nov) · 4K 0.0275 (L), plus 0.0025 a reference | priced in tokens: 1K with a reference 0.0295 (M, 3 Dec) |
+| Muse Image 2 | — | 1K or 2K 0.005 (L, 26 Dec) | 0.01 (L, 26 Dec) |
 | Grok Imagine 2.0 | 0.02 (M, 6 Dec), references free | 0.02 (M, 27 Sep) | 1K 0.04 `low` (M, 26 Sep) · 0.06 `medium` (L) |
 | BiRefNet v2, remove a background | — | — | about 0.001 (M, 18 Nov) |
 | Recraft Crisp Upscale, 2× | — | 0.0025 (M, 19 Nov) | 0.004 (L, PNG in only) |
@@ -215,7 +216,9 @@ it spends anything.
 | MiniMax H3, always sound | 480P 0.0625 · 768P 0.10 (M, 6 Dec) · 2K 0.1625 (L) | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
 | Grok Video 1.5 | 480p 0.06 (M, 8 Dec), from a picture only | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
 | Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | paused since 14 Dec (was 480p 0.10 · 720p 0.21) | — |
-| Seedance 2.5 | 480p 0.50 (L; 10 s 0.97 M, 6 Dec) · 720p 1.075 · 1080p 2.65 (L) | paused since 14 Dec (was 480p 0.70 · 720p 1.58 · 1080p 3.95) | 480p 0.70 (M, 18 Aug) · 720p 2.37 · 1080p 5.82 (L) |
+| Seedance 2.6, sound | 720p 1.00 · 1080p 2.50 · 4K 4.025 (L, 26 Dec) | — | 720p 2.525 · 1080p 6.22 · 4K 10.11 (L, 26 Dec) |
+| Seedance 2.6 Flash, sound | 480p 0.15 · 720p 0.325 · 1080p 0.65 (L, 26 Dec) | — | 720p 1.015 · 1080p 2.04 (L, 26 Dec) |
+| Muse Video 2, 720p, sound | 0.075 (L, 26 Dec) | 0.15 (L, 26 Dec) | 0.40 (L, 26 Dec) |
 | HappyWan | 480p 0.225 (M, 8 Dec) · 720p 0.45 · 1080p 0.90 (L); Prime 0.35 · 0.70 · 1.40 (L) | 480p 0.25 · 720p 0.50 · 1080p 1.00 (L); Prime 0.34 · 0.70 · 1.40 | as Kie (L) |
 
 **Music**, one request, two takes:
@@ -292,7 +295,7 @@ Not covered by that license:
   the two covers. All rights reserved.
 
 ContentCoach is not affiliated with or endorsed by Crun, Kie AI, fal.ai, Google,
-OpenAI, xAI, Kuaishou (Kling), MiniMax, ByteDance, Suno, Higgsfield or Runway. Model
+OpenAI, xAI, Meta, Kuaishou (Kling), MiniMax, ByteDance, Suno, Higgsfield or Runway. Model
 and product names belong to their owners. You use the providers under their
 own terms and pay them directly; the skill quotes prices from their pages and
 real runs, but the provider's bill is what counts.

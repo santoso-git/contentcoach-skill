@@ -68,6 +68,11 @@ has no Kie id, so a Kie follow-up uploads the file instead (SKILL.md,
   refused.
 - **The length is a wish.** Asked for 60 s, new songs came back 60 to 164 s.
   A cover keeps the source's length better. Trim when the length matters.
+- **Keep the style to 80–140 words, never over 850 characters** (the field
+  holds 1,000). End it with how the song ends, "ends cold at about one
+  minute". When a style runs long, shorten the instrument and production
+  sentences, never the ending; a user's own long style gets tighter wording,
+  not more of it. From the ContentCoach app, 15 Dec 2026.
 
 ## Crun
 

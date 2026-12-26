@@ -1,6 +1,6 @@
 ---
 name: contentcoach
-description: Generate images and short videos with Nano Banana 2, 2.1 and 3, GPT Image 2.5, MiniMax H3 Image, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini, Seedance 2.5 and HappyWan, music and sounds with Suno, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a song, background music, a jingle, a loop, a voice-over, spoken text or a sound effect, or mentions ContentCoach.
+description: Generate images and short videos with Nano Banana 2, 2.1 and 3, GPT Image 2.5, MiniMax H3 Image, Muse Image 2, Grok Imagine, Kling 3.0, MiniMax H3, Grok Video, Seedance 2.0 Mini, Seedance 2.6 and 2.6 Flash, Muse Video 2 and HappyWan, music and sounds with Suno, speech with Eleven v4 and sound effects with SFX v3, remove the background of a picture with BiRefNet v2 and upscale one 2× with Recraft Crisp Upscale, calling Crun, Kie AI and fal.ai directly with the user's own API keys, cheapest route first, with a price quote before anything expensive runs. Use when the user asks to generate, create or edit an image, a thumbnail, a blog header, a social image, a product shot or a mockup, to cut out a product, remove a background or upscale a picture, to animate a picture or make a video clip, for a song, background music, a jingle, a loop, a voice-over, spoken text or a sound effect, or mentions ContentCoach.
 license: MIT
 ---
 
@@ -81,6 +81,7 @@ installed copy, fetch them from
 | Image — the newest Nano Banana (8 Dec 2026, unrun): transparent background, 8K, 14 references; cheapest on Crun | Nano Banana 3 | `nano-banana-3.md` |
 | Image — readable text in the picture, transparent background; Sunburst for fine detail | GPT Image 2.5 (Flare, Sunburst) | `gpt-image-2.5.md` |
 | Image — cheapest, photographic, a person from a photo (not for an exact logo) | MiniMax H3 Image | `minimax-h3-image.md` |
+| Image — cheap, up to 10 references (26 Dec 2026, unrun; Kie, then fal) | Muse Image 2 | `muse-image-2.md` |
 | Image — a different look | Grok Imagine 2.0 | `grok-imagine-2.md` |
 | Image — remove the background of a picture you have (fal only) | BiRefNet v2 | `birefnet-v2.md` |
 | Image — make a picture you have 2× larger and sharper | Recraft Crisp Upscale | `recraft-crisp-upscale.md` |
@@ -88,7 +89,8 @@ installed copy, fetch them from
 | Video — cheap with sound, keeps the subject from a start frame (Crun only while Kie has paused it) | Seedance 2.0 Mini | `seedance-2-mini.md` |
 | Video — cheap, dramatic motion, or needs a seed; always returns sound, with no switch on either route | MiniMax H3 | `minimax-h3.md` |
 | Video — cheapest of all on Kie, Grok's look, a person from photos (fal), or from a first to a last picture (Kie) | Grok Imagine Video 1.5 | `grok-imagine-video-1-5.md` |
-| Video — hero shot, or longer than 15 s (Crun, then fal; paused on Kie) | Seedance 2.5 | `seedance-2.5.md` |
+| Video — hero shot, or longer than 15 s (26 Dec 2026, unrun; Crun, then fal). Replaced 2.5; Flash is the cheap tier | Seedance 2.6 · 2.6 Flash | `seedance-2.6.md` |
+| Video — 720p with sound at a draft price, up to 30 s, best at about 10 (26 Dec 2026, unrun; Crun, Kie, fal) | Muse Video 2 | `muse-video-2.md` |
 | Video — up to 45 s, or edit or extend a video you have (Crun measured, the rest unrun) | HappyWan · Prime | `happywan.md` |
 | Music, song, jingle, background track; sounds and loops (two takes a request) | Suno V6 | `suno.md` |
 | Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
@@ -109,7 +111,7 @@ Cheapest route first, and **say which route ran and why** in the reply.
 
 - **Crun first** when `CRUN_API_KEY` is set and the recipe has a *Crun*
   section: it undercuts Kie on Nano Banana 2 and 2.1, GPT Image 2.5 at 1K, H3
-  Image, Kling 3.0, MiniMax H3 and both Seedance models, and matches Kie on
+  Image, Kling 3.0, MiniMax H3, Seedance 2.0 Mini, 2.6 and 2.6 Flash and Muse Video 2, and matches Kie on
   Grok Imagine 2.0 while taking your own pictures, and Suno at the same price. Skip it when the job needs
   something Crun lacks (`models/providers.md`, *Crun*): a transparent
   background, a seed, an end frame without a start frame, and the rest listed
@@ -281,7 +283,7 @@ you wrote — is the one shown in the quote for a clip.
    the prompt you will send.
    Then stop and wait for an explicit yes. Quoting is not approval. **One yes
    covers exactly one run** — if the clip is wrong, quote again before a retry.
-   Video costs roughly ten times an image; Seedance up to sixty.
+   Video costs roughly ten times an image; Seedance 2.6 up to sixty.
 2. **Quote before anything above a plain draft.** Several images at once,
    anything at 2K or 4K (except MiniMax H3 Image at 2K, which costs the same
    as 1K), or GPT Image 2.5 on fal above `quality: "medium"`:
@@ -581,6 +583,7 @@ is which. Check the provider's pricing page before relying on them.
 | GPT Image 2.5, 1K · 2K · 4K | **0.01** · 0.035 · 0.045 (no transparency) | 0.03 · 0.05 · 0.08 | 0.0136 at 1K · with a reference 0.021 · **0.028 · 0.039**, `medium` |
 | Grok Imagine 2.0, 1k | 0.02, references free | 0.02 | 0.04 `low` · 0.06 `medium` |
 | MiniMax H3 Image, 1K or 2K · 4K | **0.005** · 0.01, references free (3 at most) | 0.009 · 0.0275, plus 0.0025 a reference | token-priced: 0.0295 at 1K with a reference |
+| Muse Image 2, 1K or 2K (26 Dec 2026, unrun) | — | **0.005**, up to 10 references | 0.01 (listed) |
 | Upscale 2×, Recraft Crisp | — | **0.0025** | 0.004 (PNG in only) |
 | Background removal, BiRefNet v2 | — | — | about 0.001 a picture (0.000575 per compute second) |
 | Kling 3.0, 5 s, no sound | **0.35 at 720p** · 0.45 at 1080p | 0.38 at 720p · 0.505 at 1080p (raised 10 Nov) | 0.56 at 1080p |
@@ -589,7 +592,10 @@ is which. Check the provider's pricing page before relying on them.
 | Grok Video 1.5, 5 s at 480p | 0.06, from a picture only (Kie's price) | **0.06** · 0.20 at 1080p (listed) | 0.41 · 1.25 at 1080p (listed) |
 | Seedance 2.0 Mini, 5 s, with sound | **0.0725 at 480p · 0.1575 at 720p** (settled on tokens, up to a tenth more) | paused 14 Dec (was 0.10 · 0.21) | — |
 | HappyWan · Prime, 5 s at 480p | **0.225** (measured) · 0.35 | 0.25 · **0.34** | 0.25 · 0.34 |
-| Seedance 2.5, 5 s | **0.50 at 480p · 1.075 at 720p · 2.65 at 1080p** (settled on tokens) | paused 14 Dec (was 0.70 · 1.58 · 3.95) | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
+| Seedance 2.6, 5 s (26 Dec 2026, unrun) | **about 1.00 at 720p · 2.50 at 1080p · 4.025 at 4K** (settled on tokens) | — | 2.525 · 6.22 · 10.11 (listed) |
+| Seedance 2.6 Flash, 5 s (26 Dec 2026, unrun) | **about 0.15 at 480p · 0.325 at 720p · 0.65 at 1080p** | — | 1.015 · 2.04 (listed) |
+| Muse Video 2, 5 s at 720p (26 Dec 2026, unrun) | **0.075** | 0.15 | 0.40 (listed) |
+| Seedance 2.5, 5 s (replaced by 2.6) | 0.50 at 480p · 1.075 at 720p · 2.65 at 1080p (settled on tokens) | paused 14 Dec | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
 | Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125; Max Mode 0.12 (measured) | — |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |

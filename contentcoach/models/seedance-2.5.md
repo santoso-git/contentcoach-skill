@@ -1,5 +1,11 @@
 # Seedance 2.5 (ByteDance, via Crun and fal.ai; Kie AI paused)
 
+> **Replaced by Seedance 2.6 on 26 Dec 2026** (`seedance-2.6.md`), a little
+> cheaper at 720p on Crun (about 0.20 USD a second against 0.215), with a
+> Flash tier for the cheap end. Use
+> 2.6 unless the user asks for 2.5 by name. This file keeps 2.5's
+> measurements.
+
 > **Paused on Kie since 14 Dec 2026.** Kie's catalogue no longer lists the
 > Seedance 2.x ids (`bytedance/seedance-2`, `-2-fast`, `-2-mini`, `-2-5`,
 > `-2-5-draft`, `-2-5-flash`); the schema lookup answers 404 "The model name

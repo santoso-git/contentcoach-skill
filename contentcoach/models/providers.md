@@ -139,7 +139,7 @@ Four traps in fal's catalogue:
   "compute second". Only an entry whose `metadata.status` is set is a real model.
 - **Token-billed models are useless here.** GPT Image 2.5 comes back as
   `unit_price: 1` per "units" — one dollar per unit, no quote possible — and
-  Seedance 2.5 is priced per 1,000 tokens. Use the recipe's measured prices.
+  Seedance 2.5 and 2.6 are priced per 1,000 tokens. Use the recipe's measured prices.
 - **A burst is throttled with an error reply.** Wait and retry; it does not mean
   there is no price.
 
@@ -169,6 +169,11 @@ from it.
 | Seedance 2.0 Mini · Kie | `first_frame_url`, optional | **yes** | `reference_image_urls[]` |
 | Seedance 2.5 · fal | `image_url`, required | no | no |
 | Seedance 2.5 · Kie | `first_frame_url`, optional | **yes** | `reference_image_urls[]` |
+| Seedance 2.6 / Flash · Crun | `img_urls[0]` on i2v | no — `[first, last]` | `reference_images[]` on r2v, `task_type: "reference"` |
+| Seedance 2.6 / Flash · fal | `image_url` on image-to-video, required | no — `end_image_url` needs `image_url` | `reference-to-video`, `image_urls[]` |
+| Muse Video 2 · Crun | `img_urls[0]` on i2v | no — `[first, last]` | `reference_images[]` on r2v, `task_type: "reference"` |
+| Muse Video 2 · Kie | no field — a reference plus "use @Image1 as the first frame" | no | `reference_images[]` |
+| Muse Video 2 · fal | `image_url` on image-to-video | no end frame | `reference_image_urls[]` |
 | Grok Video 1.5 · Kie | `first_frame_url`, optional | not documented, unrun | `image_urls[]`, up to 7 (did not keep a person) |
 | Grok Video 1.5 · fal | `image_url` on `image-to-video`, required | no — `end_image_url` needs `image_url` | `reference-to-video` |
 

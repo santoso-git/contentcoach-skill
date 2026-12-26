@@ -4,6 +4,33 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 26 Dec 2026
+
+- **Seedance 2.6 and 2.6 Flash** (`models/seedance-2.6.md`) replace Seedance
+  2.5 for a hero shot or a long clip: 4–30 s with sound, up to 4K, up to 30
+  likeness pictures (Flash 10). Crun first, then fal; not on Kie. Per second on
+  Crun, about 0.20 at 720p, 0.50 at 1080p and 0.805 at 4K; Flash 0.03 / 0.065
+  / 0.13 at 480p / 720p / 1080p (Crun's `estimate-credits`, checked 26 Dec
+  2026: 200, 30 and 65 credits for 5 s). fal lists 0.505 / 1.244 / 2.022, Flash
+  0.203 / 0.408. `direct_byteplus` on Crun costs about a quarter more: leave it
+  out. Listed, unrun. `seedance-2.5.md` stays, marked replaced, with its
+  measurements.
+- **Muse Video 2** (Meta, `models/muse-video-2.md`): text, start frame or
+  likeness to video, 4–30 s, 720p only, with sound. 0.015 USD a second on Crun
+  (`estimated: false`), 0.03 on Kie (catalogue), 0.08 on fal. On Crun the sound
+  field is `generate_audio`, not Seedance's `audio`; on Kie the ratio is
+  `ratio` and there is no frame field. Best at about 10 s, per Meta's guide.
+  Listed, unrun.
+- **Muse Image 2** (Meta, `models/muse-image-2.md`): text to image and edits
+  from up to 10 pictures, 0.005 USD at 1K or 2K on Kie (catalogue), 0.01 on
+  fal; not on Crun. Refuses well-known people. Listed, unrun.
+- **Suno style length** (`models/suno.md`, *Lyrics and style*): 80–140 words,
+  never over 850 characters, and the sentence on how the song ends is kept
+  when a style is shortened. From the ContentCoach app, 15 Dec 2026.
+- Recipes adapted from the ContentCoach app's of 26 Dec 2026. The price list,
+  README and SKILL.md cost table follow; the homepage's Nano Banana 3 note now
+  says it is measured on Crun.
+
 ## 14 Dec 2026
 
 - **New homepage examples, Nos. 19 and 20:** the author's own recording from
