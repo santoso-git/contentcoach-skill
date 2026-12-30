@@ -4,6 +4,15 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 31 Dec 2026
+
+- **Seedance 2.0 Mini on Crun** (`models/seedance-2-mini.md`): 4 s at 720p
+  without sound, from a start and an end frame, billed 0.1353 USD against a
+  quote of 0.126 in each of five runs on 30 Dec. Both frames came back close to
+  the pictures, so clips can be chained into a loop. Watch for a hard cut when
+  the two pictures differ in colour, and for the speed dipping near each one.
+  The price lists now also show the 5 s 720p clip billed 0.166 on 27 Oct.
+
 ## 30 Dec 2026
 
 - **Suno V6.1 and V6.1 Wild** (`models/suno.md`), on Kie only: `V6_1` for

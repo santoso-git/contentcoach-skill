@@ -93,7 +93,9 @@ jq -n --arg p "PROMPT" '{model:"bytedance/seedance-2-mini", input:{
 0.1575 at 720p (Crun's free estimate, 6 Dec 2026, marked "estimated": Crun
 settles Seedance on tokens afterwards). **Measured:** 5 s at 480p billed
 0.0785 against a quote of 0.0725 (4 Dec 2026); 5 s at 720p billed 33.25
-credits, 0.166, against 31.5 listed (27 Oct). Quote with about a tenth on top.
+credits, 0.166, against 31.5 listed (27 Oct); 4 s at 720p without sound, from a
+start and an end frame, billed 0.1353 each against a quote of 0.126 (five runs,
+30 Dec). Quote with about a tenth on top.
 
 | Field | Crun |
 |---|---|
@@ -104,6 +106,16 @@ credits, 0.166, against 31.5 listed (27 Oct). Quote with about a tenth on top.
 | Other | `resolution` `480p` `720p`; `duration`, an integer |
 
 Frames and likeness pictures cannot go in one job on Crun either.
+
+**Start plus end frame, measured in five clips (30 Dec 2026, 4 s, 720p):** both
+frames came back close to the pictures sent. To chain clips, or close a loop,
+use one clip's end picture as the next clip's start. Two weak spots:
+
+- When the two pictures held water of different colours, the model hid the
+  change in a hard cut under the surface. Match the colours of whatever both
+  pictures show before you send them.
+- The speed dips near each picture, so a chain slows at every join. Even it
+  out in the edit.
 
 ```bash
 NAME="NAME"   # the job name, see SKILL.md, Running a job

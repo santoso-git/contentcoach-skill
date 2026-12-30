@@ -215,7 +215,7 @@ it spends anything.
 | Kling 3.0, sound | 720p 0.50 (M, 6 Dec) · 1080p 0.675 (L) | 720p 0.57 · 1080p 0.755 (L, raised 10 Nov) | 1080p 0.84 (L) |
 | MiniMax H3, always sound | 480P 0.0625 · 768P 0.10 (M, 6 Dec) · 2K 0.1625 (L) | 768P 0.20 (M, 4 Oct) · 2K 0.33 (L) | 480P 0.25 · 768P 0.30 (L, 15 Oct) |
 | Grok Video 1.5 | 480p 0.06 (M, 8 Dec), from a picture only | 480p 0.06 (M, 21 Aug) · 720p 0.11 · 1080p 0.20 (L) | 480p 0.41 (M, 21 Aug) · 720p 0.70 · 1080p 1.25 (L) |
-| Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L) | paused since 14 Dec (was 480p 0.10 · 720p 0.21) | — |
+| Seedance 2.0 Mini, sound | 480p 0.0725 (L; 0.0785 M, 4 Dec) · 720p 0.1575 (L; 0.166 M, 27 Oct) | paused since 14 Dec (was 480p 0.10 · 720p 0.21) | — |
 | Seedance 2.6, sound | 720p 1.00 · 1080p 2.50 · 4K 4.025 (L, 26 Dec) | — | 720p 2.525 · 1080p 6.22 · 4K 10.11 (L, 26 Dec) |
 | Seedance 2.6 Flash, sound | 480p 0.15 · 720p 0.325 · 1080p 0.65 (L, 26 Dec) | — | 720p 1.015 · 1080p 2.04 (L, 26 Dec) |
 | Muse Video 2, 720p, sound | 0.075 (L, 26 Dec) | 0.15 (L, 26 Dec) | 0.40 (L, 26 Dec) |
