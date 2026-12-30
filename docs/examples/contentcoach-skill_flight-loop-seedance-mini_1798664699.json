@@ -1,0 +1,67 @@
+{
+  "kind": "video",
+  "model": "bytedance/seedance2-0-mini-i2v",
+  "provider": "crun.ai",
+  "clips": [
+    {
+      "clip": 1,
+      "prompt": "One continuous forward camera flight, no cuts, constant brisk speed from the first frame to the last. The camera glides out through the opening in the leaves and low over the calm lake toward the sun. The far shore rises into mountains, and the camera flies over the shoreline into a golden autumn valley with the sun above the ridge. The scenery and light change gradually during the flight. Natural photographic look, smooth motion. No people, animals, text or logos.",
+      "start_frame": "lake.jpg",
+      "end_frame": "valley.jpg",
+      "cost_usd": 0.1353,
+      "cost_source": "actual",
+      "created": "2026-12-30T20:57:38.197Z",
+      "finished": "2026-12-30T20:59:37.833Z"
+    },
+    {
+      "clip": 2,
+      "prompt": "One continuous forward camera flight, no cuts, constant brisk speed from the first frame to the last. The camera flies down the golden grassy slope and in among the autumn trees. It passes between trunks and orange leaves, and comes out above a rushing stream with a small weir in the forest. The scenery and light change gradually during the flight. Natural photographic look, smooth motion. No people, animals, text or logos.",
+      "start_frame": "valley.jpg",
+      "end_frame": "stream.jpg",
+      "cost_usd": 0.1353,
+      "cost_source": "actual",
+      "created": "2026-12-30T20:57:38.544Z",
+      "finished": "2026-12-30T20:59:21.937Z"
+    },
+    {
+      "clip": 3,
+      "prompt": "One continuous forward camera flight, no cuts, constant speed. The camera dives into the rushing stream and under the surface, through amber water, bubbles and shafts of light. The water opens into a clear blue sea, and the camera rises through the surface and climbs over a rocky green hilltop to the view of islands at sunset. Natural photographic look, smooth motion. No people, animals, text or logos.",
+      "start_frame": "stream.jpg",
+      "end_frame": "islands.jpg",
+      "cost_usd": 0.1353,
+      "cost_source": "actual",
+      "created": "2026-12-30T20:44:17.971Z",
+      "finished": "2026-12-30T20:46:10.827Z"
+    },
+    {
+      "clip": 4,
+      "prompt": "One continuous forward camera flight, no cuts, constant brisk speed from the first frame to the last. The camera flies off the rocky hilltop and out over the sea and the small islands while dusk falls. The sky turns deep orange and blue, and city lights appear along the far shore until the camera arrives above the calm water in front of the city skyline. The scenery and light change gradually during the flight. Natural photographic look, smooth motion. No people, animals, text or logos.",
+      "start_frame": "islands.jpg",
+      "end_frame": "city.jpg",
+      "cost_usd": 0.1353,
+      "cost_source": "actual",
+      "created": "2026-12-30T20:57:38.839Z",
+      "finished": "2026-12-30T21:00:02.662Z"
+    },
+    {
+      "clip": 5,
+      "prompt": "One continuous forward camera flight, no cuts, constant brisk speed from the first frame to the last. The camera flies low over the calm evening water, past the city and on toward a dark wooded shore. Leafy branches sweep past close to the lens, and the camera settles among leaves and mossy boulders, looking out over a quiet lake with the sun low on the horizon. The scenery and light change gradually during the flight. Natural photographic look, smooth motion. No people, animals, text or logos.",
+      "start_frame": "city.jpg",
+      "end_frame": "lake.jpg",
+      "cost_usd": 0.1353,
+      "cost_source": "actual",
+      "created": "2026-12-30T20:57:39.064Z",
+      "finished": "2026-12-30T20:59:20.772Z"
+    }
+  ],
+  "params": {
+    "aspect_ratio": "16:9",
+    "duration_s": 4,
+    "audio": false,
+    "resolution": "720p"
+  },
+  "cost_usd": 0.6765,
+  "cost_source": "actual",
+  "used_on": "skill homepage No. 11, replacing the bakery clip from 7 Oct 2026",
+  "prompt_note": "five clips made through the web app from five of Santoso's own photos (not published), each clip ending on the picture the next one starts from; joined locally with ffmpeg into a 15 s loop with the speed evened out and crossfades; the page shows a 960x540 re-encode, the small frames are the first frame of each clip"
+}

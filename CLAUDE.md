@@ -70,9 +70,10 @@ recipe in `contentcoach/models/` from a real run.
   price list's docket. The homepage log keeps short entries; CHANGELOG.md has
   the full ones.
 - **Homepage examples:** Nos. 1–8 were made through the app on 26 Sep; Nos. 9
-  and 10 with this skill's own recipe on 27 Sep; No. 11 (five shots in one
-  Seedance 2.0 Mini clip) through the app on 7 Oct, with a prompt written for
-  it — never publish a prompt copied from another product's examples; No. 12
+  and 10 with this skill's own recipe on 27 Sep; No. 11 (a 15 s loop of five
+  Seedance 2.0 Mini clips on Crun, start and end frames from five of Santoso's
+  own photos, which are not published) through the app on 30 Dec, replacing the
+  five-shot bakery clip of 7 Oct on 31 Dec — never publish a prompt copied from another product's examples; No. 12
   (octopus barista, six arms) with this skill on 9 Oct, its prompt written by
   a Claude Haiku agent from a one-line brief (the sidecar keeps both); No. 13
   (Santoso himself at an "MCP" door, MiniMax H3 Image from his portrait)
@@ -93,7 +94,7 @@ recipe in `contentcoach/models/` from a real run.
   on 19 Aug and does not know their source, so never publish them either.
   The app's Seedance and Nano Banana preset libraries
   (`data/…`) are scraped from elsewhere: never publish those prompts. Update the
-  pocket total ("14 frames, three clips and three songs · 2.02 USD") and the intro count
+  pocket total ("14 frames, three clips and three songs · 2.08 USD") and the intro count
   when adding one.
 - GitHub settings (not in the repo): `main` is protected against force-push and
   deletion, the wiki is off, the description and homepage field name

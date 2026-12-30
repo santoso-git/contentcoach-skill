@@ -12,6 +12,9 @@ USD and come from real runs unless marked as listed. To get the latest, run
   the pictures, so clips can be chained into a loop. Watch for a hard cut when
   the two pictures differ in colour, and for the speed dipping near each one.
   The price lists now also show the 5 s 720p clip billed 0.166 on 27 Oct.
+- **Homepage No. 11 is new:** those five clips joined into a 15-second loop
+  through five photos, 0.68 USD in all. It replaces the five-shot bakery clip;
+  the timed shot list it showed is still in the recipe.
 
 ## 30 Dec 2026
 
