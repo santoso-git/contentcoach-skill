@@ -32,9 +32,35 @@ USD, two takes of 160 and 162 s in 36 s (homepage No. 18). Crun's sounds are
 unrun.
 
 **Route:** Crun first when `CRUN_API_KEY` is set, else Kie. WAV, timed lyrics,
-add vocals, add instrumental and mashup are on Kie only. A take made on Crun
+add vocals, add instrumental, mashup and **V6.1** are on Kie only. A take made on Crun
 has no Kie id, so a Kie follow-up uploads the file instead (SKILL.md,
 *Reference images*; Kie's upload takes audio too).
+
+## V6.1 and V6.1 Wild (Kie only, unrun)
+
+Suno released both on 14 Dec 2026. Every Kie song model and `sounds` lists them
+in its schema (read 30 Dec 2026). **Crun does not have them**: its schemas stop
+at `v6`, `v6_mini` and `v6_wild`, so a V6.1 job goes to Kie and needs
+`KIE_API_KEY`. Kie's price text names no version, so quote the listed 0.06 USD
+a request, 0.12 in Max Mode, and check `creditsConsumed` on the first run.
+
+| `input.model` on Kie | Choose it for | What Suno says |
+|---|---|---|
+| `V6` | **the default**; every measurement in this file is V6 | |
+| `V6_1` | sung words, duets, a long exact brief, or when the user asks for it | clearer vocals and pronunciation, follows long detailed prompts and instructions for one part of the song better, holds its quality to the end |
+| `V6_1_WILD` | narrow genres, many takes to choose from, or when asked for | the same improvements, less predictable, melodies vary more between takes |
+
+- **V6.1:** tie the important events to a named section ("the choir enters in
+  the last chorus only"). In a duet, say who sings which part.
+- **V6.1 Wild:** name the subgenre narrowly, keep its rough edges ("gritty
+  shouted vocal") and leave the instruments nobody asked about open.
+- **Cues in square brackets** at a given moment of the song work better, says
+  Suno. Put them among the lyrics, not in the style. That placement is our
+  reading; Suno gives no example. The lyrics are the user's, so ask before
+  adding a cue.
+- Suno gives no style lengths for V6.1, so the 850-character rule below stands.
+
+Source: https://suno.com/blog/v6-1-and-v6-1-wild-crisper-vocals-more-control-and-bigger-exploration
 
 ## Lyrics and style
 
@@ -124,7 +150,7 @@ video name a take by them.
 |---|---|
 | `custom_mode` | `false`: `prompt` is the idea (≤3,000), and **a prompt alone is rejected**, so send `style` too. `true`: `title` (≤80) and `style`; **`prompt` is sung as lyrics**, so put lyrics there or leave it out |
 | `instrumental` | required |
-| `model` | `V6` (default) · `V6_MINI` · `V6_WILD`, uppercase |
+| `model` | `V6` (default) · `V6_1` · `V6_1_WILD` · `V6_MINI` · `V6_WILD`, uppercase |
 | `duration` | 10–360 s, custom mode only, **default 20 s**: always send it |
 | Custom only | `negative_tags`, `vocal_gender`, `style_weight`, `weirdness_constraint`, `audio_weight`, `variety` |
 
@@ -133,7 +159,7 @@ ContentCoach app: 24 credits = 0.12 USD as listed, two takes of 164 and 166 s):
 `max_mode: true` spends more compute to keep the voice and the style even from
 the start of the song to the end, and **bills twice**: 24 credits = 0.12 USD a
 request. Generate takes it in custom mode only; extend, cover, add vocals, add
-instrumental and mashup take it too, on `V6`, `V6_MINI` and `V6_WILD`. Crun's
+instrumental and mashup take it too, on every V6 and V6.1 version. Crun's
 Suno schemas have no such field, so a Max job goes to Kie. Offer it for a song
 with vocals where a long take drifts; quote the 0.12 before running.
 

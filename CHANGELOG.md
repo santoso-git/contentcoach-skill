@@ -4,6 +4,15 @@ Changes to the skill, its recipes and its prices, newest first. Prices are in
 USD and come from real runs unless marked as listed. To get the latest, run
 `git -C ~/.contentcoach-skill pull`; the no-install route always reads `main`.
 
+## 30 Dec 2026
+
+- **Suno V6.1 and V6.1 Wild** (`models/suno.md`), on Kie only: `V6_1` for
+  clearer vocals, duets and long exact briefs, `V6_1_WILD` for narrow genres
+  and takes that differ more. They work for songs, covers, extensions, added
+  vocals or instrumentals, mashups and sounds, according to Kie's schemas; Crun
+  has neither. Kie's price text names no version, so 0.06 USD a request and
+  0.12 in Max Mode are listed. Unrun. V6 stays the default.
+
 ## 26 Dec 2026
 
 - **Seedance 2.6 and 2.6 Flash** (`models/seedance-2.6.md`) replace Seedance

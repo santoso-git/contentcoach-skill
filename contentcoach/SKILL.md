@@ -92,7 +92,7 @@ installed copy, fetch them from
 | Video — hero shot, or longer than 15 s (26 Dec 2026, unrun; Crun, then fal). Replaced 2.5; Flash is the cheap tier | Seedance 2.6 · 2.6 Flash | `seedance-2.6.md` |
 | Video — 720p with sound at a draft price, up to 30 s, best at about 10 (26 Dec 2026, unrun; Crun, Kie, fal) | Muse Video 2 | `muse-video-2.md` |
 | Video — up to 45 s, or edit or extend a video you have (Crun measured, the rest unrun) | HappyWan · Prime | `happywan.md` |
-| Music, song, jingle, background track; sounds and loops (two takes a request) | Suno V6 | `suno.md` |
+| Music, song, jingle, background track; sounds and loops (two takes a request) | Suno V6; V6.1 and V6.1 Wild when asked for (Kie only, unrun) | `suno.md` |
 | Speech, voice-over, dialogue (Kie or fal); sound effect (fal, unrun) | Eleven v4 · v4 Turbo · SFX v3 | `eleven-v4.md` |
 
 **How to read a recipe.** "Confirmed" and "measured" lines come from real runs
@@ -596,7 +596,7 @@ is which. Check the provider's pricing page before relying on them.
 | Seedance 2.6 Flash, 5 s (26 Dec 2026, unrun) | **about 0.15 at 480p · 0.325 at 720p · 0.65 at 1080p** | — | 1.015 · 2.04 (listed) |
 | Muse Video 2, 5 s at 720p (26 Dec 2026, unrun) | **0.075** | 0.15 | 0.40 (listed) |
 | Seedance 2.5, 5 s (replaced by 2.6) | 0.50 at 480p · 1.075 at 720p · 2.65 at 1080p (settled on tokens) | paused 14 Dec | 0.70 · 2.37 · 5.82 (720p and 1080p listed) |
-| Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125; Max Mode 0.12 (measured) | — |
+| Music, Suno, a request (two takes) · a sound | **0.06** · 0.0125 | **0.06** · 0.0125; Max Mode 0.12 (measured); V6.1 the same, listed | — |
 | Speech, Eleven v4 · v4 Turbo, per 1,000 characters | — | 0.056 · **0.028** | 0.08 · 0.04 |
 | Sound effect, SFX v3, per second | — | — | 0.002 (listed) |
 
